@@ -1,0 +1,2432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Primary 5 Progress Check in Maths (PTM-Style Interactive Assessment)</title>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --ink: #0f172a;
+      --ink-soft: #475569;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+      --indigo: #4f46e5;
+      --indigo-dark: #3730a3;
+      --indigo-soft: #eef2ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .hidden { display: none !important; }
+
+    /* TOP BAR */
+    .topbar {
+      background: #0f172a;
+      color: #ffffff;
+      border-bottom: 4px solid var(--indigo);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+    }
+
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--indigo);
+      border: 2px solid #818cf8;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16.5px;
+      font-weight: 900;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: #c7d2fe;
+      font-weight: 600;
+      margin: 2px 0 0;
+    }
+
+    .hud-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hud-pill {
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      padding: 7px 12px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .btn-top {
+      border-radius: 11px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      transition: transform 0.1s;
+    }
+
+    .btn-top:active { transform: scale(0.96); }
+    .btn-pad { background: #1e293b; color: #f8fafc; border-color: #475569; }
+    .btn-pad.active { background: #fbbf24; color: #0f172a; border-color: #fde68a; }
+    .btn-submit-top { background: var(--emerald); color: #ffffff; border-color: #34d399; }
+
+    /* MAIN SHELL */
+    .shell {
+      flex: 1;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 14px 36px;
+    }
+
+    /* START SCREEN */
+    .start-card {
+      max-width: 780px;
+      margin: 18px auto;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .tag-pill {
+      display: inline-block;
+      background: var(--indigo-soft);
+      color: var(--indigo-dark);
+      border: 1px solid #c7d2fe;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .start-title {
+      font-size: 28px;
+      font-weight: 900;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .start-desc {
+      color: var(--ink-soft);
+      font-size: 14.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      margin: 0 0 20px;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 640px) {
+      .rules-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .rule-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+
+    .rule-box strong {
+      display: block;
+      color: var(--ink);
+      font-size: 13.5px;
+      margin-bottom: 4px;
+    }
+
+    .name-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .pupil-quick-picks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .pick-chip {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .pick-chip.selected {
+      background: var(--indigo);
+      color: #ffffff;
+      border-color: var(--indigo-dark);
+    }
+
+    .name-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .text-input {
+      flex: 1;
+      min-width: 220px;
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .text-input:focus { border-color: var(--indigo); }
+
+    .btn-start {
+      background: var(--indigo);
+      color: #ffffff;
+      border: none;
+      border-bottom: 4px solid var(--indigo-dark);
+      border-radius: 14px;
+      padding: 14px 26px;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-start:hover { background: #4338ca; }
+
+    /* EXAM WORKSPACE (SPLIT WITH OPTIONAL ROUGH-WORK PAD) */
+    .exam-workspace {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    @media (min-width: 1024px) {
+      .exam-workspace.with-pad {
+        flex-direction: row;
+        align-items: flex-start;
+      }
+      .exam-workspace.with-pad .exam-main {
+        flex: 1;
+        min-width: 0;
+      }
+      .exam-workspace.with-pad .scratch-aside {
+        width: 42%;
+        position: sticky;
+        top: 76px;
+      }
+    }
+
+    /* QUESTION NAVIGATOR STRIP */
+    .nav-strip-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-strip-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-soft);
+    }
+
+    .legend-neutral {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11.5px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+
+    .q-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    @media (min-width: 640px) {
+      .q-nav-grid { grid-template-columns: repeat(12, 1fr); }
+    }
+
+    @media (min-width: 1100px) {
+      .q-nav-grid { grid-template-columns: repeat(18, 1fr); }
+    }
+
+    .q-pill {
+      height: 34px;
+      border-radius: 9px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .q-pill.answered {
+      background: var(--blue-soft);
+      border-color: #60a5fa;
+      color: #1e3a8a;
+    }
+
+    .q-pill.current {
+      background: var(--indigo);
+      border-color: var(--indigo-dark);
+      color: #ffffff;
+      transform: scale(1.06);
+      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.25);
+    }
+
+    .q-pill-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      margin-top: 2px;
+      background: #94a3b8;
+    }
+
+    .q-pill.answered .q-pill-dot { background: #2563eb; }
+    .q-pill.current .q-pill-dot { background: #ffffff; }
+
+    /* QUESTION CARD */
+    .q-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .q-card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 18px;
+    }
+
+    .q-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-num {
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      padding: 6px 13px;
+      border-radius: 10px;
+    }
+
+    .badge-strand {
+      background: var(--indigo-soft);
+      color: var(--indigo-dark);
+      border: 1px solid #c7d2fe;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .badge-marks {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .q-prompt {
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1.35;
+      color: var(--ink);
+      margin: 0 0 18px;
+    }
+
+    @media (min-width: 640px) {
+      .q-prompt { font-size: 26px; }
+    }
+
+    /* AUDIO MENTAL MATHS BOX */
+    .mental-audio-box {
+      background: var(--indigo-soft);
+      border: 2px solid #a5b4fc;
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .btn-listen {
+      background: var(--indigo);
+      color: #ffffff;
+      border: none;
+      border-bottom: 4px solid var(--indigo-dark);
+      border-radius: 14px;
+      padding: 13px 20px;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-listen:active { transform: scale(0.96); }
+
+    /* DIAGRAM STAGE */
+    .diagram-stage {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: auto;
+    }
+
+    /* ANSWER INPUTS */
+    .answer-box-wrap {
+      background: var(--surface-alt);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+    }
+
+    .ans-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-soft);
+      margin-bottom: 10px;
+    }
+
+    .single-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .ans-input {
+      width: 220px;
+      max-width: 100%;
+      background: #ffffff;
+      border: 2px solid #94a3b8;
+      border-radius: 13px;
+      padding: 12px 15px;
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .ans-input:focus { border-color: var(--indigo); }
+
+    .ans-input-wide {
+      width: 100%;
+      background: #ffffff;
+      border: 2px solid #94a3b8;
+      border-radius: 13px;
+      padding: 12px 15px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .ans-input-wide:focus { border-color: var(--indigo); }
+
+    .unit-suffix {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--ink-soft);
+    }
+
+    .sub-q-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 600px) {
+      .sub-q-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .sub-q-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .sub-q-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    .mc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .mc-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .mc-btn {
+      background: #ffffff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .mc-btn:hover { border-color: #818cf8; }
+    .mc-btn.selected {
+      background: var(--indigo);
+      border-color: var(--indigo-dark);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.22);
+    }
+
+    /* CARROLL DIAGRAM INTERACTIVE */
+    .carroll-table {
+      border-collapse: collapse;
+      width: 100%;
+      max-width: 520px;
+      background: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .carroll-table th, .carroll-table td {
+      border: 2px solid #334155;
+      padding: 12px 10px;
+    }
+
+    .carroll-table th {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .carroll-slot-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 2px dashed #6366f1;
+      background: #eef2ff;
+      color: #3730a3;
+      font-weight: 900;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .carroll-slot-btn.placed {
+      border-style: solid;
+      background: #4f46e5;
+      color: #ffffff;
+    }
+
+    /* FOOTER NAV */
+    .q-footer-nav {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn-nav {
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .btn-nav:hover { background: var(--surface-alt); }
+    .btn-next {
+      background: var(--indigo);
+      border-color: var(--indigo-dark);
+      color: #ffffff;
+    }
+    .btn-next:hover { background: #4338ca; }
+    .btn-finish {
+      background: var(--emerald);
+      border-color: #047857;
+      color: #ffffff;
+    }
+
+    /* ROUGH-WORK SCRATCHPAD */
+    .scratch-aside {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .scratch-bar {
+      background: #1e293b;
+      color: #ffffff;
+      padding: 9px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .scratch-btn {
+      background: #334155;
+      color: #fff;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .scratch-wrap {
+      position: relative;
+      height: 380px;
+      background: #ffffff;
+    }
+
+    #scratch-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* MODAL CONFIRMATION */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 24px;
+      max-width: 460px;
+      width: 100%;
+      border: 2px solid var(--border);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* RESULTS & DIAGNOSTIC REVIEW DASHBOARD */
+    .results-hero {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 18px;
+    }
+
+    .score-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 18px;
+    }
+
+    .big-score-box {
+      background: var(--indigo-soft);
+      border: 2px solid #818cf8;
+      border-radius: 18px;
+      padding: 14px 22px;
+      text-align: center;
+    }
+
+    .big-score-num {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--indigo-dark);
+      line-height: 1.1;
+    }
+
+    .strands-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .strands-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+
+    .strand-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .strand-bar-bg {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .strand-bar-fill {
+      height: 100%;
+      background: var(--indigo);
+      border-radius: 999px;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rev-item {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .rev-item.right { border-color: #34d399; }
+    .rev-item.wrong { border-color: #fda4af; }
+
+    .rev-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .rev-status-badge {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .badge-ok { background: #d1fae5; color: #065f46; }
+    .badge-no { background: #ffe4e6; color: #9f1239; }
+
+    .rev-compare {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+      font-weight: 800;
+      margin: 8px 0;
+    }
+
+    .rev-explain {
+      background: var(--amber-soft);
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #78350f;
+      margin-top: 8px;
+    }
+
+    @media print {
+      .topbar, .btn-top, .q-footer-nav, .scratch-aside { display: none !important; }
+      body { background: #ffffff; }
+      .results-hero, .rev-item { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">PTM</div>
+        <div>
+          <h1 class="brand-title">Primary 5 Progress Check in Maths (PTM-Style Interactive Assessment)</h1>
+          <p class="brand-sub">St Kieran's Primary School &bull; 35 Marks (10 Mental Maths + 25 Written Questions)</p>
+        </div>
+      </div>
+
+      <div id="hud-exam-controls" class="hud-right hidden">
+        <div class="hud-pill">
+          Mode: <strong style="color:#fde047;">Whole-Class Check-Up</strong>
+        </div>
+        <div class="hud-pill">
+          Answered: <strong id="hud-answered-count" style="color:#93c5fd;">0 / 35</strong>
+        </div>
+        <button type="button" id="btn-toggle-pad" class="btn-top btn-pad" onclick="toggleScratchpad()">
+          <span>&#9999;&#65039;</span>
+          <span id="pad-btn-label">Rough-Work Pad</span>
+        </button>
+        <button type="button" class="btn-top btn-submit-top" onclick="openSubmitModal()">
+          <span>&#9989;</span>
+          <span>Submit Final Test</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 1: WHOLE-CLASS START SCREEN (ANONYMOUS & ZERO-SPOILER)       -->
+    <!-- =================================================================== -->
+    <section id="screen-start" class="start-card">
+      <span class="tag-pill">Primary 5 Whole-Class Maths Check-Up &bull; 35 Marks</span>
+      <h2 class="start-title">Primary 5 Progress Check in Maths</h2>
+      <p class="start-desc">
+        Designed for whole-class walkthroughs on the ActivPanel or Surface Pro. Every question runs in <strong>zero-spoiler mode</strong> with custom diagrams and a toggleable <strong>Rough-Work Pad</strong> for live modelling.
+      </p>
+
+      <div class="rules-grid">
+        <div class="rule-box">
+          <strong>Part 1: Mental Maths (10 Qs)</strong>
+          Tap <em>Listen to Question</em> to hear each question read aloud, then enter the class answer.
+        </div>
+        <div class="rule-box">
+          <strong>Part 2: Written Paper (25 Qs)</strong>
+          Covers Number, Measures, Shape &amp; Space, and Handling Data with clear visual diagrams.
+        </div>
+        <div class="rule-box">
+          <strong>Live Modelling Pad</strong>
+          Open the <em>Rough-Work Pad</em> on any question for blank, squared grid, or empty number line working.
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:flex-start;margin-top:8px;">
+        <button type="button" class="btn-start" onclick="startAssessment()">
+          Start Whole-Class Assessment &rarr;
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 2: ACTIVE ZERO-SPOILER EXAM STAGE                            -->
+    <!-- =================================================================== -->
+    <section id="screen-exam" class="hidden">
+      <div id="exam-workspace" class="exam-workspace">
+        <div class="exam-main">
+
+          <!-- Neutral Question Navigator Strip (Answered = Blue, Unanswered = Grey) -->
+          <div class="nav-strip-card">
+            <div class="nav-strip-head">
+              <span>Question Navigator (Tap any question to jump)</span>
+              <div class="legend-neutral">
+                <span><span class="legend-dot" style="background:#2563eb;"></span>Answered</span>
+                <span><span class="legend-dot" style="background:#94a3b8;"></span>Not Answered Yet</span>
+              </div>
+            </div>
+            <div id="q-nav-grid" class="q-nav-grid"></div>
+          </div>
+
+          <!-- Active Question Card -->
+          <div class="q-card">
+            <div class="q-card-top">
+              <div class="q-badges">
+                <span id="q-badge-num" class="badge-num">Mental Maths 1 of 10</span>
+                <span id="q-badge-strand" class="badge-strand">Part 1: Mental Maths</span>
+              </div>
+              <span id="q-badge-marks" class="badge-marks">1 Mark</span>
+            </div>
+
+            <!-- Mental Maths Audio Banner (Shown for M1-M10) -->
+            <div id="mental-audio-banner" class="mental-audio-box hidden">
+              <div>
+                <div style="font-size:12px;font-weight:900;text-transform:uppercase;color:#3730a3;margin-bottom:3px;">
+                  Part 1: Oral Mental Maths Question
+                </div>
+                <div style="font-size:14px;font-weight:700;color:#1e1b4b;">
+                  Listen carefully to the question read aloud, then type your answer below.
+                </div>
+              </div>
+              <button type="button" class="btn-listen" onclick="speakMentalQuestion()">
+                <span style="font-size:20px;">&#128264;</span>
+                <span>Listen to Question</span>
+              </button>
+            </div>
+
+            <!-- Question Text -->
+            <h2 id="q-prompt-text" class="q-prompt">Question prompt</h2>
+
+            <!-- Custom SVG Diagram Stage (Shown when question has a diagram) -->
+            <div id="q-diagram-stage" class="diagram-stage hidden"></div>
+
+            <!-- Pupil Answer Input Stage -->
+            <div id="q-answer-stage" class="answer-box-wrap"></div>
+
+            <!-- Navigation Footer -->
+            <div class="q-footer-nav">
+              <button type="button" id="btn-prev-q" class="btn-nav" onclick="prevQuestion()">
+                &larr; Previous Question
+              </button>
+
+              <div style="display:flex;gap:10px;">
+                <button type="button" id="btn-next-q" class="btn-nav btn-next" onclick="nextQuestion()">
+                  Next Question &rarr;
+                </button>
+                <button type="button" id="btn-finish-q" class="btn-nav btn-finish hidden" onclick="openSubmitModal()">
+                  &#9989; Finish &amp; Submit Test
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Collapsible Blank / Grid / Number Line Rough-Work Scratchpad (Zero Hints!) -->
+        <aside id="scratch-aside" class="scratch-aside hidden">
+          <div class="scratch-bar">
+            <span style="font-size:12px;font-weight:900;color:#fde047;">&#9999;&#65039; ROUGH-WORK PAD</span>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;">
+              <button type="button" class="scratch-btn" onclick="setPadBg('blank')">Blank</button>
+              <button type="button" class="scratch-btn" onclick="setPadBg('grid')">Squared Grid</button>
+              <button type="button" class="scratch-btn" onclick="setPadBg('numberline')">Number Line</button>
+              <button type="button" class="scratch-btn" onclick="undoPad()">Undo</button>
+              <button type="button" class="scratch-btn" style="background:#e11d48;border-color:#fda4af;" onclick="clearPad()">Clear</button>
+            </div>
+          </div>
+          <div id="scratch-wrap" class="scratch-wrap">
+            <canvas id="scratch-canvas"></canvas>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SCREEN 3: POST-SUBMISSION DIAGNOSTIC RESULTS & CLASS REVIEW         -->
+    <!-- =================================================================== -->
+    <section id="screen-results" class="hidden">
+      <div class="results-hero">
+        <div class="score-banner">
+          <div>
+            <span class="tag-pill">Assessment Submitted &bull; Whole-Class Diagnostic Report</span>
+            <h2 class="start-title" style="margin-bottom:4px;">Primary 5 Class Results Summary</h2>
+            <p class="start-desc" style="margin:0;">
+              Completed on <span id="res-date"></span> &bull; Primary 5 Progress Check in Maths (35 Marks)
+            </p>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <div class="big-score-box">
+              <div style="font-size:11px;font-weight:900;text-transform:uppercase;color:#3730a3;">Class Score</div>
+              <div class="big-score-num" id="res-total-score">0 / 35</div>
+              <div style="font-size:13px;font-weight:800;color:#4f46e5;" id="res-percentage">0%</div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <button type="button" class="btn-nav btn-next" onclick="window.print()">&#128424;&#65039; Print / Save PDF</button>
+              <button type="button" class="btn-nav" onclick="resetForNewClass()">&#128260; Restart Check-Up</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 Strand Breakdown Cards -->
+        <div class="strands-grid" id="res-strands-grid"></div>
+      </div>
+
+      <!-- Filter Review Items -->
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+        <h3 style="margin:0;font-size:19px;font-weight:900;">&#128269; Question-by-Question Diagnostic Review</h3>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="pick-chip selected" id="rev-filter-all" onclick="filterReview('all')">All 35 Questions</button>
+          <button type="button" class="pick-chip" id="rev-filter-wrong" onclick="filterReview('wrong')">Questions to Review</button>
+          <button type="button" class="pick-chip" id="rev-filter-right" onclick="filterReview('right')">Correct Answers</button>
+        </div>
+      </div>
+
+      <div id="res-review-list" class="review-list"></div>
+    </section>
+
+  </main>
+
+  <!-- SUBMIT CONFIRMATION MODAL -->
+  <div id="submit-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 style="margin:0 0 8px;font-size:21px;font-weight:900;">Submit your P5 Maths Check-Up?</h3>
+      <p id="modal-unanswered-note" style="margin:0 0 18px;font-size:14.5px;font-weight:600;color:#475569;line-height:1.45;">
+        You have answered 35 of 35 questions.
+      </p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" class="btn-nav" onclick="closeSubmitModal()">Keep Checking</button>
+        <button type="button" class="btn-nav btn-finish" onclick="submitAssessment()">Yes, Submit Now &#10003;</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. ALL 35 PTM-STYLE PRIMARY 5 QUESTIONS (10 MENTAL + 25 WRITTEN)
+    // =========================================================================
+    const QUESTIONS = [
+      // --- PART 1: MENTAL MATHS (M1–M10, 1 mark each = 10 marks) ---
+      {
+        id: 'M1',
+        shortLabel: 'M1',
+        badge: 'Mental Maths 1 of 10',
+        strand: 'Mental Maths',
+        marks: 1,
+        isMental: true,
+        prompt: 'Listen carefully and write the number in figures.',
+        speechText: 'Question 1. Write the number four hundred and seventy in figures.',
+        inputType: 'single',
+        placeholder: 'Type answer...',
+        correctDisplay: '470',
+        explanation: 'Four hundred and seventy has 4 hundreds, 7 tens, and 0 ones = 470.',
+        grade: (ans) => normNum(ans) === '470' ? 1 : 0,
+        formatUser: (ans) => ans || 'No answer'
+      },
+      {
+        id: 'M2',
+        shortLabel: 'M2',
+        badge: 'Mental Maths 2 of 10',
+        strand: 'Mental Maths',
+        marks: 1,
+        isMental: true,
+        prompt: 'Listen carefully and write your answer.',
+        speechText: 'Question 2. What is 10 less than 83?',
+        inputType: 'single',
+        placeholder: 'Type answer...',
+        correctDisplay: '73',
+        explanation: '10 less than 83 drops the tens digit by 1 ten (8 tens -> 7 tens) = 73.',
+        grade: (ans) => normNum(ans) === '73' ? 1 : 0,
+        formatUser: (ans) => ans || 'No answer'
+      },
+      {
+        id: 'M3',
+        shortLabel: 'M3',
+        badge: 'Mental Maths 3 of 10',
+        strand: 'Mental Maths',
+        marks: 1,
+        isMental: true,
+        prompt: 'Listen carefully and write your answer.',
+        speechText: 'Question 3. What is double 14?',
+        inputType: 'single',
+        placeholder: 'Type answer...',
+        correctDisplay: '28',
+        explanation: 'Double 14 = 14 + 14 = 28 (Double 10 is 20, double 4 is 8 -> 28).',
+        grade: (ans) => normNum(ans) === '28' ? 1 : 0,
+        formatUser: (ans) => ans || 'No answer'
+      },
+      {
+        id: 'M4',
+        shortLabel: 'M4',
+        badge: 'Mental Maths 4 of 10',
+        strand: 'Mental Maths',
+        marks: 1,
+        isMental: true,
+        prompt: 'Listen carefully and write your answer.',
+        speechText: 'Question 4. Multiply 5 by 7.',
+        inputType: 'single',
+        placeholder: 'Type answer...',
+        correctDisplay: '35',
+        explanation: '5 × 7 = 35.',
+        grade: (ans) => normNum(ans) === '35' ? 1 : 0,
+        formatUser: (ans) => ans || 'No answer'
+      },
+      {
+        id: 'M5',
+        shortLabel: 'M5',
+        badge: 'Mental Maths 5 of 10',
+        strand: 'Mental Maths',
+        marks: 1,
+        isMental: true,
+        prompt: 'Listen carefully and write your answer.',
+        speechText: 'Question 5. How many centimetres are in 1 metre?',
+        inputType: 'single',
+        placeholder: 'Type answer...',
+        suffix: 'cm',
+        correctDisplay: '100 cm',
+        explanation: 'There are 100 centimetres in 1 metre.',
+        grade: (ans) => normNum(ans) === '100' ? 1 : 0,
+        formatUser: (ans) => ans || 'No answer'
+      },
+      {
+        id: 'M6',
+        shortLabel: 'M6',
+        badge: 'Mental Maths 6 of 10',
+        strand: 'Mental Maths',
+        marks: 1,
+        isMental: true,
+        prompt: 'Listen carefully and write your answer.',
+        speechText: 'Question 6. What is half of 26?',
+        inputType: 'single',
+        placeholder: 'Type answer...',
+        correctDisplay: '13',
+        explanation: 'Half of 26: Half of 20 = 10, half of 6 = 3 -> 10 + 3 = 13.',
+        grade: (ans) => normNum(ans) === '13' ? 1 : 0,
+        formatUser: (ans) => ans || 'No answer'
+      },
+      {
+        id: 'M7',
+        shortLabel: 'M7',
+        badge: 'Mental Maths 7 of 10',
+        strand: 'Mental Maths',
+        marks: 1,
+        isMental: true,
+        prompt: 'Listen carefully and write your answer.',
+        speechText: 'Question 7. Add 29 and 15.',
+        inputType: 'single',
+        placeholder: 'Type answer...',
+        correctDisplay: '44',
+        explanation: 'Add 30 to 15 (= 45), then subtract 1 = 44.',
+        grade: (ans) => normNum(ans) === '44' ? 1 : 0,
+        formatUser: (ans) => ans || 'No answer'
+      },
+      {
+        id: 'M8',
+        shortLabel: 'M8',
+        badge: 'Mental Maths 8 of 10',
+        strand: 'Mental Maths',
+        marks: 1,
+        isMental: true,
+        prompt: 'Listen carefully and write your answer.',
+        speechText: 'Question 8. A pencil costs 35 pence. How much change do you get from 1 pound?',
+        inputType: 'single',
+        placeholder: 'Type answer...',
+        correctDisplay: '65p (or £0.65)',
+        explanation: '£1.00 = 100p. 100p − 35p = 65p (avoid the 75p 110-trap!).',
+        grade: (ans) => ['65', '65p', '0.65', '£0.65'].includes(cleanStr(ans)) ? 1 : 0,
+        formatUser: (ans) => ans || 'No answer'
+      },
+      {
+        id: 'M9',
+        shortLabel: 'M9',
+        badge: 'Mental Maths 9 of 10',
+        strand: 'Mental Maths',
+        marks: 1,
+        isMental: true,
+        prompt: 'Listen carefully and write your answer.',
+        speechText: 'Question 9. How many sides does a hexagon have?',
+        inputType: 'single',
+        placeholder: 'Type answer...',
+        suffix: 'sides',
+        correctDisplay: '6 sides',
+        explanation: 'A hexagon is a 2D shape with 6 straight sides.',
+        grade: (ans) => normNum(ans) === '6' ? 1 : 0,
+        formatUser: (ans) => ans || 'No answer'
+      },
+      {
+        id: 'M10',
+        shortLabel: 'M10',
+        badge: 'Mental Maths 10 of 10',
+        strand: 'Mental Maths',
+        marks: 1,
+        isMental: true,
+        prompt: 'Listen carefully and write your answer.',
+        speechText: 'Question 10. Share 32 stickers equally between 4 children. How many does each child get?',
+        inputType: 'single',
+        placeholder: 'Type answer...',
+        suffix: 'stickers',
+        correctDisplay: '8 stickers',
+        explanation: '32 ÷ 4 = 8 stickers each (4 × 8 = 32).',
+        grade: (ans) => normNum(ans) === '8' ? 1 : 0,
+        formatUser: (ans) => ans || 'No answer'
+      },
+
+      // --- SECTION A: NUMBER (Q1–Q12, 1 mark each = 12 marks) ---
+      {
+        id: 'Q1',
+        shortLabel: 'Q1',
+        badge: 'Written Q1 of 25',
+        strand: 'Number',
+        marks: 1,
+        prompt: 'Write the number six hundred and four in figures.',
+        inputType: 'single',
+        placeholder: 'Type answer...',
+        correctDisplay: '604',
+        explanation: 'Six hundred and four needs a 0 placeholder in the tens column: 604 (not 64 or 6004).',
+        grade: (ans) => normNum(ans) === '604' ? 1 : 0,
+        formatUser: (ans) => ans || 'No answer'
+      },
+      {
+        id: 'Q2',
+        shortLabel: 'Q2',
+        badge: 'Written Q2 of 25',
+        strand: 'Number',
+        marks: 1,
+        prompt: 'Look at these four number cards. Use three of the cards to make the LARGEST possible 3-digit number.',
+        diagram: 'cards_3815',
+        inputType: 'single',
+        placeholder: 'Type answer...',
+        correctDisplay: '853',
+        explanation: 'Put the largest digit in the Hundreds column (8), next largest in Tens (5), and next in Ones (3) = 853.',
+        grade: (ans) => normNum(ans) === '853' ? 1 : 0,
+        formatUser: (ans) => ans || 'No answer'
+      },
+      {
+        id: 'Q3',
+        shortLabel: 'Q3',
+        badge: 'Written Q3 of 25',
+        strand: 'Number',
+        marks: 1,
+        prompt: 'Choose the number that is closest to 400:',
+        inputType: 'choice',
+        choices: ['349', '385', '425', '490'],
+        correctDisplay: '385',
+        explanation: '385 is only 15 away from 400, whereas 425 is 25 away.',
+        grade: (ans) => ans === '385' ? 1 : 0,
+        formatUser: (ans) => ans || 'No answer'
+      },
+      {
+        id: 'Q4',
+        shortLabel: 'Q4',
+        badge: 'Written Q4 of 25',
+        strand: 'Number',
+        marks: 1,
+        prompt: 'Write the missing number in this sequence:   125,   150,   175,   [   ],   225',
+        inputType: 'single',
+        placeholder: 'Type answer...',
+        correctDisplay: '200',
+        explanation: 'The sequence counts up in steps of 25: 175 + 25 = 200.',
+        grade: (ans) => normNum(ans) === '200' ? 1 : 0,
+        formatUser: (ans) => ans || 'No answer'
+      },
+      {
+        id: 'Q5',
+        shortLabel: 'Q5',
+        badge: 'Written Q5 of 25',
+        strand: 'Number',
+        marks: 1,
+        prompt: 'Fill in the missing number to make the calculation equal 100:   37 + [   ] = 100',
+        inputType: 'single',
+        placeholder: 'Type answer...',
+        correctDisplay: '63',
+        explanation: '37 + 3 = 40, and 40 + 60 = 100 -> 63 (avoid the 73 trap which makes 110!).',
+        grade: (ans) => normNum(ans) === '63' ? 1 : 0,
+        formatUser: (ans) => ans || 'No answer'
+      },
+      {
+        id: 'Q6',
+        shortLabel: 'Q6',
+        badge: 'Written Q6 of 25',
+        strand: 'Number',
+        marks: 1,
+        prompt: 'Work out:   463 + 258',
+        inputType: 'single',
+        placeholder: 'Type answer...',
+        correctDisplay: '721',
+        explanation: '400 + 200 = 600; 60 + 50 = 110; 3 + 8 = 11 -> 600 + 110 + 11 = 721.',
+        grade: (ans) => normNum(ans) === '721' ? 1 : 0,
+        formatUser: (ans) => ans || 'No answer'
+      },
+      {
+        id: 'Q7',
+        shortLabel: 'Q7',
+        badge: 'Written Q7 of 25',
+        strand: 'Number',
+        marks: 1,
+        prompt: 'Work out:   504 − 168',
+        inputType: 'single',
+        placeholder: 'Type answer...',
+        correctDisplay: '336',
+        explanation: 'Decompose 504 into 400 + 90 + 14: 400 − 100 = 300; 90 − 60 = 30; 14 − 8 = 6 -> 336.',
+        grade: (ans) => normNum(ans) === '336' ? 1 : 0,
+        formatUser: (ans) => ans || 'No answer'
+      },
+      {
+        id: 'Q8',
+        shortLabel: 'Q8',
+        badge: 'Written Q8 of 25',
+        strand: 'Number',
+        marks: 1,
+        prompt: 'A box holds 6 eggs. How many eggs are in 8 boxes?',
+        inputType: 'single',
+        placeholder: 'Type answer...',
+        suffix: 'eggs',
+        correctDisplay: '48 eggs',
+        explanation: '8 boxes of 6 eggs = 8 × 6 = 48 eggs.',
+        grade: (ans) => normNum(ans) === '48' ? 1 : 0,
+        formatUser: (ans) => ans || 'No answer'
+      },
+      {
+        id: 'Q9',
+        shortLabel: 'Q9',
+        badge: 'Written Q9 of 25',
+        strand: 'Number',
+        marks: 1,
+        prompt: 'Write ONE division fact that belongs in the same fact family as   7 × 4 = 28:',
+        inputType: 'single',
+        placeholder: 'Type answer...',
+        correctDisplay: '28 ÷ 4 = 7  (or  28 ÷ 7 = 4)',
+        explanation: 'Start with the product (28) at the front: 28 ÷ 4 = 7 or 28 ÷ 7 = 4.',
+        grade: (ans) => ['28÷4=7', '28/4=7', '28÷7=4', '28/7=4', '7=28÷4', '4=28÷7'].includes(cleanStr(ans)) ? 1 : 0,
+        formatUser: (ans) => ans || 'No answer'
+      },
+      {
+        id: 'Q10',
+        shortLabel: 'Q10',
+        badge: 'Written Q10 of 25',
+        strand: 'Number',
+        marks: 1,
+        prompt: 'Look at the rectangle below. It is split into 8 equal parts.',
+        diagram: 'fraction_6_8',
+        inputType: 'dual',
+        parts: [
+          { key: 'a', label: 'a) What fraction of the rectangle is shaded?', placeholder: 'Type answer...' },
+          { key: 'b', label: 'b) Write this fraction in its simplest form:', placeholder: 'Type answer...' }
+        ],
+        correctDisplay: 'a) 6/8   |   b) 3/4',
+        explanation: '6 out of 8 parts are shaded (6/8), which simplifies to 3/4.',
+        grade: (ans) => {
+          const aOk = cleanStr(ans?.a) === '6/8';
+          const bOk = cleanStr(ans?.b) === '3/4';
+          return (aOk && bOk) ? 1 : 0;
+        },
+        formatUser: (ans) => ans ? `a) ${ans.a || '—'} | b) ${ans.b || '—'}` : 'No answer'
+      },
+      {
+        id: 'Q11',
+        shortLabel: 'Q11',
+        badge: 'Written Q11 of 25',
+        strand: 'Number',
+        marks: 1,
+        prompt: 'Spot the Mistake: A pupil worked out   82 − 37   and wrote the answer 55. What is the correct answer?',
+        inputType: 'single',
+        placeholder: 'Type answer...',
+        correctDisplay: '45',
+        explanation: 'The pupil subtracted 7 − 2 instead of exchanging 1 ten from 80 (70 + 12 − 37 = 45).',
+        grade: (ans) => normNum(ans) === '45' ? 1 : 0,
+        formatUser: (ans) => ans || 'No answer'
+      },
+      {
+        id: 'Q12',
+        shortLabel: 'Q12',
+        badge: 'Written Q12 of 25',
+        strand: 'Number',
+        marks: 1,
+        prompt: 'A pupil has 45 marbles, gives 18 marbles away, and then buys 12 more marbles. How many marbles are there now?',
+        inputType: 'single',
+        placeholder: 'Type answer...',
+        suffix: 'marbles',
+        correctDisplay: '39 marbles',
+        explanation: 'Step 1: 45 − 18 = 27 marbles left. Step 2: 27 + 12 = 39 marbles.',
+        grade: (ans) => normNum(ans) === '39' ? 1 : 0,
+        formatUser: (ans) => ans || 'No answer'
+      },
+
+      // --- SECTION B: MEASURES (Q13–Q17, 1 mark each = 5 marks) ---
+      {
+        id: 'Q13',
+        shortLabel: 'Q13',
+        badge: 'Written Q13 of 25',
+        strand: 'Measures',
+        marks: 1,
+        prompt: 'Look at the coins in the purse below:',
+        diagram: 'coin_purse',
+        inputType: 'dual',
+        parts: [
+          { key: 'a', label: 'a) How much money is in the purse altogether?', placeholder: 'Type answer...' },
+          { key: 'b', label: 'b) A child spends £1.35 at the shop. How much is left?', placeholder: 'Type answer...' }
+        ],
+        correctDisplay: 'a) £1.95   |   b) 60p (or £0.60)',
+        explanation: '£1 + 50p + 20p + 20p + 5p = £1.95 (195p). Change: 195p − 135p = 60p (£0.60).',
+        grade: (ans) => {
+          const aVal = cleanStr(ans?.a);
+          const bVal = cleanStr(ans?.b);
+          const aOk = ['£1.95', '1.95', '195p', '195'].includes(aVal);
+          const bOk = ['60p', '60', '£0.60', '0.60', '£0.6', '0.6'].includes(bVal);
+          return (aOk && bOk) ? 1 : 0;
+        },
+        formatUser: (ans) => ans ? `a) ${ans.a || '—'} | b) ${ans.b || '—'}` : 'No answer'
+      },
+      {
+        id: 'Q14',
+        shortLabel: 'Q14',
+        badge: 'Written Q14 of 25',
+        strand: 'Measures',
+        marks: 1,
+        prompt: 'Choose the most sensible unit to measure the length of a classroom whiteboard:',
+        diagram: 'whiteboard_measure',
+        inputType: 'choice',
+        choices: ['millimetres (mm)', 'centimetres (cm)', 'metres (m)', 'kilometres (km)'],
+        correctDisplay: 'centimetres (cm)  or  metres (m)',
+        explanation: 'Both centimetres (cm, e.g. 240 cm) and metres (m, e.g. 2.4 m) are practical, sensible units for measuring the length of a classroom whiteboard. Millimetres (mm) are too small and kilometres (km) are for long road distances.',
+        grade: (ans) => (ans === 'centimetres (cm)' || ans === 'metres (m)') ? 1 : 0,
+        formatUser: (ans) => ans || 'No answer'
+      },
+      {
+        id: 'Q15',
+        shortLabel: 'Q15',
+        badge: 'Written Q15 of 25',
+        strand: 'Measures',
+        marks: 1,
+        prompt: 'Convert these measurements:',
+        inputType: 'dual',
+        parts: [
+          { key: 'a', label: 'a) 2 metres = [ ? ] cm', placeholder: 'Type answer...' },
+          { key: 'b', label: 'b) 1,500 grams = [ ? ] kg', placeholder: 'Type answer...' }
+        ],
+        correctDisplay: 'a) 200 cm   |   b) 1.5 kg (or 1 1/2 kg)',
+        explanation: '2 m × 100 = 200 cm; 1,500 g ÷ 1,000 = 1.5 kg.',
+        grade: (ans) => {
+          const aOk = ['200', '200cm'].includes(cleanStr(ans?.a));
+          const bOk = ['1.5', '1.5kg', '11/2', '11/2kg', '1.50'].includes(cleanStr(ans?.b));
+          return (aOk && bOk) ? 1 : 0;
+        },
+        formatUser: (ans) => ans ? `a) ${ans.a || '—'} | b) ${ans.b || '—'}` : 'No answer'
+      },
+      {
+        id: 'Q16',
+        shortLabel: 'Q16',
+        badge: 'Written Q16 of 25',
+        strand: 'Measures',
+        marks: 1,
+        prompt: 'A bus leaves at 10:35 am and arrives 40 minutes later. What time does the bus arrive?',
+        diagram: 'clock_1035',
+        inputType: 'single',
+        placeholder: 'Type answer...',
+        suffix: 'am',
+        correctDisplay: '11:15 am',
+        explanation: 'Bridge through 11:00 am: 10:35 + 25 mins = 11:00 am, plus 15 mins = 11:15 am.',
+        grade: (ans) => ['11:15', '11:15am', '11.15', '11.15am'].includes(cleanStr(ans)) ? 1 : 0,
+        formatUser: (ans) => ans || 'No answer'
+      },
+      {
+        id: 'Q17',
+        shortLabel: 'Q17',
+        badge: 'Written Q17 of 25',
+        strand: 'Measures',
+        marks: 1,
+        prompt: 'Look at the rectangle below (not drawn to scale). Calculate the PERIMETER of the rectangle.',
+        diagram: 'rect_6_4',
+        inputType: 'single',
+        placeholder: 'Type answer...',
+        suffix: 'cm',
+        correctDisplay: '20 cm',
+        explanation: 'Perimeter walks all four outside edges: 6 + 4 + 6 + 4 = 20 cm (not 10 cm!).',
+        grade: (ans) => ['20', '20cm'].includes(cleanStr(ans)) ? 1 : 0,
+        formatUser: (ans) => ans || 'No answer'
+      },
+
+      // --- SECTION C: SHAPE & SPACE (Q18–Q21, 1 mark each = 4 marks) ---
+      {
+        id: 'Q18',
+        shortLabel: 'Q18',
+        badge: 'Written Q18 of 25',
+        strand: 'Shape & Space',
+        marks: 1,
+        prompt: 'Look at the 3D Square-Based Pyramid below and complete its properties:',
+        diagram: 'pyramid_3d',
+        inputType: 'triple',
+        parts: [
+          { key: 'f', label: 'Number of faces:', placeholder: 'Type answer...' },
+          { key: 'e', label: 'Number of edges:', placeholder: 'Type answer...' },
+          { key: 'v', label: 'Number of vertices:', placeholder: 'Type answer...' }
+        ],
+        correctDisplay: '5 faces, 8 edges, 5 vertices',
+        explanation: 'A square-based pyramid has 5 faces (1 square base + 4 triangles), 8 edges, and 5 vertices.',
+        grade: (ans) => (normNum(ans?.f) === '5' && normNum(ans?.e) === '8' && normNum(ans?.v) === '5') ? 1 : 0,
+        formatUser: (ans) => ans ? `${ans.f || '—'} faces, ${ans.e || '—'} edges, ${ans.v || '—'} vertices` : 'No answer'
+      },
+      {
+        id: 'Q19',
+        shortLabel: 'Q19',
+        badge: 'Written Q19 of 25',
+        strand: 'Shape & Space',
+        marks: 1,
+        prompt: 'Which shape below has NO right angles?',
+        diagram: 'angles_shapes',
+        inputType: 'choice',
+        choices: ['Square', 'Rectangle', 'Equilateral Triangle', 'Right-Angled Triangle'],
+        correctDisplay: 'Equilateral Triangle',
+        explanation: 'All three angles in an equilateral triangle are 60° (acute), so it has 0 right angles.',
+        grade: (ans) => ans === 'Equilateral Triangle' ? 1 : 0,
+        formatUser: (ans) => ans || 'No answer'
+      },
+      {
+        id: 'Q20',
+        shortLabel: 'Q20',
+        badge: 'Written Q20 of 25',
+        strand: 'Shape & Space',
+        marks: 1,
+        prompt: 'The Star on the grid is at (2, 4). Move 3 squares RIGHT and 2 squares DOWN. What are the new coordinates?',
+        diagram: 'coord_grid',
+        inputType: 'coords',
+        correctDisplay: '( 5 , 2 )',
+        explanation: 'Along the corridor (x): 2 + 3 = 5. Up/down the stairs (y): 4 − 2 = 2 -> (5, 2).',
+        grade: (ans) => (normNum(ans?.x) === '5' && normNum(ans?.y) === '2') ? 1 : 0,
+        formatUser: (ans) => ans ? `( ${ans.x || '?'} , ${ans.y || '?'} )` : 'No answer'
+      },
+      {
+        id: 'Q21',
+        shortLabel: 'Q21',
+        badge: 'Written Q21 of 25',
+        strand: 'Shape & Space',
+        marks: 1,
+        prompt: 'Which capital letter below has BOTH a vertical line of symmetry AND a horizontal line of symmetry?',
+        diagram: 'symmetry_letters',
+        inputType: 'choice',
+        choices: ['A', 'E', 'H', 'T'],
+        correctDisplay: 'H',
+        explanation: 'H folds evenly both vertically (left-to-right) and horizontally (top-to-bottom).',
+        grade: (ans) => ans === 'H' ? 1 : 0,
+        formatUser: (ans) => ans || 'No answer'
+      },
+
+      // --- SECTION D: HANDLING DATA (Q22–Q25, 1 mark each = 4 marks) ---
+      {
+        id: 'Q22',
+        shortLabel: 'Q22',
+        badge: 'Written Q22 of 25',
+        strand: 'Handling Data',
+        marks: 1,
+        prompt: 'Class P5 voted for their favourite fruit. Look at the pictogram key carefully (each apple = 2 pupils):',
+        diagram: 'pictogram_fruit',
+        inputType: 'dual',
+        parts: [
+          { key: 'a', label: 'a) How many pupils voted for Grapes?', placeholder: 'Type answer...' },
+          { key: 'b', label: 'b) How many MORE voted for Apples than Oranges?', placeholder: 'Type answer...' }
+        ],
+        correctDisplay: 'a) 12 pupils   |   b) 4 pupils',
+        explanation: 'Grapes: 6 × 2 = 12 pupils. Apples (10) − Oranges (6) = 4 more pupils.',
+        grade: (ans) => (normNum(ans?.a) === '12' && normNum(ans?.b) === '4') ? 1 : 0,
+        formatUser: (ans) => ans ? `a) ${ans.a || '—'} | b) ${ans.b || '—'}` : 'No answer'
+      },
+      {
+        id: 'Q23',
+        shortLabel: 'Q23',
+        badge: 'Written Q23 of 25',
+        strand: 'Handling Data',
+        marks: 1,
+        prompt: 'Tap the correct empty box in the Carroll Diagram where the number 19 belongs:',
+        inputType: 'carroll',
+        correctDisplay: 'Odd & NOT Greater than 20',
+        explanation: '19 is an ODD number AND 19 is NOT greater than 20 (19 < 20).',
+        grade: (ans) => ans === 'odd_not_gt20' ? 1 : 0,
+        formatUser: (ans) => {
+          const labels = {
+            even_gt20: 'Even & Greater than 20',
+            odd_gt20: 'Odd & Greater than 20',
+            even_not_gt20: 'Even & NOT Greater than 20',
+            odd_not_gt20: 'Odd & NOT Greater than 20'
+          };
+          return labels[ans] || 'No box selected';
+        }
+      },
+      {
+        id: 'Q24',
+        shortLabel: 'Q24',
+        badge: 'Written Q24 of 25',
+        strand: 'Handling Data',
+        marks: 1,
+        prompt: 'Look at the tally chart of pets owned by P5 pupils. How many pets were recorded ALTOGETHER?',
+        diagram: 'tally_pets',
+        inputType: 'single',
+        placeholder: 'Type answer...',
+        suffix: 'pets',
+        correctDisplay: '31 pets',
+        explanation: 'Dog (12) + Cat (9) + Hamster (4) + Fish (6) = 31 pets altogether.',
+        grade: (ans) => normNum(ans) === '31' ? 1 : 0,
+        formatUser: (ans) => ans || 'No answer'
+      },
+      {
+        id: 'Q25',
+        shortLabel: 'Q25',
+        badge: 'Written Q25 of 25',
+        strand: 'Handling Data',
+        marks: 1,
+        prompt: 'Look at the 4-part spinner below. Choose the word that best describes the chance of spinning an ODD number:',
+        diagram: 'spinner_even',
+        inputType: 'choice',
+        choices: ['Certain', 'Likely', 'Unlikely', 'Impossible'],
+        correctDisplay: 'Impossible',
+        explanation: '2, 4, 6, and 8 are all EVEN numbers, so spinning an odd number is impossible.',
+        grade: (ans) => ans === 'Impossible' ? 1 : 0,
+        formatUser: (ans) => ans || 'No answer'
+      }
+    ];
+
+    // =========================================================================
+    // 2. EXAM STATE, NAVIGATION & ZERO-SPOILER INPUT HANDLERS
+    // =========================================================================
+    let currentIdx = 0;
+    let userAnswers = {};
+    let padOpen = false;
+    let padBg = 'blank';
+    let padDrawing = false;
+    let padLx = 0;
+    let padLy = 0;
+    let padHistory = [];
+
+    function normNum(val) {
+      if (val === undefined || val === null) return '';
+      return String(val).replace(/,/g, '').replace(/[^0-9.-]/g, '').trim();
+    }
+
+    function cleanStr(val) {
+      if (val === undefined || val === null) return '';
+      return String(val).toLowerCase().replace(/\s+/g, '');
+    }
+
+    function startAssessment() {
+      currentIdx = 0;
+      userAnswers = {};
+
+      document.getElementById('screen-start').classList.add('hidden');
+      document.getElementById('screen-results').classList.add('hidden');
+      document.getElementById('screen-exam').classList.remove('hidden');
+      document.getElementById('hud-exam-controls').classList.remove('hidden');
+
+      clearPad();
+      renderNavStrip();
+      renderQuestion();
+    }
+
+    function resetForNewClass() {
+      document.getElementById('screen-results').classList.add('hidden');
+      document.getElementById('screen-exam').classList.add('hidden');
+      document.getElementById('hud-exam-controls').classList.add('hidden');
+      document.getElementById('screen-start').classList.remove('hidden');
+    }
+
+    function isQuestionAnswered(q) {
+      const val = userAnswers[q.id];
+      if (!val) return false;
+      if (typeof val === 'string') return val.trim().length > 0;
+      if (typeof val === 'object') {
+        return Object.values(val).some(v => String(v || '').trim().length > 0);
+      }
+      return false;
+    }
+
+    function countAnswered() {
+      return QUESTIONS.filter(isQuestionAnswered).length;
+    }
+
+    function updateProgressHUD() {
+      document.getElementById('hud-answered-count').textContent = `${countAnswered()} / ${QUESTIONS.length}`;
+    }
+
+    function renderNavStrip() {
+      updateProgressHUD();
+      const grid = document.getElementById('q-nav-grid');
+      grid.innerHTML = QUESTIONS.map((q, idx) => {
+        const answered = isQuestionAnswered(q);
+        const isCurrent = idx === currentIdx;
+        let cls = 'q-pill';
+        if (isCurrent) cls += ' current';
+        else if (answered) cls += ' answered';
+
+        return `
+          <button type="button" class="${cls}" onclick="jumpToQuestion(${idx})" title="${q.badge}">
+            <span>${q.shortLabel}</span>
+            <span class="q-pill-dot"></span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function jumpToQuestion(idx) {
+      currentIdx = idx;
+      renderNavStrip();
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIdx > 0) {
+        currentIdx -= 1;
+        renderNavStrip();
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIdx < QUESTIONS.length - 1) {
+        currentIdx += 1;
+        renderNavStrip();
+        renderQuestion();
+      }
+    }
+
+    function speakMentalQuestion() {
+      if (!('speechSynthesis' in window)) return;
+      const q = QUESTIONS[currentIdx];
+      if (!q || !q.speechText) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(q.speechText);
+      utter.rate = 0.9;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIdx];
+      document.getElementById('q-badge-num').textContent = q.badge;
+      document.getElementById('q-badge-strand').textContent = q.strand;
+      document.getElementById('q-badge-marks').textContent = `${q.marks} Mark`;
+      document.getElementById('q-prompt-text').textContent = q.prompt;
+
+      // Mental Maths audio box
+      const mentalBox = document.getElementById('mental-audio-banner');
+      mentalBox.classList.toggle('hidden', !q.isMental);
+
+      // Custom SVG Diagram
+      const diagBox = document.getElementById('q-diagram-stage');
+      if (q.diagram) {
+        diagBox.classList.remove('hidden');
+        diagBox.innerHTML = buildDiagramSVG(q.diagram);
+      } else {
+        diagBox.classList.add('hidden');
+        diagBox.innerHTML = '';
+      }
+
+      // Answer Input Area (100% Zero-Spoiler Placeholders)
+      const ansBox = document.getElementById('q-answer-stage');
+      const saved = userAnswers[q.id];
+
+      if (q.inputType === 'single') {
+        const val = typeof saved === 'string' ? saved : '';
+        ansBox.innerHTML = `
+          <label class="ans-label" for="single-ans-input">Your Answer:</label>
+          <div class="single-input-row">
+            <input id="single-ans-input" class="ans-input" type="text" placeholder="Type answer..." value="${escapeAttr(val)}" oninput="setSingleAnswer(this.value)" />
+            ${q.suffix ? `<span class="unit-suffix">${q.suffix}</span>` : ''}
+          </div>
+        `;
+      } else if (q.inputType === 'choice') {
+        ansBox.innerHTML = `
+          <span class="ans-label">Tap one option below:</span>
+          <div class="mc-grid">
+            ${q.choices.map(ch => `
+              <button type="button" class="mc-btn ${saved === ch ? 'selected' : ''}" onclick="setChoiceAnswer('${ch.replace(/'/g, "\\'")}')">
+                ${ch}
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else if (q.inputType === 'dual' || q.inputType === 'triple') {
+        const obj = (saved && typeof saved === 'object') ? saved : {};
+        ansBox.innerHTML = `
+          <span class="ans-label">Complete all parts below:</span>
+          <div class="sub-q-grid">
+            ${q.parts.map(p => `
+              <div class="sub-q-card">
+                <p class="sub-q-title">${p.label}</p>
+                <input class="ans-input" style="width:100%;" type="text" placeholder="Type answer..." value="${escapeAttr(obj[p.key] || '')}" oninput="setPartAnswer('${p.key}', this.value)" />
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (q.inputType === 'coords') {
+        const obj = (saved && typeof saved === 'object') ? saved : {};
+        ansBox.innerHTML = `
+          <span class="ans-label">Write the new (x, y) coordinates:</span>
+          <div class="single-input-row" style="font-size:24px;font-weight:900;">
+            <span>(</span>
+            <input class="ans-input" style="width:90px;text-align:center;" type="text" placeholder="?" value="${escapeAttr(obj.x || '')}" oninput="setPartAnswer('x', this.value)" />
+            <span>,</span>
+            <input class="ans-input" style="width:90px;text-align:center;" type="text" placeholder="?" value="${escapeAttr(obj.y || '')}" oninput="setPartAnswer('y', this.value)" />
+            <span>)</span>
+          </div>
+        `;
+      } else if (q.inputType === 'carroll') {
+        const slot = (key, label) => {
+          const isPicked = saved === key;
+          return `<button type="button" class="carroll-slot-btn ${isPicked ? 'placed' : ''}" onclick="setChoiceAnswer('${key}')">${isPicked ? '19' : label}</button>`;
+        };
+        ansBox.innerHTML = `
+          <span class="ans-label">Tap the box where 19 belongs:</span>
+          <div style="overflow-x:auto;">
+            <table class="carroll-table">
+              <tr>
+                <th></th>
+                <th>Even</th>
+                <th>Odd</th>
+              </tr>
+              <tr>
+                <th>Greater than 20</th>
+                <td>24, 38<br/>${slot('even_gt20', 'Place 19 here')}</td>
+                <td>27, 35<br/>${slot('odd_gt20', 'Place 19 here')}</td>
+              </tr>
+              <tr>
+                <th>NOT Greater than 20</th>
+                <td>14, 18<br/>${slot('even_not_gt20', 'Place 19 here')}</td>
+                <td>${slot('odd_not_gt20', 'Place 19 here')}</td>
+              </tr>
+            </table>
+          </div>
+        `;
+      }
+
+      // Prev / Next / Finish buttons
+      document.getElementById('btn-prev-q').style.visibility = currentIdx === 0 ? 'hidden' : 'visible';
+      const isLast = currentIdx === QUESTIONS.length - 1;
+      document.getElementById('btn-next-q').classList.toggle('hidden', isLast);
+      document.getElementById('btn-finish-q').classList.toggle('hidden', !isLast);
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+    }
+
+    function setSingleAnswer(val) {
+      const q = QUESTIONS[currentIdx];
+      userAnswers[q.id] = val;
+      renderNavStrip();
+    }
+
+    function setChoiceAnswer(val) {
+      const q = QUESTIONS[currentIdx];
+      userAnswers[q.id] = val;
+      renderNavStrip();
+      renderQuestion();
+    }
+
+    function setPartAnswer(partKey, val) {
+      const q = QUESTIONS[currentIdx];
+      if (!userAnswers[q.id] || typeof userAnswers[q.id] !== 'object') {
+        userAnswers[q.id] = {};
+      }
+      userAnswers[q.id][partKey] = val;
+      renderNavStrip();
+    }
+
+    // =========================================================================
+    // 3. CUSTOM SVG DIAGRAMS (INCLUDING CLASSROOM WHITEBOARD FOR Q14)
+    // =========================================================================
+    function buildDiagramSVG(code) {
+      if (code === 'cards_3815') {
+        return `
+          <svg width="310" height="84" viewBox="0 0 310 84">
+            ${[3, 8, 1, 5].map((n, i) => `
+              <g transform="translate(${10 + i * 74}, 6)">
+                <rect width="62" height="72" rx="12" fill="#ffffff" stroke="#4f46e5" stroke-width="3" />
+                <text x="31" y="47" text-anchor="middle" font-size="32" font-weight="900" fill="#0f172a">${n}</text>
+              </g>
+            `).join('')}
+          </svg>
+        `;
+      }
+
+      if (code === 'fraction_6_8') {
+        let boxes = '';
+        for (let i = 0; i < 8; i++) {
+          const fill = i < 6 ? '#4f46e5' : '#ffffff';
+          boxes += `<rect x="${10 + i * 42}" y="12" width="42" height="46" fill="${fill}" stroke="#1e293b" stroke-width="2.5" />`;
+        }
+        return `<svg width="356" height="70" viewBox="0 0 356 70">${boxes}</svg>`;
+      }
+
+      if (code === 'coin_purse') {
+        const coins = [
+          { label: '£1', r: 30, fill: '#fef08a', stroke: '#ca8a04' },
+          { label: '50p', r: 27, fill: '#e2e8f0', stroke: '#475569' },
+          { label: '20p', r: 24, fill: '#e2e8f0', stroke: '#475569' },
+          { label: '20p', r: 24, fill: '#e2e8f0', stroke: '#475569' },
+          { label: '5p', r: 21, fill: '#e2e8f0', stroke: '#475569' }
+        ];
+        return `
+          <svg width="360" height="76" viewBox="0 0 360 76">
+            ${coins.map((c, i) => {
+              const cx = 42 + i * 68;
+              return `
+                <circle cx="${cx}" cy="38" r="${c.r}" fill="${c.fill}" stroke="${c.stroke}" stroke-width="3" />
+                <text x="${cx}" y="44" text-anchor="middle" font-size="15" font-weight="900" fill="#0f172a">${c.label}</text>
+              `;
+            }).join('')}
+          </svg>
+        `;
+      }
+
+      if (code === 'whiteboard_measure') {
+        return `
+          <svg width="360" height="145" viewBox="0 0 360 145">
+            <!-- Whiteboard frame -->
+            <rect x="35" y="14" width="290" height="92" rx="8" fill="#ffffff" stroke="#334155" stroke-width="5" />
+            <!-- Pen tray & marker -->
+            <rect x="28" y="106" width="304" height="8" rx="3" fill="#64748b" />
+            <rect x="75" y="101" width="36" height="5" rx="2" fill="#2563eb" />
+            <rect x="120" y="101" width="36" height="5" rx="2" fill="#e11d48" />
+            <!-- Length arrow indicator along bottom -->
+            <line x1="35" y1="128" x2="325" y2="128" stroke="#4f46e5" stroke-width="3" />
+            <polygon points="35,128 45,123 45,133" fill="#4f46e5" />
+            <polygon points="325,128 315,123 315,133" fill="#4f46e5" />
+            <text x="180" y="64" text-anchor="middle" font-size="15" font-weight="800" fill="#64748b">Classroom Whiteboard</text>
+            <text x="180" y="142" text-anchor="middle" font-size="13" font-weight="900" fill="#3730a3">Length = ?</text>
+          </svg>
+        `;
+      }
+
+      if (code === 'clock_1035') {
+        return `
+          <svg width="130" height="130" viewBox="0 0 130 130">
+            <circle cx="65" cy="65" r="56" fill="#ffffff" stroke="#0f172a" stroke-width="4" />
+            <text x="65" y="23" text-anchor="middle" font-size="12" font-weight="900">12</text>
+            <text x="108" y="69" text-anchor="middle" font-size="12" font-weight="900">3</text>
+            <text x="65" y="114" text-anchor="middle" font-size="12" font-weight="900">6</text>
+            <text x="22" y="69" text-anchor="middle" font-size="12" font-weight="900">9</text>
+            <!-- 10:35 hands -->
+            <line x1="65" y1="65" x2="42" y2="46" stroke="#0f172a" stroke-width="5" stroke-linecap="round" />
+            <line x1="65" y1="65" x2="40" y2="102" stroke="#e11d48" stroke-width="3.5" stroke-linecap="round" />
+            <circle cx="65" cy="65" r="4" fill="#0f172a" />
+          </svg>
+        `;
+      }
+
+      if (code === 'rect_6_4') {
+        return `
+          <svg width="310" height="145" viewBox="0 0 310 145">
+            <rect x="55" y="22" width="180" height="86" fill="#eef2ff" stroke="#4f46e5" stroke-width="4" rx="4" />
+            <text x="145" y="128" text-anchor="middle" font-size="17" font-weight="900" fill="#0f172a">6 cm</text>
+            <text x="266" y="70" text-anchor="middle" font-size="17" font-weight="900" fill="#0f172a">4 cm</text>
+          </svg>
+        `;
+      }
+
+      if (code === 'pyramid_3d') {
+        return `
+          <svg width="180" height="140" viewBox="0 0 180 140">
+            <!-- Base -->
+            <polygon points="35,112 115,112 145,84 65,84" fill="#eef2ff" stroke="#334155" stroke-width="2.5" />
+            <!-- Hidden edges -->
+            <line x1="65" y1="84" x2="90" y2="20" stroke="#64748b" stroke-width="2" stroke-dasharray="4,4" />
+            <!-- Visible edges -->
+            <line x1="35" y1="112" x2="90" y2="20" stroke="#0f172a" stroke-width="3" />
+            <line x1="115" y1="112" x2="90" y2="20" stroke="#0f172a" stroke-width="3" />
+            <line x1="145" y1="84" x2="90" y2="20" stroke="#0f172a" stroke-width="3" />
+            <text x="90" y="133" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">Square-Based Pyramid</text>
+          </svg>
+        `;
+      }
+
+      if (code === 'angles_shapes') {
+        return `
+          <svg width="370" height="105" viewBox="0 0 370 105">
+            <rect x="16" y="16" width="54" height="54" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3" />
+            <text x="43" y="92" text-anchor="middle" font-size="11" font-weight="800">Square</text>
+
+            <rect x="92" y="24" width="76" height="46" fill="#d1fae5" stroke="#047857" stroke-width="3" />
+            <text x="130" y="92" text-anchor="middle" font-size="11" font-weight="800">Rectangle</text>
+
+            <polygon points="218,16 188,70 248,70" fill="#fef3c7" stroke="#b45309" stroke-width="3" />
+            <text x="218" y="92" text-anchor="middle" font-size="11" font-weight="800">Equilateral</text>
+
+            <polygon points="282,16 282,70 342,70" fill="#ffe4e6" stroke="#be123c" stroke-width="3" />
+            <text x="312" y="92" text-anchor="middle" font-size="11" font-weight="800">Right-Angled</text>
+          </svg>
+        `;
+      }
+
+      if (code === 'coord_grid') {
+        let lines = '';
+        for (let i = 0; i <= 6; i++) {
+          const x = 36 + i * 28;
+          const y = 186 - i * 28;
+          lines += `<line x1="${x}" y1="18" x2="${x}" y2="186" stroke="#cbd5e1" stroke-width="1.5" />`;
+          lines += `<line x1="36" y1="${y}" x2="204" y2="${y}" stroke="#cbd5e1" stroke-width="1.5" />`;
+          lines += `<text x="${x}" y="202" text-anchor="middle" font-size="11" font-weight="800">${i}</text>`;
+          lines += `<text x="24" y="${y + 4}" text-anchor="end" font-size="11" font-weight="800">${i}</text>`;
+        }
+        // Star at (2, 4) -> x = 36 + 2*28 = 92, y = 186 - 4*28 = 74
+        return `
+          <svg width="230" height="215" viewBox="0 0 230 215">
+            ${lines}
+            <line x1="36" y1="186" x2="208" y2="186" stroke="#0f172a" stroke-width="2.5" />
+            <line x1="36" y1="18" x2="36" y2="186" stroke="#0f172a" stroke-width="2.5" />
+            <circle cx="92" cy="74" r="9" fill="#f59e0b" stroke="#0f172a" stroke-width="2" />
+            <text x="105" y="70" font-size="12" font-weight="900" fill="#0f172a">Star (2, 4)</text>
+          </svg>
+        `;
+      }
+
+      if (code === 'symmetry_letters') {
+        return `
+          <svg width="310" height="76" viewBox="0 0 310 76">
+            ${['A', 'E', 'H', 'T'].map((ch, i) => `
+              <g transform="translate(${12 + i * 74}, 8)">
+                <rect width="60" height="60" rx="12" fill="#ffffff" stroke="#334155" stroke-width="2.5" />
+                <text x="30" y="43" text-anchor="middle" font-size="34" font-weight="900" fill="#0f172a">${ch}</text>
+              </g>
+            `).join('')}
+          </svg>
+        `;
+      }
+
+      if (code === 'pictogram_fruit') {
+        const rows = [
+          { name: 'Apples', count: 5 },
+          { name: 'Bananas', count: 4 },
+          { name: 'Grapes', count: 6 },
+          { name: 'Oranges', count: 3 }
+        ];
+        return `
+          <div style="width:100%;max-width:440px;">
+            <div style="background:#fef3c7;border:1px solid #fcd34d;padding:6px 12px;border-radius:10px;font-size:13px;font-weight:900;text-align:center;margin-bottom:8px;">
+              Key: &#127822; = 2 pupils
+            </div>
+            <table class="carroll-table">
+              <tr><th>Fruit</th><th>Votes</th></tr>
+              ${rows.map(r => `
+                <tr>
+                  <td>${r.name}</td>
+                  <td style="text-align:left;font-size:20px;letter-spacing:4px;">${'🍎'.repeat(r.count)}</td>
+                </tr>
+              `).join('')}
+            </table>
+          </div>
+        `;
+      }
+
+      if (code === 'tally_pets') {
+        const gate = `<svg width="34" height="22" viewBox="0 0 34 22" style="display:inline-block;vertical-align:middle;margin-right:6px;">
+          <line x1="4" y1="2" x2="4" y2="20" stroke="#0f172a" stroke-width="2.5"/>
+          <line x1="11" y1="2" x2="11" y2="20" stroke="#0f172a" stroke-width="2.5"/>
+          <line x1="18" y1="2" x2="18" y2="20" stroke="#0f172a" stroke-width="2.5"/>
+          <line x1="25" y1="2" x2="25" y2="20" stroke="#0f172a" stroke-width="2.5"/>
+          <line x1="1" y1="18" x2="30" y2="4" stroke="#e11d48" stroke-width="2.5"/>
+        </svg>`;
+        const single = (n) => `<svg width="${n * 8 + 4}" height="22" viewBox="0 0 ${n * 8 + 4} 22" style="display:inline-block;vertical-align:middle;">
+          ${Array.from({ length: n }, (_, i) => `<line x1="${4 + i * 8}" y1="2" x2="${4 + i * 8}" y2="20" stroke="#0f172a" stroke-width="2.5"/>`).join('')}
+        </svg>`;
+        return `
+          <table class="carroll-table" style="max-width:420px;">
+            <tr><th>Pet</th><th>Tally</th></tr>
+            <tr><td>Dog</td><td style="text-align:left;">${gate}${gate}${single(2)}</td></tr>
+            <tr><td>Cat</td><td style="text-align:left;">${gate}${single(4)}</td></tr>
+            <tr><td>Hamster</td><td style="text-align:left;">${single(4)}</td></tr>
+            <tr><td>Fish</td><td style="text-align:left;">${gate}${single(1)}</td></tr>
+          </table>
+        `;
+      }
+
+      if (code === 'spinner_even') {
+        return `
+          <svg width="160" height="160" viewBox="0 0 160 160">
+            <circle cx="80" cy="80" r="68" fill="#eef2ff" stroke="#0f172a" stroke-width="4" />
+            <line x1="80" y1="12" x2="80" y2="148" stroke="#0f172a" stroke-width="3" />
+            <line x1="12" y1="80" x2="148" y2="80" stroke="#0f172a" stroke-width="3" />
+            <text x="52" y="56" text-anchor="middle" font-size="22" font-weight="900">2</text>
+            <text x="108" y="56" text-anchor="middle" font-size="22" font-weight="900">4</text>
+            <text x="52" y="114" text-anchor="middle" font-size="22" font-weight="900">6</text>
+            <text x="108" y="114" text-anchor="middle" font-size="22" font-weight="900">8</text>
+            <circle cx="80" cy="80" r="7" fill="#e11d48" />
+          </svg>
+        `;
+      }
+
+      return '';
+    }
+
+    // =========================================================================
+    // 4. ROUGH-WORK SCRATCHPAD ENGINE (ZERO HINTS, BLANK / GRID / NUMBER LINE)
+    // =========================================================================
+    const padCanvas = document.getElementById('scratch-canvas');
+    const padCtx = padCanvas.getContext('2d');
+
+    function toggleScratchpad() {
+      padOpen = !padOpen;
+      const aside = document.getElementById('scratch-aside');
+      const ws = document.getElementById('exam-workspace');
+      const btn = document.getElementById('btn-toggle-pad');
+
+      if (padOpen) {
+        aside.classList.remove('hidden');
+        ws.classList.add('with-pad');
+        btn.classList.add('active');
+        setTimeout(resizePadKeepInk, 40);
+      } else {
+        aside.classList.add('hidden');
+        ws.classList.remove('with-pad');
+        btn.classList.remove('active');
+      }
+    }
+
+    function setPadBg(bg) {
+      padBg = bg;
+      clearPad();
+    }
+
+    function pushPadHistory() {
+      try {
+        if (padHistory.length > 15) padHistory.shift();
+        padHistory.push(padCanvas.toDataURL());
+      } catch (e) {}
+    }
+
+    function undoPad() {
+      if (!padHistory.length) return;
+      const img = new Image();
+      img.onload = () => {
+        padCtx.clearRect(0, 0, padCanvas.width, padCanvas.height);
+        padCtx.drawImage(img, 0, 0);
+      };
+      img.src = padHistory.pop();
+    }
+
+    function drawPadTemplate() {
+      const w = padCanvas.width;
+      const h = padCanvas.height;
+      padCtx.save();
+      padCtx.fillStyle = '#ffffff';
+      padCtx.fillRect(0, 0, w, h);
+
+      if (padBg === 'grid') {
+        padCtx.strokeStyle = '#e2e8f0';
+        padCtx.lineWidth = 1;
+        for (let x = 0; x < w; x += 26) { padCtx.beginPath(); padCtx.moveTo(x, 0); padCtx.lineTo(x, h); padCtx.stroke(); }
+        for (let y = 0; y < h; y += 26) { padCtx.beginPath(); padCtx.moveTo(0, y); padCtx.lineTo(w, y); padCtx.stroke(); }
+      } else if (padBg === 'numberline') {
+        const y = Math.round(h * 0.55);
+        padCtx.strokeStyle = '#334155';
+        padCtx.lineWidth = 3;
+        padCtx.beginPath();
+        padCtx.moveTo(28, y);
+        padCtx.lineTo(w - 28, y);
+        padCtx.stroke();
+
+        for (let i = 0; i <= 10; i++) {
+          const x = 28 + ((w - 56) * i) / 10;
+          padCtx.beginPath();
+          padCtx.moveTo(x, y - 9);
+          padCtx.lineTo(x, y + 9);
+          padCtx.stroke();
+        }
+      }
+      padCtx.restore();
+    }
+
+    function clearPad() {
+      pushPadHistory();
+      const wrap = document.getElementById('scratch-wrap');
+      padCanvas.width = wrap.clientWidth || 420;
+      padCanvas.height = wrap.clientHeight || 380;
+      drawPadTemplate();
+    }
+
+    function resizePadKeepInk() {
+      const wrap = document.getElementById('scratch-wrap');
+      if (!wrap || wrap.clientWidth === 0) return;
+      const snap = document.createElement('canvas');
+      snap.width = padCanvas.width;
+      snap.height = padCanvas.height;
+      snap.getContext('2d').drawImage(padCanvas, 0, 0);
+
+      padCanvas.width = wrap.clientWidth;
+      padCanvas.height = wrap.clientHeight;
+      drawPadTemplate();
+      padCtx.drawImage(snap, 0, 0);
+    }
+
+    function getPadPos(e) {
+      const r = padCanvas.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: cx - r.left, y: cy - r.top };
+    }
+
+    padCanvas.addEventListener('mousedown', e => { pushPadHistory(); padDrawing = true; const p = getPadPos(e); padLx = p.x; padLy = p.y; });
+    padCanvas.addEventListener('mousemove', e => {
+      if (!padDrawing) return;
+      const p = getPadPos(e);
+      padCtx.save();
+      padCtx.lineCap = 'round';
+      padCtx.lineJoin = 'round';
+      padCtx.strokeStyle = '#1e293b';
+      padCtx.lineWidth = 3.5;
+      padCtx.beginPath();
+      padCtx.moveTo(padLx, padLy);
+      padCtx.lineTo(p.x, p.y);
+      padCtx.stroke();
+      padCtx.restore();
+      padLx = p.x; padLy = p.y;
+    });
+    window.addEventListener('mouseup', () => { padDrawing = false; });
+
+    padCanvas.addEventListener('touchstart', e => { pushPadHistory(); padDrawing = true; const p = getPadPos(e); padLx = p.x; padLy = p.y; }, { passive: false });
+    padCanvas.addEventListener('touchmove', e => {
+      if (!padDrawing) return;
+      if (e.cancelable) e.preventDefault();
+      const p = getPadPos(e);
+      padCtx.save();
+      padCtx.lineCap = 'round';
+      padCtx.lineJoin = 'round';
+      padCtx.strokeStyle = '#1e293b';
+      padCtx.lineWidth = 3.5;
+      padCtx.beginPath();
+      padCtx.moveTo(padLx, padLy);
+      padCtx.lineTo(p.x, p.y);
+      padCtx.stroke();
+      padCtx.restore();
+      padLx = p.x; padLy = p.y;
+    }, { passive: false });
+    window.addEventListener('touchend', () => { padDrawing = false; });
+
+    // =========================================================================
+    // 5. SUBMISSION & POST-TEST DIAGNOSTIC REPORT
+    // =========================================================================
+    let gradedItems = [];
+
+    function openSubmitModal() {
+      const answered = countAnswered();
+      const unanswered = QUESTIONS.length - answered;
+      const note = document.getElementById('modal-unanswered-note');
+      if (unanswered > 0) {
+        note.textContent = `The class has answered ${answered} of ${QUESTIONS.length} questions (${unanswered} still blank). Are you ready to submit and view the diagnostic report?`;
+      } else {
+        note.textContent = `All ${QUESTIONS.length} questions are answered! Ready to submit and view the class diagnostic report?`;
+      }
+      document.getElementById('submit-modal').classList.remove('hidden');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submit-modal').classList.add('hidden');
+    }
+
+    function submitAssessment() {
+      closeSubmitModal();
+      document.getElementById('screen-exam').classList.add('hidden');
+      document.getElementById('hud-exam-controls').classList.add('hidden');
+      document.getElementById('screen-results').classList.remove('hidden');
+
+      const strands = {
+        'Mental Maths': { earned: 0, max: 0 },
+        'Number': { earned: 0, max: 0 },
+        'Measures': { earned: 0, max: 0 },
+        'Shape & Space': { earned: 0, max: 0 },
+        'Handling Data': { earned: 0, max: 0 }
+      };
+
+      let totalEarned = 0;
+      gradedItems = QUESTIONS.map(q => {
+        const raw = userAnswers[q.id];
+        const earned = q.grade(raw);
+        totalEarned += earned;
+        strands[q.strand].earned += earned;
+        strands[q.strand].max += q.marks;
+        return {
+          q,
+          earned,
+          isCorrect: earned === q.marks,
+          userText: q.formatUser(raw)
+        };
+      });
+
+      const pct = Math.round((totalEarned / 35) * 100);
+      document.getElementById('res-date').textContent = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+      document.getElementById('res-total-score').textContent = `${totalEarned} / 35`;
+      document.getElementById('res-percentage').textContent = `${pct}% Overall Accuracy`;
+
+      // Render 5 Strand Cards
+      document.getElementById('res-strands-grid').innerHTML = Object.keys(strands).map(name => {
+        const s = strands[name];
+        const sPct = Math.round((s.earned / s.max) * 100);
+        return `
+          <div class="strand-card">
+            <div style="font-size:12px;font-weight:900;color:#475569;">${name}</div>
+            <div style="font-size:22px;font-weight:900;color:#0f172a;margin-top:4px;">${s.earned} / ${s.max} <span style="font-size:13px;color:#4f46e5;">(${sPct}%)</span></div>
+            <div class="strand-bar-bg">
+              <div class="strand-bar-fill" style="width:${sPct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      filterReview('all');
+    }
+
+    function filterReview(mode) {
+      ['all', 'wrong', 'right'].forEach(m => {
+        document.getElementById(`rev-filter-${m}`).classList.toggle('selected', m === mode);
+      });
+
+      const list = gradedItems.filter(item => {
+        if (mode === 'wrong') return !item.isCorrect;
+        if (mode === 'right') return item.isCorrect;
+        return true;
+      });
+
+      const container = document.getElementById('res-review-list');
+      if (list.length === 0) {
+        container.innerHTML = `<div class="rev-item"><p style="margin:0;font-weight:800;">No questions in this filter!</p></div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => `
+        <div class="rev-item ${item.isCorrect ? 'right' : 'wrong'}">
+          <div class="rev-item-head">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="badge-num">${item.q.badge}</span>
+              <span class="badge-strand">${item.q.strand}</span>
+            </div>
+            <span class="rev-status-badge ${item.isCorrect ? 'badge-ok' : 'badge-no'}">
+              ${item.isCorrect ? '✓ Correct (1/1)' : '✗ Review (0/1)'}
+            </span>
+          </div>
+          <div style="font-size:16px;font-weight:900;margin-bottom:6px;">
+            ${item.q.isMental ? item.q.speechText : item.q.prompt}
+          </div>
+          <div class="rev-compare">
+            <span style="color:${item.isCorrect ? '#065f46' : '#9f1239'};">Class Answer: ${item.userText}</span>
+            <span style="color:#1e3a8a;">Correct Answer: ${item.q.correctDisplay}</span>
+          </div>
+          <div class="rev-explain">
+            <strong>Diagnostic Note:</strong> ${item.q.explanation}
+          </div>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>
