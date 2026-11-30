@@ -1,0 +1,2240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Primary 7 Progress Check in Maths (PTM-Style Assessment) — Board Review, Writing Area &amp; 100 Square</title>
+  <style>
+    /* =====================================================================
+       DESIGN SYSTEM & HIGH-CONTRAST BOARD STYLING (OFFLINE-FIRST)
+       ===================================================================== */
+    :root {
+      --bg-page: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --indigo: #4f46e5;
+      --indigo-dark: #3730a3;
+      --indigo-soft: #eef2ff;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --violet: #7c3aed;
+      --violet-soft: #f5f3ff;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 12px 28px -6px rgba(15, 23, 42, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       STICKY TOP BAR & DRAWERS (100 SQUARE)
+       ===================================================================== */
+    .topbar {
+      background: #0f172a;
+      color: #ffffff;
+      border-bottom: 4px solid var(--indigo);
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+    }
+
+    .topbar-inner {
+      max-width: 1720px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--indigo);
+      border: 2px solid #818cf8;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16.5px;
+      font-weight: 900;
+      margin: 0;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 11.5px;
+      color: #c7d2fe;
+      font-weight: 600;
+      margin: 2px 0 0;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-top {
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid transparent;
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .btn-top:active {
+      transform: scale(0.96);
+    }
+
+    .btn-top-sq {
+      background: var(--violet);
+      color: #ffffff;
+      border-color: #c4b5fd;
+    }
+
+    .btn-top-sq.is-open {
+      background: #6d28d9;
+      box-shadow: 0 0 0 2px #ddd6fe;
+    }
+
+    .btn-top-wa {
+      background: var(--emerald);
+      color: #ffffff;
+      border-color: #6ee7b7;
+    }
+
+    .btn-top-wa.is-open {
+      background: var(--emerald-dark);
+      box-shadow: 0 0 0 2px #a7f3d0;
+    }
+
+    .btn-top-reset {
+      background: #1e293b;
+      color: #f8fafc;
+      border-color: #475569;
+    }
+
+    /* 100 SQUARE PANEL */
+    .sq100-drawer {
+      background: #1e293b;
+      border-top: 1px solid #334155;
+      padding: 14px 18px 18px;
+      color: #ffffff;
+    }
+
+    .sq100-drawer-inner {
+      max-width: 1720px;
+      margin: 0 auto;
+    }
+
+    .sq100-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .sq100-title {
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #ddd6fe;
+    }
+
+    .sq100-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .sq-btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f1f5f9;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .sq-btn:active {
+      transform: scale(0.96);
+    }
+
+    .sq-btn.active-odd {
+      background: #7c3aed;
+      border-color: #ddd6fe;
+      color: #ffffff;
+    }
+
+    .sq-btn.active-even {
+      background: #059669;
+      border-color: #a7f3d0;
+      color: #ffffff;
+    }
+
+    .sq-btn.active-cols {
+      background: #4f46e5;
+      border-color: #fde047;
+      color: #ffffff;
+    }
+
+    .sq-btn-clear {
+      background: #e11d48;
+      border-color: #fda4af;
+      color: #ffffff;
+    }
+
+    .sq100-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (min-width: 980px) {
+      .sq100-layout {
+        grid-template-columns: minmax(360px, 560px) 1fr;
+      }
+    }
+
+    .sq100-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 4px;
+      background: #0f172a;
+      padding: 8px;
+      border-radius: 14px;
+      border: 2px solid #475569;
+    }
+
+    .sq-tile {
+      aspect-ratio: 1 / 1;
+      min-height: 32px;
+      border-radius: 7px;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.1s, background 0.12s;
+    }
+
+    .sq-tile:hover {
+      transform: scale(1.06);
+      z-index: 2;
+    }
+
+    .sq-tile.hl-odd {
+      background: #ede9fe;
+      color: #4c1d95;
+      border-color: #8b5cf6;
+    }
+
+    .sq-tile.hl-even {
+      background: #d1fae5;
+      color: #064e3b;
+      border-color: #10b981;
+    }
+
+    .sq-tile.hl-pinned {
+      background: #fbbf24 !important;
+      color: #0f172a !important;
+      border-color: #ffffff !important;
+      box-shadow: 0 0 0 2px #f59e0b;
+    }
+
+    .sq100-side {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    .pinned-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      min-height: 28px;
+    }
+
+    .pinned-chip {
+      background: #fbbf24;
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+
+    /* =====================================================================
+       MAIN SPLIT WORKSPACE (QUESTION STAGE + WRITING AREA)
+       ===================================================================== */
+    .workspace {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      max-width: 1720px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 1024px) {
+      .workspace.split-active {
+        flex-direction: row;
+        align-items: stretch;
+      }
+      .workspace.split-active .stage-pane {
+        flex: 1;
+        min-width: 0;
+      }
+      .workspace.split-active .writing-pane {
+        width: 47%;
+        border-top: none;
+        border-left: 4px solid var(--border);
+      }
+    }
+
+    .stage-pane {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      overflow-y: auto;
+    }
+
+    /* SECTION FILTERS & QUESTION PILL STRIP */
+    .nav-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px 15px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-tab {
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .filter-tab.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .q-jump-btn {
+      min-width: 38px;
+      height: 34px;
+      padding: 0 7px;
+      border-radius: 9px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .q-jump-btn.active {
+      background: var(--indigo);
+      border-color: var(--indigo-dark);
+      color: #ffffff;
+      transform: scale(1.06);
+    }
+
+    /* MAIN QUESTION CARD (STRICT ZERO-SPOILER DEFAULT VIEW) */
+    .question-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .q-header-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .q-num-badge {
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      padding: 6px 13px;
+      border-radius: 10px;
+    }
+
+    .q-strand-badge {
+      background: var(--indigo-soft);
+      color: var(--indigo-dark);
+      border: 1px solid #c7d2fe;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .q-marks-badge {
+      background: var(--surface-alt);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .q-header-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-step {
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 800;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .btn-step:hover {
+      background: var(--surface-alt);
+    }
+
+    .btn-step-next {
+      background: var(--indigo);
+      border-color: var(--indigo-dark);
+      color: #ffffff;
+    }
+
+    .btn-step-next:hover {
+      background: #4338ca;
+    }
+
+    /* MENTAL MATHS READ-ALOUD ROW */
+    .mental-bar {
+      background: var(--indigo-soft);
+      border: 2px solid #a5b4fc;
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn-read-aloud {
+      background: var(--indigo);
+      color: #ffffff;
+      border: none;
+      border-bottom: 4px solid var(--indigo-dark);
+      border-radius: 13px;
+      padding: 11px 18px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-read-aloud:active {
+      transform: scale(0.97);
+    }
+
+    .q-prompt {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+
+    @media (min-width: 640px) {
+      .q-prompt {
+        font-size: 29px;
+      }
+    }
+
+    /* INLINE SVG DIAGRAM CONTAINER */
+    .diagram-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: auto;
+    }
+
+    /* 4 STRICTLY LOCKED MANUAL REVEAL BUTTONS */
+    .reveal-controls {
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+
+    @media (min-width: 560px) {
+      .reveal-controls {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .reveal-controls {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .btn-reveal {
+      padding: 12px 14px;
+      border-radius: 13px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.1s, filter 0.12s;
+    }
+
+    .btn-reveal:active {
+      transform: scale(0.97);
+    }
+
+    .rev-trap {
+      background: var(--rose-soft);
+      border: 2px solid #fb7185;
+      color: #881337;
+    }
+
+    .rev-hint {
+      background: var(--amber-soft);
+      border: 2px solid #fbbf24;
+      color: #78350f;
+    }
+
+    .rev-steps {
+      background: var(--blue-soft);
+      border: 2px solid #60a5fa;
+      color: #1e3a8a;
+    }
+
+    .rev-ans {
+      background: var(--emerald);
+      border: 2px solid var(--emerald-dark);
+      color: #ffffff;
+    }
+
+    /* REVEAL CARDS (ALL HIDDEN BY DEFAULT) */
+    .reveal-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rev-card {
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+
+    .card-trap {
+      background: var(--rose-soft);
+      border: 2px solid #fda4af;
+      color: #881337;
+    }
+
+    .card-hint {
+      background: var(--amber-soft);
+      border: 2px solid #fcd34d;
+      color: #78350f;
+    }
+
+    .card-steps {
+      background: var(--blue-soft);
+      border: 2px solid #93c5fd;
+      color: #1e3a8a;
+    }
+
+    .card-ans {
+      background: var(--emerald-soft);
+      border: 2px solid #10b981;
+      color: #064e3b;
+    }
+
+    .rev-card-title {
+      font-size: 11.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 0 0 8px;
+      display: block;
+    }
+
+    .rev-card-body {
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.48;
+      margin: 0;
+    }
+
+    .steps-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14.5px;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .ans-value {
+      font-size: 26px;
+      font-weight: 900;
+      margin: 0;
+    }
+
+    /* =====================================================================
+       TOGGLEABLE TOUCH / PEN WRITING AREA
+       ===================================================================== */
+    .writing-pane {
+      background: var(--surface);
+      border-top: 4px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -8px 0 24px rgba(15, 23, 42, 0.12);
+      z-index: 30;
+    }
+
+    .writing-pane.expanded-full {
+      width: 100% !important;
+      border-left: none !important;
+    }
+
+    .wa-toolbar {
+      background: #1e293b;
+      color: #ffffff;
+      padding: 9px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid #334155;
+    }
+
+    .wa-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ink-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      cursor: pointer;
+    }
+
+    .ink-dot.active {
+      box-shadow: 0 0 0 2px #0f172a, 0 0 0 4px #34d399;
+    }
+
+    .wa-btn {
+      background: #334155;
+      color: #ffffff;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .wa-btn.active-tool {
+      background: #fbbf24;
+      color: #0f172a;
+      border-color: #fde68a;
+    }
+
+    .wa-select {
+      background: #0f172a;
+      color: #ffffff;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 12px;
+      font-weight: 800;
+      outline: none;
+    }
+
+    .wa-canvas-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 430px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    @media (min-width: 1024px) {
+      .wa-canvas-wrap {
+        min-height: calc(100vh - 96px);
+      }
+    }
+
+    #wa-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">P7</div>
+        <div>
+          <h1 class="brand-title">Primary 7 Progress Check in Maths (PTM-Style Assessment)</h1>
+          <p class="brand-sub">Whole-Class Board Review &bull; 35 Marks (10 Mental Maths + 25 Written Questions)</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" id="btn-toggle-sq100" class="btn-top btn-top-sq" onclick="toggle100Square()">
+          <span>&#128290;</span>
+          <span>100 Square</span>
+        </button>
+
+        <button type="button" id="btn-toggle-wa" class="btn-top btn-top-wa" onclick="toggleWritingArea()">
+          <span>&#9999;&#65039;</span>
+          <span id="wa-toggle-label">Writing Area</span>
+        </button>
+
+        <button type="button" class="btn-top btn-top-reset" onclick="resetReveals()">
+          <span>&#128260;</span>
+          <span>Reset Reveals</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- TOP-BAR TOGGLEABLE 100 SQUARE PANEL -->
+    <div id="sq100-panel" class="sq100-drawer hidden">
+      <div class="sq100-drawer-inner">
+        <div class="sq100-top-bar">
+          <span class="sq100-title">&#128290; Interactive 100 Square (1–100) &bull; Tap Any Tile to Highlight / Pin</span>
+          <div class="sq100-controls">
+            <button type="button" id="sq-btn-odd" class="sq-btn" onclick="set100SquareMode('odd')">
+              Highlight Odd Numbers
+            </button>
+            <button type="button" id="sq-btn-even" class="sq-btn" onclick="set100SquareMode('even')">
+              Highlight Even Numbers
+            </button>
+            <button type="button" id="sq-btn-cols" class="sq-btn" onclick="set100SquareMode('cols')">
+              Show Odd vs Even Columns
+            </button>
+            <button type="button" class="sq-btn sq-btn-clear" onclick="clear100SquareHighlights()">
+              Clear highlights
+            </button>
+          </div>
+        </div>
+
+        <div class="sq100-layout">
+          <div id="sq100-grid" class="sq100-grid"></div>
+
+          <div class="sq100-side">
+            <div style="font-size:11.5px;font-weight:900;text-transform:uppercase;letter-spacing:0.05em;color:#fde047;margin-bottom:6px;">
+              Board Explorer Guide
+            </div>
+            <p id="sq100-status-text" style="margin:0 0 10px;font-weight:700;color:#f8fafc;">
+              Select <strong>Highlight Odd Numbers</strong>, <strong>Highlight Even Numbers</strong>, or <strong>Show Odd vs Even Columns</strong>, or tap any number (1–100) to highlight it in amber/gold.
+            </p>
+            <div style="font-size:12px;color:#cbd5e1;margin-bottom:6px;">
+              <strong>Odd endings:</strong> 1, 3, 5, 7, 9 &nbsp;|&nbsp; <strong>Even endings:</strong> 0, 2, 4, 6, 8
+            </div>
+            <div style="font-size:12px;font-weight:800;color:#fde68a;">
+              Pinned / Highlighted Numbers:
+            </div>
+            <div id="sq100-pinned-list" class="pinned-list">
+              <span style="font-size:12px;color:#94a3b8;">None pinned yet</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <div id="workspace" class="workspace">
+
+    <!-- QUESTION STAGE PANE -->
+    <main id="stage-pane" class="stage-pane">
+
+      <!-- SECTION FILTER TABS & QUICK JUMP STRIP -->
+      <section class="nav-card">
+        <div class="filter-row">
+          <button type="button" class="filter-tab active" data-filter="all" onclick="setFilter('all')">All 35 Items</button>
+          <button type="button" class="filter-tab" data-filter="mental" onclick="setFilter('mental')">Part 1: Mental Maths (M1–M10)</button>
+          <button type="button" class="filter-tab" data-filter="secA" onclick="setFilter('secA')">Section A: Number (Q1–Q12)</button>
+          <button type="button" class="filter-tab" data-filter="secB" onclick="setFilter('secB')">Section B: Measures (Q13–Q17)</button>
+          <button type="button" class="filter-tab" data-filter="secC" onclick="setFilter('secC')">Section C: Shape &amp; Space (Q18–Q21)</button>
+          <button type="button" class="filter-tab" data-filter="secD" onclick="setFilter('secD')">Section D: Handling Data (Q22–Q25)</button>
+        </div>
+
+        <div id="question-pills" class="pills-wrap"></div>
+      </section>
+
+      <!-- ACTIVE QUESTION CARD (100% ZERO-SPOILER DEFAULT VIEW) -->
+      <section class="question-card">
+
+        <!-- Card Top Header & Prev / Next Controls -->
+        <div class="q-header">
+          <div class="q-header-left">
+            <span id="q-num-badge" class="q-num-badge">Mental Maths 1 of 10</span>
+            <span id="q-strand-badge" class="q-strand-badge">Part 1: Mental Maths</span>
+            <span id="q-marks-badge" class="q-marks-badge">1 Mark</span>
+          </div>
+
+          <div class="q-header-nav">
+            <button type="button" class="btn-step" onclick="prevQuestion()">&larr; Previous</button>
+            <button type="button" class="btn-step btn-step-next" onclick="nextQuestion()">Next &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Read-Aloud Speech Button for Mental Maths (M1–M10) -->
+        <div id="mental-speech-box" class="mental-bar hidden">
+          <div>
+            <div style="font-size:12px;font-weight:900;text-transform:uppercase;color:#3730a3;">
+              Mental Maths Audio Prompt
+            </div>
+            <div id="speech-feedback" style="font-size:13px;font-weight:700;color:#1e1b4b;margin-top:2px;">
+              Tap Read Aloud to speak this question for the class.
+            </div>
+          </div>
+          <button type="button" class="btn-read-aloud" onclick="readQuestionAloud()">
+            <span>&#128264;</span>
+            <span>Read Aloud</span>
+          </button>
+        </div>
+
+        <!-- Question Prompt -->
+        <h2 id="q-prompt" class="q-prompt">Question prompt</h2>
+
+        <!-- Custom Inline SVG Diagram (Shown only when question includes a diagram) -->
+        <div id="q-diagram" class="diagram-box hidden"></div>
+
+        <!-- Four Strictly Locked Manual Reveal Buttons -->
+        <div class="reveal-controls">
+          <button type="button" id="btn-rev-trap" class="btn-reveal rev-trap" onclick="toggleReveal('trap')">
+            <span>&#128269;</span>
+            <span>Reveal Class Trap</span>
+          </button>
+
+          <button type="button" id="btn-rev-hint" class="btn-reveal rev-hint" onclick="toggleReveal('hint')">
+            <span>&#128161;</span>
+            <span>Reveal Visual / Method Hint</span>
+          </button>
+
+          <button type="button" id="btn-rev-steps" class="btn-reveal rev-steps" onclick="toggleReveal('steps')">
+            <span>&#129692;</span>
+            <span>Reveal Step-by-Step</span>
+          </button>
+
+          <button type="button" id="btn-rev-ans" class="btn-reveal rev-ans" onclick="toggleReveal('ans')">
+            <span>&#9989;</span>
+            <span>Reveal Answer</span>
+          </button>
+        </div>
+
+        <!-- Hidden-by-Default Reveal Cards -->
+        <div class="reveal-cards">
+          <div id="card-trap" class="rev-card card-trap hidden">
+            <span class="rev-card-title">&#128269; Common Class Trap</span>
+            <p id="text-trap" class="rev-card-body"></p>
+          </div>
+
+          <div id="card-hint" class="rev-card card-hint hidden">
+            <span class="rev-card-title">&#128161; Visual / Method Hint</span>
+            <p id="text-hint" class="rev-card-body"></p>
+          </div>
+
+          <div id="card-steps" class="rev-card card-steps hidden">
+            <span class="rev-card-title">&#129692; Step-by-Step Working</span>
+            <ol id="list-steps" class="steps-list"></ol>
+          </div>
+
+          <div id="card-ans" class="rev-card card-ans hidden">
+            <span class="rev-card-title">&#9989; Answer</span>
+            <p id="text-ans" class="ans-value"></p>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- TOGGLEABLE WRITING AREA (SPLIT-SCREEN OR EXPANDED BOARD PAD) -->
+    <aside id="writing-pane" class="writing-pane hidden">
+      <div class="wa-toolbar">
+        <div class="wa-group">
+          <span style="font-size:12px;font-weight:900;color:#34d399;margin-right:2px;">WRITING AREA</span>
+          <button type="button" class="ink-dot active" data-ink="#0f172a" style="background:#0f172a;" onclick="setInk('#0f172a')" title="Black Ink"></button>
+          <button type="button" class="ink-dot" data-ink="#2563eb" style="background:#2563eb;" onclick="setInk('#2563eb')" title="Blue Ink"></button>
+          <button type="button" class="ink-dot" data-ink="#dc2626" style="background:#dc2626;" onclick="setInk('#dc2626')" title="Red Ink"></button>
+          <button type="button" class="ink-dot" data-ink="#059669" style="background:#059669;" onclick="setInk('#059669')" title="Emerald Ink"></button>
+          <button type="button" id="btn-wa-eraser" class="wa-btn" onclick="setEraser()">Eraser</button>
+        </div>
+
+        <div class="wa-group">
+          <select id="wa-bg-select" class="wa-select" onchange="setWritingBg(this.value)">
+            <option value="blank">Blank</option>
+            <option value="grid">Squared Grid</option>
+            <option value="numberline">Empty Number Line</option>
+            <option value="pv">Place Value Columns</option>
+          </select>
+
+          <button type="button" class="wa-btn" onclick="undoWriting()">Undo</button>
+          <button type="button" class="wa-btn" style="background:#e11d48;border-color:#fda4af;" onclick="clearWriting()">Clear</button>
+          <button type="button" id="btn-wa-expand" class="wa-btn" style="background:#4f46e5;border-color:#818cf8;" onclick="toggleExpandWriting()">Expand Board</button>
+          <button type="button" class="wa-btn" onclick="toggleWritingArea()" title="Close Writing Area">&times;</button>
+        </div>
+      </div>
+
+      <div id="wa-canvas-wrap" class="wa-canvas-wrap">
+        <canvas id="wa-canvas"></canvas>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    /* =====================================================================
+       1. COMPLETE 35-MARK PRIMARY 7 (PTM-STYLE) QUESTION BANK
+          (10 Mental Maths M1-M10 + 25 Written Q1-Q25; 100% Anonymous)
+       ===================================================================== */
+    const ITEMS = [
+      // --- PART 1: MENTAL MATHS (M1–M10, 10 marks) ---
+      {
+        id: 'M1',
+        label: 'M1',
+        badge: 'Mental Maths 1 of 10',
+        strand: 'Part 1: Mental Maths • Number (Fluency)',
+        marks: 1,
+        isMental: true,
+        prompt: 'Mental Maths 1: Listen carefully and write the number in figures.',
+        speechText: 'Question 1. Write the number three hundred and four thousand, and eighty in figures.',
+        trap: 'Writing 304,800 or omitting the zero in the ten-thousands or ones place.',
+        hint: 'Set out hundred-thousands, ten-thousands, thousands, hundreds, tens, and ones columns before writing digits.',
+        steps: [
+          'Three hundred and four thousand = 304,000.',
+          'Add eighty = 80.',
+          'Combine to get 304,080.'
+        ],
+        answer: '304,080'
+      },
+      {
+        id: 'M2',
+        label: 'M2',
+        badge: 'Mental Maths 2 of 10',
+        strand: 'Part 1: Mental Maths • Number (Fluency)',
+        marks: 1,
+        isMental: true,
+        prompt: 'Mental Maths 2: Listen carefully and round the number to the nearest 100.',
+        speechText: 'Question 2. Round 4,672 to the nearest 100.',
+        trap: 'Rounding to the nearest 10 (4,670) or rounding down to 4,600.',
+        hint: 'Check the tens digit (72) against the halfway mark of 50 between 4,600 and 4,700.',
+        steps: [
+          '4,672 lies between 4,600 and 4,700.',
+          'The tens value is 72 (50 or more), so round up.',
+          'Nearest 100 = 4,700.'
+        ],
+        answer: '4,700'
+      },
+      {
+        id: 'M3',
+        label: 'M3',
+        badge: 'Mental Maths 3 of 10',
+        strand: 'Part 1: Mental Maths • Number (Fluency)',
+        marks: 1,
+        isMental: true,
+        prompt: 'Mental Maths 3: Listen carefully and work out the subtraction.',
+        speechText: 'Question 3. What is 1,000 minus 360?',
+        trap: 'Writing 740 or falling into the 1,100 trap.',
+        hint: 'Subtract 300 first to reach 700, then subtract 60 more.',
+        steps: [
+          '1,000 − 300 = 700.',
+          '700 − 60 = 640.',
+          'Check: 640 + 360 = 1,000.'
+        ],
+        answer: '640'
+      },
+      {
+        id: 'M4',
+        label: 'M4',
+        badge: 'Mental Maths 4 of 10',
+        strand: 'Part 1: Mental Maths • Number (Fluency)',
+        marks: 1,
+        isMental: true,
+        prompt: 'Mental Maths 4: Listen carefully and complete the division.',
+        speechText: 'Question 4. Divide 4,500 by 100.',
+        trap: 'Multiplying by 100 (450,000) or leaving a trailing zero (450).',
+        hint: 'Dividing by 100 shifts every digit two places to the right.',
+        steps: [
+          '4,500 ÷ 10 = 450.',
+          '450 ÷ 10 = 45.',
+          '4,500 ÷ 100 = 45.'
+        ],
+        answer: '45'
+      },
+      {
+        id: 'M5',
+        label: 'M5',
+        badge: 'Mental Maths 5 of 10',
+        strand: 'Part 1: Mental Maths • Number (Conceptual)',
+        marks: 1,
+        isMental: true,
+        prompt: 'Mental Maths 5: Listen carefully and find the percentage.',
+        speechText: 'Question 5. What is 10 percent of 240?',
+        trap: 'Subtracting 10 from 240 (230) or dividing by 100 instead of 10.',
+        hint: '10% is equal to one-tenth (divide by 10).',
+        steps: [
+          '10% = 1/10.',
+          '240 ÷ 10 = 24.'
+        ],
+        answer: '24'
+      },
+      {
+        id: 'M6',
+        label: 'M6',
+        badge: 'Mental Maths 6 of 10',
+        strand: 'Part 1: Mental Maths • Number (Conceptual)',
+        marks: 1,
+        isMental: true,
+        prompt: 'Mental Maths 6: Listen carefully and find the fraction of the number.',
+        speechText: 'Question 6. Find three quarters of 36.',
+        trap: 'Finding only one quarter (9) and forgetting to multiply by 3.',
+        hint: 'Divide 36 by 4 to find 1/4, then multiply by 3.',
+        steps: [
+          '1/4 of 36 = 36 ÷ 4 = 9.',
+          '3/4 of 36 = 9 × 3 = 27.'
+        ],
+        answer: '27'
+      },
+      {
+        id: 'M7',
+        label: 'M7',
+        badge: 'Mental Maths 7 of 10',
+        strand: 'Part 1: Mental Maths • Measures (Fluency)',
+        marks: 1,
+        isMental: true,
+        prompt: 'Mental Maths 7: Listen carefully and convert the unit.',
+        speechText: 'Question 7. How many metres are in 3.5 kilometres?',
+        trap: 'Writing 350 m or 35,000 m.',
+        hint: '1 kilometre equals 1,000 metres.',
+        steps: [
+          '3 km = 3,000 m.',
+          '0.5 km = 500 m.',
+          '3,000 + 500 = 3,500 m.'
+        ],
+        answer: '3,500 m'
+      },
+      {
+        id: 'M8',
+        label: 'M8',
+        badge: 'Mental Maths 8 of 10',
+        strand: 'Part 1: Mental Maths • Measures (Problem Solving)',
+        marks: 1,
+        isMental: true,
+        prompt: 'Mental Maths 8: Listen carefully and calculate the change.',
+        speechText: 'Question 8. An item costs £6.40. How much change do you get from a £10 note?',
+        trap: 'Writing £4.60 (making £11.00 total) or adding £10.00 + £6.40.',
+        hint: 'Count up from £6.40 to £7.00 first, then from £7.00 to £10.00.',
+        steps: [
+          '£6.40 + 60p = £7.00.',
+          '£7.00 + £3.00 = £10.00.',
+          'Total change = £3.60.'
+        ],
+        answer: '£3.60'
+      },
+      {
+        id: 'M9',
+        label: 'M9',
+        badge: 'Mental Maths 9 of 10',
+        strand: 'Part 1: Mental Maths • Number (Conceptual)',
+        marks: 1,
+        isMental: true,
+        prompt: 'Mental Maths 9: Listen carefully and find the percentage.',
+        speechText: 'Question 9. What is 25 percent of 80?',
+        trap: 'Dividing 80 by 25 or writing 55.',
+        hint: '25% is the same as one quarter (divide by 4).',
+        steps: [
+          '25% = 1/4.',
+          '80 ÷ 4 = 20.'
+        ],
+        answer: '20'
+      },
+      {
+        id: 'M10',
+        label: 'M10',
+        badge: 'Mental Maths 10 of 10',
+        strand: 'Part 1: Mental Maths • Number (Reasoning)',
+        marks: 1,
+        isMental: true,
+        prompt: 'Mental Maths 10: Listen carefully and find the difference.',
+        speechText: 'Question 10. What is the difference between minus 4 and 6?',
+        trap: 'Writing 2 (6 − 4 = 2) instead of counting across zero.',
+        hint: 'Use a number line from −4 through 0 to 6 and count the total jump.',
+        steps: [
+          'From −4 to 0 is a gap of 4.',
+          'From 0 to 6 is a gap of 6.',
+          '4 + 6 = 10.'
+        ],
+        answer: '10'
+      },
+
+      // --- SECTION A: NUMBER (Q1–Q12, 12 marks) ---
+      {
+        id: 'Q1',
+        label: 'Q1',
+        badge: 'Written Q1 of 25',
+        strand: 'Section A: Number • Fluency',
+        marks: 1,
+        prompt: 'Write the number forty-eight thousand, three hundred and five in figures.',
+        trap: 'Writing 483005 (inserting extra zeros for "thousand" and "hundred") or 4835 (missing the tens zero placeholder).',
+        hint: 'Write the thousands group first (48), then three hundred and five with a 0 in the tens column.',
+        steps: [
+          'Forty-eight thousand = 48,000.',
+          'Three hundred and five = 305 (0 tens, 5 ones).',
+          'Combined value = 48,305.'
+        ],
+        answer: '48,305'
+      },
+      {
+        id: 'Q2',
+        label: 'Q2',
+        badge: 'Written Q2 of 25',
+        strand: 'Section A: Number • Conceptual Understanding',
+        marks: 1,
+        prompt: 'Look at these four digit cards. Use all four cards once to make the SMALLEST possible 4-digit number.',
+        diagram: 'cards_4951',
+        trap: 'Putting the largest digit first or repeating/omitting one of the four cards.',
+        hint: 'To make the smallest 4-digit number, place the smallest digit in the thousands column and build upwards.',
+        steps: [
+          'Smallest digit (1) goes in the thousands place.',
+          'Next smallest (4) goes in the hundreds place, then 5 in tens, then 9 in ones.',
+          'Smallest 4-digit number = 1,459.'
+        ],
+        answer: '1,459'
+      },
+      {
+        id: 'Q3',
+        label: 'Q3',
+        badge: 'Written Q3 of 25',
+        strand: 'Section A: Number • Conceptual Understanding',
+        marks: 1,
+        prompt: 'Choose the decimal that is GREATEST in value:   0.4   |   0.38   |   0.405   |   0.09',
+        trap: 'Choosing 0.09 because 9 is the largest single digit, or choosing 0.38 because it has two decimal places.',
+        hint: 'Compare the tenths column first, then pad trailing zeros so every decimal has three decimal places (0.400, 0.380, 0.405, 0.090).',
+        steps: [
+          '0.405 has 4 tenths (0.400 has 4 tenths, 0.380 has 3 tenths, 0.090 has 0 tenths).',
+          'Compare 0.405 against 0.400: 5 thousandths makes 0.405 greater than 0.4.',
+          'Greatest decimal = 0.405.'
+        ],
+        answer: '0.405'
+      },
+      {
+        id: 'Q4',
+        label: 'Q4',
+        badge: 'Written Q4 of 25',
+        strand: 'Section A: Number • Fluency',
+        marks: 1,
+        prompt: 'Write the missing number in this sequence:   −6,   −3,   0,   [   ],   6',
+        trap: 'Writing −3 or 0 again, or jumping in 2s instead of 3s.',
+        hint: 'Find the step size from −6 to −3 and from −3 to 0, then continue the same step past 0.',
+        steps: [
+          'Each step increases by +3 (−6 + 3 = −3; −3 + 3 = 0).',
+          'Add 3 to 0 to get 3.',
+          'Check next term: 3 + 3 = 6.'
+        ],
+        answer: '3'
+      },
+      {
+        id: 'Q5',
+        label: 'Q5',
+        badge: 'Written Q5 of 25',
+        strand: 'Section A: Number • Fluency',
+        marks: 1,
+        prompt: 'Fill in the missing number to make the calculation equal 100:   64 + [   ] = 100',
+        trap: 'Writing 46 (the 110 trap: 64 + 46 = 110 because 60 + 40 = 100 and 4 + 6 = 10).',
+        hint: 'Jump from 64 to 70 first, then jump from 70 to 100.',
+        steps: [
+          '64 + 6 = 70.',
+          '70 + 30 = 100.',
+          '6 + 30 = 36 (Check: 64 + 36 = 100).'
+        ],
+        answer: '36'
+      },
+      {
+        id: 'Q6',
+        label: 'Q6',
+        badge: 'Written Q6 of 25',
+        strand: 'Section A: Number • Fluency',
+        marks: 1,
+        prompt: 'Work out:   4,215 + 1,896',
+        trap: 'Forgetting to carry across multiple columns (ones, tens, and hundreds).',
+        hint: 'Add each place value column carefully from right to left, carrying any extra ten, hundred, or thousand.',
+        steps: [
+          'Ones: 5 + 6 = 11 (write 1, carry 1 ten).',
+          'Tens: 10 + 90 + 10 = 110 (write 1 ten, carry 1 hundred).',
+          'Hundreds: 200 + 800 + 100 = 1,100; Thousands: 4,000 + 1,000 + 1,000 = 6,000 -> 6,111.'
+        ],
+        answer: '6,111'
+      },
+      {
+        id: 'Q7',
+        label: 'Q7',
+        badge: 'Written Q7 of 25',
+        strand: 'Section A: Number • Fluency',
+        marks: 1,
+        prompt: 'Work out:   602 − 247',
+        trap: 'Writing 445 or reversing digits (subtracting 2 − 7 = 5 instead of exchanging across zero).',
+        hint: 'Decompose 602 across the zero into 500 + 90 + 12 before subtracting 247.',
+        steps: [
+          'Exchange 1 hundred into 10 tens, then 1 ten into 10 ones: 602 = 500 + 90 + 12.',
+          'Subtract ones: 12 − 7 = 5; tens: 90 − 40 = 50; hundreds: 500 − 200 = 300.',
+          '500 + 50 + 5 = 355? Wait: 500 − 200 = 300, 90 − 40 = 50, 12 − 7 = 5 -> 300 + 50 + 5 = 355.'
+        ],
+        answer: '355'
+      },
+      {
+        id: 'Q8',
+        label: 'Q8',
+        badge: 'Written Q8 of 25',
+        strand: 'Section A: Number • Conceptual Understanding',
+        marks: 1,
+        prompt: 'List ALL the factors of 18.',
+        trap: 'Listing multiples of 18 (18, 36, 54...) instead of factors, or forgetting 1 and 18.',
+        hint: 'Find every pair of whole numbers that multiply together to equal 18.',
+        steps: [
+          '1 × 18 = 18',
+          '2 × 9 = 18',
+          '3 × 6 = 18',
+          'All factors in order: 1, 2, 3, 6, 9, 18.'
+        ],
+        answer: '1, 2, 3, 6, 9, 18'
+      },
+      {
+        id: 'Q9',
+        label: 'Q9',
+        badge: 'Written Q9 of 25',
+        strand: 'Section A: Number • Conceptual Understanding',
+        marks: 1,
+        prompt: 'Write ONE division fact that belongs in the same fact family as   7 × 8 = 56.',
+        trap: 'Writing another multiplication fact (8 × 7 = 56) or putting a small factor at the start of a division (8 ÷ 56 = 7).',
+        hint: 'In a division sentence, start with the total product (56) at the front.',
+        steps: [
+          'Identify the three family numbers: 56, 7, and 8.',
+          'Start with 56 and divide by one factor to get the other: 56 ÷ 8 = 7 (or 56 ÷ 7 = 8).'
+        ],
+        answer: '56 ÷ 8 = 7  (or  56 ÷ 7 = 8)'
+      },
+      {
+        id: 'Q10',
+        label: 'Q10',
+        badge: 'Written Q10 of 25',
+        strand: 'Section A: Number • Conceptual Understanding',
+        marks: 1,
+        prompt: 'A 100-grid has 15 squares shaded.   a) Write the shaded amount as a decimal.   b) Write the shaded amount as a percentage.',
+        diagram: 'grid100_15',
+        trap: 'Writing 1.5 for the decimal instead of 0.15.',
+        hint: '15 out of 100 squares is 15 hundredths.',
+        steps: [
+          '15 out of 100 = 15/100 = 0.15 as a decimal.',
+          '15 out of 100 = 15% as a percentage.'
+        ],
+        answer: 'a) 0.15   |   b) 15%'
+      },
+      {
+        id: 'Q11',
+        label: 'Q11',
+        badge: 'Written Q11 of 25',
+        strand: 'Section A: Number • Reasoning',
+        marks: 1,
+        prompt: 'Spot the Mistake: A calculation showed   100 − 45 = 65.   Explain what mistake was made and write the correct answer.',
+        trap: 'Agreeing with 65 because 60 + 40 = 100, forgetting that 65 + 45 = 110.',
+        hint: 'Add 65 and 45 together to test whether they make 100 or 110.',
+        steps: [
+          'Mistake: Added tens to make 110 instead of 100 (65 + 45 = 110, which is 10 too large).',
+          'Subtract 45 from 100 properly: 100 − 40 = 60, then 60 − 5 = 55.',
+          'Correct answer = 55.'
+        ],
+        answer: 'Mistake: Added tens to make 110 instead of 100 (65 + 45 = 110). Correct answer: 55'
+      },
+      {
+        id: 'Q12',
+        label: 'Q12',
+        badge: 'Written Q12 of 25',
+        strand: 'Section A: Number • Problem Solving',
+        marks: 1,
+        prompt: 'A box contains 60 pencils. Two-fifths (2/5) of the pencils are sharpened, and 12 more are sharpened. How many pencils are sharpened in total?',
+        trap: 'Finding 1/5 (12) and stopping without multiplying by 2, or forgetting to add the extra 12 sharpened pencils.',
+        hint: 'First find 1/5 of 60, multiply by 2 for 2/5, then add 12.',
+        steps: [
+          '1/5 of 60 = 60 ÷ 5 = 12.',
+          '2/5 of 60 = 12 × 2 = 24 pencils.',
+          'Add 12 more: 24 + 12 = 36 pencils in total.'
+        ],
+        answer: '36 pencils'
+      },
+
+      // --- SECTION B: MEASURES (Q13–Q17, 5 marks) ---
+      {
+        id: 'Q13',
+        label: 'Q13',
+        badge: 'Written Q13 of 25',
+        strand: 'Section B: Measures • Problem Solving',
+        marks: 1,
+        prompt: 'An order costs £17.65 and is paid with a £20.00 note. How much change is given?',
+        trap: 'Writing £3.35 (miscounting pence from .65 to .00) or adding £20.00 + £17.65.',
+        hint: 'Count up from £17.65 to £18.00 (+35p), then from £18.00 to £20.00 (+£2.00).',
+        steps: [
+          '£17.65 + 35p = £18.00.',
+          '£18.00 + £2.00 = £20.00.',
+          'Change = £2.35.'
+        ],
+        answer: '£2.35'
+      },
+      {
+        id: 'Q14',
+        label: 'Q14',
+        badge: 'Written Q14 of 25',
+        strand: 'Section B: Measures • Conceptual Understanding',
+        marks: 1,
+        prompt: 'Choose the most sensible unit to measure the distance by road from Belfast to Lisburn:   mm   |   cm   |   m   |   km',
+        trap: 'Choosing metres (m) or centimetres (cm) for a multi-kilometre road journey.',
+        hint: 'Which metric unit is used for road distances between towns and cities?',
+        steps: [
+          'Millimetres and centimetres are for small objects.',
+          'Road distances between places like Belfast and Lisburn are measured in kilometres (km).'
+        ],
+        answer: 'kilometres (km)'
+      },
+      {
+        id: 'Q15',
+        label: 'Q15',
+        badge: 'Written Q15 of 25',
+        strand: 'Section B: Measures • Fluency',
+        marks: 1,
+        prompt: 'Convert these measurements:   a) 2.5 kilograms = [   ] grams   |   b) 750 millilitres = [   ] litres',
+        trap: 'Writing 250 g for 2.5 kg or 7.5 litres for 750 ml.',
+        hint: '1 kg = 1,000 g (multiply by 1,000) and 1 litre = 1,000 ml (divide by 1,000).',
+        steps: [
+          'a) 2.5 kg × 1,000 = 2,500 grams.',
+          'b) 750 ml ÷ 1,000 = 0.75 litres (or 3/4 litres).'
+        ],
+        answer: 'a) 2,500 grams   |   b) 0.75 litres (or 3/4 litres)'
+      },
+      {
+        id: 'Q16',
+        label: 'Q16',
+        badge: 'Written Q16 of 25',
+        strand: 'Section B: Measures • Problem Solving',
+        marks: 1,
+        prompt: 'A train leaves at 14:45 (24-hour clock) and the journey takes 50 minutes. What time does it arrive (24-hour clock)?',
+        trap: 'Writing 14:95 (adding minutes past 60 without converting to the next hour).',
+        hint: 'Bridge to 15:00 first (+15 minutes), then add the remaining minutes.',
+        steps: [
+          '14:45 + 15 minutes = 15:00.',
+          'Remaining minutes: 50 − 15 = 35 minutes.',
+          '15:00 + 35 minutes = 15:35.'
+        ],
+        answer: '15:35'
+      },
+      {
+        id: 'Q17',
+        label: 'Q17',
+        badge: 'Written Q17 of 25',
+        strand: 'Section B: Measures • Conceptual Understanding',
+        marks: 1,
+        prompt: 'Look at the compound L-shape below (not drawn to scale). Top section: 6 cm wide × 3 cm high. Bottom section: 9 cm wide × 2 cm high. Calculate the AREA of the whole shape.',
+        diagram: 'l_shape_36',
+        trap: 'Adding only one rectangle’s area or calculating perimeter instead of area in cm².',
+        hint: 'Split the L-shape into two rectangles, find the area (length × width) of each, and add them together.',
+        steps: [
+          'Top rectangle area: 6 cm × 3 cm = 18 cm².',
+          'Bottom rectangle area: 9 cm × 2 cm = 18 cm².',
+          'Total area = 18 cm² + 18 cm² = 36 cm².'
+        ],
+        answer: '36 cm²'
+      },
+
+      // --- SECTION C: SHAPE & SPACE (Q18–Q21, 4 marks) ---
+      {
+        id: 'Q18',
+        label: 'Q18',
+        badge: 'Written Q18 of 25',
+        strand: 'Section C: Shape & Space • Fluency',
+        marks: 1,
+        prompt: 'Look at the 3D hexagonal prism below. State its number of FACES, EDGES, and VERTICES.',
+        diagram: 'hex_prism',
+        trap: 'Counting only the 6 side faces and forgetting the 2 hexagonal end faces (6 instead of 8).',
+        hint: 'A hexagonal prism has 2 hexagonal faces and 6 rectangular faces; each hexagon has 6 corners.',
+        steps: [
+          'Faces: 2 hexagons + 6 rectangles = 8 faces.',
+          'Edges: 6 + 6 + 6 = 18 edges.',
+          'Vertices: 6 on front hexagon + 6 on back hexagon = 12 vertices.'
+        ],
+        answer: '8 faces, 18 edges, 12 vertices'
+      },
+      {
+        id: 'Q19',
+        label: 'Q19',
+        badge: 'Written Q19 of 25',
+        strand: 'Section C: Shape & Space • Conceptual Understanding',
+        marks: 1,
+        prompt: 'Two angles inside a triangle measure 50° and 65°. Calculate the size of the third missing angle.',
+        trap: 'Subtracting from 90° or 360° instead of using 180° for a triangle.',
+        hint: 'Angles inside any triangle add up to 180°.',
+        steps: [
+          'Add the two known angles: 50° + 65° = 115°.',
+          'Subtract from 180°: 180° − 115° = 65°.'
+        ],
+        answer: '65°'
+      },
+      {
+        id: 'Q20',
+        label: 'Q20',
+        badge: 'Written Q20 of 25',
+        strand: 'Section C: Shape & Space • Problem Solving',
+        marks: 1,
+        prompt: 'Point P is at (2, 5). Translate Point P 4 squares RIGHT and 3 squares DOWN. What are the new coordinates?',
+        diagram: 'grid_p25',
+        trap: 'Swapping x and y coordinates or moving up instead of down.',
+        hint: 'Move right along the x-axis (+4) and down along the y-axis (−3).',
+        steps: [
+          'New x-coordinate: 2 + 4 = 6.',
+          'New y-coordinate: 5 − 3 = 2.',
+          'New coordinates = (6, 2).'
+        ],
+        answer: '(6, 2)'
+      },
+      {
+        id: 'Q21',
+        label: 'Q21',
+        badge: 'Written Q21 of 25',
+        strand: 'Section C: Shape & Space • Reasoning',
+        marks: 1,
+        prompt: 'How many lines of symmetry does a regular pentagon have?',
+        trap: 'Answering 1 (only thinking of a vertical line) or 10.',
+        hint: 'A regular polygon has the same number of lines of symmetry as it has equal sides.',
+        steps: [
+          'A pentagon has 5 sides.',
+          'Because it is regular (all 5 sides and angles equal), it has 5 lines of symmetry.'
+        ],
+        answer: '5'
+      },
+
+      // --- SECTION D: HANDLING DATA (Q22–Q25, 4 marks) ---
+      {
+        id: 'Q22',
+        label: 'Q22',
+        badge: 'Written Q22 of 25',
+        strand: 'Section D: Handling Data • Conceptual Understanding',
+        marks: 1,
+        prompt: 'Look at the bar chart below (y-axis in steps of 5: Wk 1 = 15, Wk 2 = 25, Wk 3 = 20, Wk 4 = 30). What is the MEAN number of books read per week?',
+        diagram: 'bar_chart_p7',
+        trap: 'Finding the range (30 − 15 = 15) instead of the mean, or dividing by 5 instead of 4 weeks.',
+        hint: 'Add all four weekly totals together, then divide by 4.',
+        steps: [
+          'Sum of books: 15 + 25 + 20 + 30 = 90.',
+          'Divide by 4 weeks: 90 ÷ 4 = 22.5.',
+          'Mean = 22.5 books.'
+        ],
+        answer: '22.5 books'
+      },
+      {
+        id: 'Q23',
+        label: 'Q23',
+        badge: 'Written Q23 of 25',
+        strand: 'Section D: Handling Data • Reasoning',
+        marks: 1,
+        prompt: 'Look at the Carroll diagram below. Which cell should the number 20 be placed into?',
+        diagram: 'carroll_p7',
+        trap: 'Placing 20 in "Multiple of 6" (20 is not in the 6 times table) or "Greater than 30" (20 is less than 30).',
+        hint: 'Check two rules for 20: Is 20 a multiple of 6? Is 20 greater than 30?',
+        steps: [
+          '20 is NOT a multiple of 6 (6, 12, 18, 24...).',
+          '20 is NOT greater than 30 (20 < 30).',
+          'Place 20 in the bottom-right cell: NOT a Multiple of 6 & NOT Greater than 30.'
+        ],
+        answer: 'NOT a Multiple of 6 & NOT Greater than 30 (bottom-right cell)'
+      },
+      {
+        id: 'Q24',
+        label: 'Q24',
+        badge: 'Written Q24 of 25',
+        strand: 'Section D: Handling Data • Fluency',
+        marks: 1,
+        prompt: 'Look at these five scores:   12,   18,   15,   20,   15.   What is the RANGE of these scores?',
+        trap: 'Writing 15 (the mode) or 16 (the mean) instead of subtracting lowest from highest.',
+        hint: 'Range = highest score minus lowest score.',
+        steps: [
+          'Highest score = 20; lowest score = 12.',
+          '20 − 12 = 8.',
+          'Range = 8.'
+        ],
+        answer: '8'
+      },
+      {
+        id: 'Q25',
+        label: 'Q25',
+        badge: 'Written Q25 of 25',
+        strand: 'Section D: Handling Data • Reasoning',
+        marks: 1,
+        prompt: 'A bag contains 6 red counters, 3 blue counters, and 1 green counter. What is the probability (as a fraction in simplest form) of picking a BLUE counter at random?',
+        trap: 'Writing 3/6 or 3/7 instead of dividing by the total of all 10 counters.',
+        hint: 'Find the total number of counters in the bag first, then write blue over total.',
+        steps: [
+          'Total counters = 6 + 3 + 1 = 10.',
+          'Number of blue counters = 3.',
+          'Probability of blue = 3/10.'
+        ],
+        answer: '3/10'
+      }
+    ];
+
+    /* =====================================================================
+       2. STATE, FILTERING, NAVIGATION & STRICT ZERO-SPOILER REVEALS
+       ===================================================================== */
+    let activeFilter = 'all';
+    let filteredItems = [...ITEMS];
+    let currentIndex = 0;
+
+    let revealState = {
+      trap: false,
+      hint: false,
+      steps: false,
+      ans: false
+    };
+
+    function resetReveals() {
+      revealState = { trap: false, hint: false, steps: false, ans: false };
+      document.getElementById('card-trap').classList.add('hidden');
+      document.getElementById('card-hint').classList.add('hidden');
+      document.getElementById('card-steps').classList.add('hidden');
+      document.getElementById('card-ans').classList.add('hidden');
+    }
+
+    function toggleReveal(key) {
+      revealState[key] = !revealState[key];
+      const map = {
+        trap: 'card-trap',
+        hint: 'card-hint',
+        steps: 'card-steps',
+        ans: 'card-ans'
+      };
+      const el = document.getElementById(map[key]);
+      if (el) {
+        el.classList.toggle('hidden', !revealState[key]);
+      }
+    }
+
+    function setFilter(filterKey) {
+      activeFilter = filterKey;
+      if (filterKey === 'all') {
+        filteredItems = [...ITEMS];
+      } else if (filterKey === 'mental') {
+        filteredItems = ITEMS.filter(x => x.isMental);
+      } else if (filterKey === 'secA') {
+        filteredItems = ITEMS.filter(x => !x.isMental && Number(x.id.slice(1)) >= 1 && Number(x.id.slice(1)) <= 12);
+      } else if (filterKey === 'secB') {
+        filteredItems = ITEMS.filter(x => !x.isMental && Number(x.id.slice(1)) >= 13 && Number(x.id.slice(1)) <= 17);
+      } else if (filterKey === 'secC') {
+        filteredItems = ITEMS.filter(x => !x.isMental && Number(x.id.slice(1)) >= 18 && Number(x.id.slice(1)) <= 21);
+      } else if (filterKey === 'secD') {
+        filteredItems = ITEMS.filter(x => !x.isMental && Number(x.id.slice(1)) >= 22 && Number(x.id.slice(1)) <= 25);
+      }
+
+      currentIndex = 0;
+      document.querySelectorAll('.filter-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-filter') === filterKey);
+      });
+
+      renderPills();
+      renderCurrentItem();
+    }
+
+    function renderPills() {
+      const wrap = document.getElementById('question-pills');
+      const current = filteredItems[currentIndex];
+      wrap.innerHTML = filteredItems.map((item, idx) => {
+        const isActive = current && current.id === item.id;
+        return `
+          <button type="button" class="q-jump-btn ${isActive ? 'active' : ''}" onclick="jumpTo(${idx})">
+            ${item.label}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function jumpTo(idx) {
+      currentIndex = idx;
+      renderPills();
+      renderCurrentItem();
+    }
+
+    function prevQuestion() {
+      currentIndex = (currentIndex - 1 + filteredItems.length) % filteredItems.length;
+      renderPills();
+      renderCurrentItem();
+    }
+
+    function nextQuestion() {
+      currentIndex = (currentIndex + 1) % filteredItems.length;
+      renderPills();
+      renderCurrentItem();
+    }
+
+    function renderCurrentItem() {
+      resetReveals();
+      const item = filteredItems[currentIndex];
+      if (!item) return;
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+
+      document.getElementById('q-num-badge').textContent = item.badge;
+      document.getElementById('q-strand-badge').textContent = item.strand;
+      document.getElementById('q-marks-badge').textContent = `${item.marks} Mark`;
+
+      const mentalBox = document.getElementById('mental-speech-box');
+      mentalBox.classList.toggle('hidden', !item.isMental);
+      document.getElementById('speech-feedback').textContent = 'Tap Read Aloud to speak this question for the class.';
+
+      document.getElementById('q-prompt').textContent = item.prompt;
+
+      const diagEl = document.getElementById('q-diagram');
+      if (item.diagram) {
+        diagEl.classList.remove('hidden');
+        diagEl.innerHTML = renderDiagram(item.diagram);
+      } else {
+        diagEl.classList.add('hidden');
+        diagEl.innerHTML = '';
+      }
+
+      document.getElementById('text-trap').textContent = item.trap;
+      document.getElementById('text-hint').textContent = item.hint;
+      document.getElementById('list-steps').innerHTML = item.steps.map(s => `<li>${s}</li>`).join('');
+      document.getElementById('text-ans').textContent = item.answer;
+    }
+
+    function readQuestionAloud() {
+      const item = filteredItems[currentIndex];
+      const fb = document.getElementById('speech-feedback');
+      if (!item || !item.speechText) return;
+
+      if (!('speechSynthesis' in window)) {
+        fb.textContent = 'Speech synthesis is unavailable in this browser.';
+        return;
+      }
+
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(item.speechText);
+        utter.rate = 0.92;
+        utter.onstart = () => { fb.textContent = 'Speaking question aloud...'; };
+        utter.onend = () => { fb.textContent = 'Tap Read Aloud again to repeat.'; };
+        utter.onerror = () => { fb.textContent = 'Speech playback error in this browser.'; };
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        fb.textContent = 'Speech synthesis unavailable.';
+      }
+    }
+
+    /* =====================================================================
+       3. CUSTOM INLINE SVG DIAGRAMS
+       ===================================================================== */
+    function renderDiagram(code) {
+      if (code === 'cards_4951') {
+        return `
+          <svg width="310" height="84" viewBox="0 0 310 84">
+            ${[4, 9, 5, 1].map((d, i) => `
+              <g transform="translate(${10 + i * 74}, 6)">
+                <rect width="62" height="72" rx="12" fill="#ffffff" stroke="#4f46e5" stroke-width="3" />
+                <text x="31" y="47" text-anchor="middle" font-size="32" font-weight="900" fill="#0f172a">${d}</text>
+              </g>
+            `).join('')}
+          </svg>
+        `;
+      }
+
+      if (code === 'grid100_15') {
+        let cells = '';
+        for (let i = 0; i < 100; i++) {
+          const r = Math.floor(i / 10);
+          const c = i % 10;
+          const shaded = i < 15;
+          cells += `<rect x="${c * 18}" y="${r * 18}" width="18" height="18" fill="${shaded ? '#4f46e5' : '#ffffff'}" stroke="#94a3b8" stroke-width="1" />`;
+        }
+        return `
+          <svg width="184" height="184" viewBox="0 0 184 184">
+            <g transform="translate(2, 2)">${cells}</g>
+          </svg>
+        `;
+      }
+
+      if (code === 'l_shape_36') {
+        // Top: 6 cm wide x 3 cm high; Bottom: 9 cm wide x 2 cm high
+        return `
+          <svg width="320" height="175" viewBox="0 0 320 175">
+            <polygon points="56,28 176,28 176,88 236,88 236,128 56,128" fill="#eef2ff" stroke="#4f46e5" stroke-width="3.5" />
+            <text x="116" y="20" text-anchor="middle" font-size="14" font-weight="900" fill="#0f172a">6 cm</text>
+            <text x="30" y="82" text-anchor="middle" font-size="14" font-weight="900" fill="#0f172a">5 cm</text>
+            <text x="200" y="80" text-anchor="middle" font-size="13" font-weight="900" fill="#3730a3">3 cm</text>
+            <text x="256" y="112" text-anchor="middle" font-size="14" font-weight="900" fill="#0f172a">2 cm</text>
+            <text x="146" y="146" text-anchor="middle" font-size="14" font-weight="900" fill="#0f172a">9 cm</text>
+          </svg>
+        `;
+      }
+
+      if (code === 'hex_prism') {
+        return `
+          <svg width="240" height="145" viewBox="0 0 240 145">
+            <polygon points="56,34 86,51 86,85 56,102 26,85 26,51" fill="#eef2ff" stroke="#0f172a" stroke-width="3" />
+            <polygon points="154,24 184,41 184,75 154,92 124,75 124,41" fill="#e0e7ff" stroke="#475569" stroke-width="2" stroke-dasharray="4,3" />
+            <line x1="56" y1="34" x2="154" y2="24" stroke="#0f172a" stroke-width="2.5" />
+            <line x1="86" y1="51" x2="184" y2="41" stroke="#0f172a" stroke-width="2.5" />
+            <line x1="86" y1="85" x2="184" y2="75" stroke="#0f172a" stroke-width="2.5" />
+            <line x1="56" y1="102" x2="154" y2="92" stroke="#0f172a" stroke-width="2.5" />
+            <text x="120" y="134" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">Hexagonal Prism</text>
+          </svg>
+        `;
+      }
+
+      if (code === 'grid_p25') {
+        let gridLines = '';
+        for (let i = 0; i <= 7; i++) {
+          const x = 36 + i * 26;
+          const y = 200 - i * 26;
+          gridLines += `<line x1="${x}" y1="18" x2="${x}" y2="200" stroke="#cbd5e1" stroke-width="1.5" />`;
+          gridLines += `<line x1="36" y1="${y}" x2="218" y2="${y}" stroke="#cbd5e1" stroke-width="1.5" />`;
+          gridLines += `<text x="${x}" y="216" text-anchor="middle" font-size="11" font-weight="800">${i}</text>`;
+          gridLines += `<text x="24" y="${y + 4}" text-anchor="end" font-size="11" font-weight="800">${i}</text>`;
+        }
+        // Point P at (2, 5) -> x = 36 + 2*26 = 88, y = 200 - 5*26 = 70
+        return `
+          <svg width="240" height="228" viewBox="0 0 240 228">
+            ${gridLines}
+            <line x1="36" y1="200" x2="222" y2="200" stroke="#0f172a" stroke-width="2.5" />
+            <line x1="36" y1="18" x2="36" y2="200" stroke="#0f172a" stroke-width="2.5" />
+            <circle cx="88" cy="70" r="9" fill="#4f46e5" stroke="#0f172a" stroke-width="2" />
+            <text x="103" y="66" font-size="12.5" font-weight="900" fill="#0f172a">P (2, 5)</text>
+          </svg>
+        `;
+      }
+
+      if (code === 'bar_chart_p7') {
+        const weeks = [
+          { lbl: 'Wk 1', val: 15 },
+          { lbl: 'Wk 2', val: 25 },
+          { lbl: 'Wk 3', val: 20 },
+          { lbl: 'Wk 4', val: 30 }
+        ];
+        return `
+          <svg width="330" height="175" viewBox="0 0 330 175">
+            <line x1="48" y1="18" x2="48" y2="140" stroke="#0f172a" stroke-width="2.5" />
+            <line x1="48" y1="140" x2="312" y2="140" stroke="#0f172a" stroke-width="2.5" />
+            ${[0, 5, 10, 15, 20, 25, 30, 35].map(t => {
+              const y = 140 - t * 3.2;
+              return `
+                <line x1="43" y1="${y}" x2="312" y2="${y}" stroke="#e2e8f0" stroke-width="1" />
+                <text x="37" y="${y + 4}" text-anchor="end" font-size="10.5" font-weight="800">${t}</text>
+              `;
+            }).join('')}
+            ${weeks.map((w, i) => {
+              const h = w.val * 3.2;
+              const x = 68 + i * 60;
+              const y = 140 - h;
+              return `
+                <rect x="${x}" y="${y}" width="38" height="${h}" fill="#4f46e5" rx="4" />
+                <text x="${x + 19}" y="158" text-anchor="middle" font-size="11.5" font-weight="900">${w.lbl}</text>
+              `;
+            }).join('')}
+          </svg>
+        `;
+      }
+
+      if (code === 'carroll_p7') {
+        return `
+          <table style="border-collapse:collapse;width:100%;max-width:540px;background:#ffffff;font-size:13.5px;font-weight:800;text-align:center;">
+            <tr>
+              <th style="border:2px solid #334155;padding:10px;background:#e2e8f0;"></th>
+              <th style="border:2px solid #334155;padding:10px;background:#e2e8f0;">Multiple of 6</th>
+              <th style="border:2px solid #334155;padding:10px;background:#e2e8f0;">NOT a Multiple of 6</th>
+            </tr>
+            <tr>
+              <th style="border:2px solid #334155;padding:10px;background:#e2e8f0;">Greater than 30</th>
+              <td style="border:2px solid #334155;padding:12px;">36, 42</td>
+              <td style="border:2px solid #334155;padding:12px;">31, 35</td>
+            </tr>
+            <tr>
+              <th style="border:2px solid #334155;padding:10px;background:#e2e8f0;">NOT Greater than 30</th>
+              <td style="border:2px solid #334155;padding:12px;">12, 24</td>
+              <td style="border:2px solid #334155;padding:12px;background:#eef2ff;color:#3730a3;font-weight:900;">[ ? ]</td>
+            </tr>
+          </table>
+        `;
+      }
+
+      return '';
+    }
+
+    /* =====================================================================
+       4. TOP-BAR 100 SQUARE (ODD / EVEN / COLUMNS / PIN ANY 1-100 TILE)
+       ===================================================================== */
+    let sqOpen = false;
+    let sqMode = 'none'; // 'none' | 'odd' | 'even' | 'cols'
+    let sqPinned = new Set();
+
+    function toggle100Square() {
+      sqOpen = !sqOpen;
+      document.getElementById('sq100-panel').classList.toggle('hidden', !sqOpen);
+      document.getElementById('btn-toggle-sq100').classList.toggle('is-open', sqOpen);
+      if (sqOpen) {
+        render100Square();
+      }
+    }
+
+    function set100SquareMode(mode) {
+      sqMode = (sqMode === mode) ? 'none' : mode;
+      render100Square();
+    }
+
+    function togglePinNumber(num) {
+      if (sqPinned.has(num)) {
+        sqPinned.delete(num);
+      } else {
+        sqPinned.add(num);
+      }
+      render100Square();
+    }
+
+    function clear100SquareHighlights() {
+      sqMode = 'none';
+      sqPinned.clear();
+      render100Square();
+    }
+
+    function render100Square() {
+      document.getElementById('sq-btn-odd').classList.toggle('active-odd', sqMode === 'odd');
+      document.getElementById('sq-btn-even').classList.toggle('active-even', sqMode === 'even');
+      document.getElementById('sq-btn-cols').classList.toggle('active-cols', sqMode === 'cols');
+
+      const statusMap = {
+        none: 'Select <strong>Highlight Odd Numbers</strong>, <strong>Highlight Even Numbers</strong>, or <strong>Show Odd vs Even Columns</strong>, or tap any number (1–100) to highlight it in amber/gold.',
+        odd: '<span style="color:#c4b5fd;">Odd Numbers Highlighted:</span> Every odd number ends in 1, 3, 5, 7, or 9.',
+        even: '<span style="color:#6ee7b7;">Even Numbers Highlighted:</span> Every even number ends in 0, 2, 4, 6, or 8.',
+        cols: '<span style="color:#fde047;">Odd vs Even Columns:</span> Odd numbers sit in columns ending in 1, 3, 5, 7, 9; even numbers sit in columns ending in 2, 4, 6, 8, 0.'
+      };
+      document.getElementById('sq100-status-text').innerHTML = statusMap[sqMode] || statusMap.none;
+
+      let tilesHtml = '';
+      for (let n = 1; n <= 100; n++) {
+        const isOdd = n % 2 !== 0;
+        const isPinned = sqPinned.has(n);
+        let cls = 'sq-tile';
+
+        if (sqMode === 'odd' && isOdd) cls += ' hl-odd';
+        else if (sqMode === 'even' && !isOdd) cls += ' hl-even';
+        else if (sqMode === 'cols') cls += isOdd ? ' hl-odd' : ' hl-even';
+
+        if (isPinned) cls += ' hl-pinned';
+
+        tilesHtml += `<button type="button" class="${cls}" onclick="togglePinNumber(${n})" title="Toggle highlight on ${n}">${n}</button>`;
+      }
+      document.getElementById('sq100-grid').innerHTML = tilesHtml;
+
+      const pinnedArr = Array.from(sqPinned).sort((a, b) => a - b);
+      const pinList = document.getElementById('sq100-pinned-list');
+      if (pinnedArr.length === 0) {
+        pinList.innerHTML = `<span style="font-size:12px;color:#94a3b8;">None pinned yet</span>`;
+      } else {
+        pinList.innerHTML = pinnedArr.map(num => `<span class="pinned-chip">${num}</span>`).join('');
+      }
+    }
+
+    /* =====================================================================
+       5. TOGGLEABLE WRITING AREA (POINTER / TOUCH / MOUSE + BACKGROUNDS)
+       ===================================================================== */
+    let waOpen = false;
+    let waExpanded = false;
+    let waInk = '#0f172a';
+    let waEraser = false;
+    let waBg = 'blank';
+    let waDrawing = false;
+    let waLastX = 0;
+    let waLastY = 0;
+    let waUndoStack = [];
+
+    const waCanvas = document.getElementById('wa-canvas');
+    const waCtx = waCanvas.getContext('2d');
+
+    function toggleWritingArea() {
+      waOpen = !waOpen;
+      const pane = document.getElementById('writing-pane');
+      const ws = document.getElementById('workspace');
+      const btn = document.getElementById('btn-toggle-wa');
+      const lbl = document.getElementById('wa-toggle-label');
+
+      if (waOpen) {
+        pane.classList.remove('hidden');
+        ws.classList.add('split-active');
+        btn.classList.add('is-open');
+        lbl.textContent = 'Close Writing Area';
+        setTimeout(resizeWritingKeepInk, 40);
+      } else {
+        pane.classList.add('hidden');
+        pane.classList.remove('expanded-full');
+        document.getElementById('stage-pane').classList.remove('hidden');
+        ws.classList.remove('split-active');
+        btn.classList.remove('is-open');
+        waExpanded = false;
+        document.getElementById('btn-wa-expand').textContent = 'Expand Board';
+        lbl.textContent = 'Writing Area';
+      }
+    }
+
+    function toggleExpandWriting() {
+      if (!waOpen) return;
+      waExpanded = !waExpanded;
+      const pane = document.getElementById('writing-pane');
+      const stage = document.getElementById('stage-pane');
+      const btn = document.getElementById('btn-wa-expand');
+
+      if (waExpanded) {
+        stage.classList.add('hidden');
+        pane.classList.add('expanded-full');
+        btn.textContent = 'Split Screen';
+      } else {
+        stage.classList.remove('hidden');
+        pane.classList.remove('expanded-full');
+        btn.textContent = 'Expand Board';
+      }
+      setTimeout(resizeWritingKeepInk, 40);
+    }
+
+    function setInk(hex) {
+      waEraser = false;
+      waInk = hex;
+      document.getElementById('btn-wa-eraser').classList.remove('active-tool');
+      document.querySelectorAll('.ink-dot').forEach(dot => {
+        dot.classList.toggle('active', dot.getAttribute('data-ink') === hex);
+      });
+    }
+
+    function setEraser() {
+      waEraser = true;
+      document.querySelectorAll('.ink-dot').forEach(dot => dot.classList.remove('active'));
+      document.getElementById('btn-wa-eraser').classList.add('active-tool');
+    }
+
+    function setWritingBg(bg) {
+      waBg = bg;
+      clearWriting();
+    }
+
+    function pushWritingUndo() {
+      try {
+        if (waUndoStack.length > 20) waUndoStack.shift();
+        waUndoStack.push(waCanvas.toDataURL());
+      } catch (e) {}
+    }
+
+    function undoWriting() {
+      if (!waUndoStack.length) return;
+      const snap = waUndoStack.pop();
+      const img = new Image();
+      img.onload = () => {
+        waCtx.clearRect(0, 0, waCanvas.width, waCanvas.height);
+        waCtx.drawImage(img, 0, 0);
+      };
+      img.src = snap;
+    }
+
+    function drawWritingBackground() {
+      const w = waCanvas.width;
+      const h = waCanvas.height;
+      waCtx.save();
+      waCtx.fillStyle = '#ffffff';
+      waCtx.fillRect(0, 0, w, h);
+
+      if (waBg === 'grid') {
+        waCtx.strokeStyle = '#e2e8f0';
+        waCtx.lineWidth = 1;
+        for (let x = 0; x < w; x += 28) {
+          waCtx.beginPath();
+          waCtx.moveTo(x, 0);
+          waCtx.lineTo(x, h);
+          waCtx.stroke();
+        }
+        for (let y = 0; y < h; y += 28) {
+          waCtx.beginPath();
+          waCtx.moveTo(0, y);
+          waCtx.lineTo(w, y);
+          waCtx.stroke();
+        }
+      } else if (waBg === 'numberline') {
+        const y = Math.round(h * 0.55);
+        waCtx.strokeStyle = '#334155';
+        waCtx.lineWidth = 3;
+        waCtx.beginPath();
+        waCtx.moveTo(36, y);
+        waCtx.lineTo(w - 36, y);
+        waCtx.stroke();
+
+        for (let i = 0; i <= 10; i++) {
+          const x = 36 + ((w - 72) * i) / 10;
+          waCtx.beginPath();
+          waCtx.moveTo(x, y - 10);
+          waCtx.lineTo(x, y + 10);
+          waCtx.stroke();
+        }
+      } else if (waBg === 'pv') {
+        const cols = ['Th', 'H', 'T', 'O'];
+        const cw = w / cols.length;
+        waCtx.strokeStyle = '#94a3b8';
+        waCtx.lineWidth = 2;
+        for (let i = 1; i < cols.length; i++) {
+          waCtx.beginPath();
+          waCtx.moveTo(cw * i, 20);
+          waCtx.lineTo(cw * i, h - 20);
+          waCtx.stroke();
+        }
+        waCtx.beginPath();
+        waCtx.moveTo(20, 60);
+        waCtx.lineTo(w - 20, 60);
+        waCtx.stroke();
+
+        waCtx.font = '900 17px sans-serif';
+        waCtx.textAlign = 'center';
+        waCtx.fillStyle = '#0f172a';
+        cols.forEach((lbl, i) => {
+          waCtx.fillText(lbl, cw * (i + 0.5), 44);
+        });
+      }
+      waCtx.restore();
+    }
+
+    function clearWriting() {
+      pushWritingUndo();
+      const wrap = document.getElementById('wa-canvas-wrap');
+      waCanvas.width = wrap.clientWidth || 520;
+      waCanvas.height = wrap.clientHeight || 430;
+      drawWritingBackground();
+    }
+
+    function resizeWritingKeepInk() {
+      const wrap = document.getElementById('wa-canvas-wrap');
+      if (!wrap || wrap.clientWidth === 0) return;
+      const snap = document.createElement('canvas');
+      snap.width = waCanvas.width;
+      snap.height = waCanvas.height;
+      snap.getContext('2d').drawImage(waCanvas, 0, 0);
+
+      waCanvas.width = wrap.clientWidth;
+      waCanvas.height = wrap.clientHeight;
+      drawWritingBackground();
+      waCtx.drawImage(snap, 0, 0);
+    }
+
+    function getPointerCoords(e) {
+      const rect = waCanvas.getBoundingClientRect();
+      const clientX = e.touches && e.touches.length ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches && e.touches.length ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function beginDraw(e) {
+      pushWritingUndo();
+      waDrawing = true;
+      const pt = getPointerCoords(e);
+      waLastX = pt.x;
+      waLastY = pt.y;
+    }
+
+    function drawSegment(e) {
+      if (!waDrawing) return;
+      if (e.cancelable) e.preventDefault();
+      const pt = getPointerCoords(e);
+
+      waCtx.save();
+      waCtx.lineCap = 'round';
+      waCtx.lineJoin = 'round';
+      if (waEraser) {
+        waCtx.strokeStyle = '#ffffff';
+        waCtx.lineWidth = 28;
+      } else {
+        waCtx.strokeStyle = waInk;
+        waCtx.lineWidth = 4;
+      }
+      waCtx.beginPath();
+      waCtx.moveTo(waLastX, waLastY);
+      waCtx.lineTo(pt.x, pt.y);
+      waCtx.stroke();
+      waCtx.restore();
+
+      waLastX = pt.x;
+      waLastY = pt.y;
+    }
+
+    function endDraw() {
+      waDrawing = false;
+    }
+
+    waCanvas.addEventListener('mousedown', beginDraw);
+    waCanvas.addEventListener('mousemove', drawSegment);
+    window.addEventListener('mouseup', endDraw);
+
+    waCanvas.addEventListener('touchstart', beginDraw, { passive: false });
+    waCanvas.addEventListener('touchmove', drawSegment, { passive: false });
+    window.addEventListener('touchend', endDraw);
+
+    window.addEventListener('resize', () => {
+      if (waOpen) resizeWritingKeepInk();
+    });
+
+    window.onload = function () {
+      render100Square();
+      setFilter('all');
+      clearWriting();
+    };
+  </script>
+</body>
+</html>
