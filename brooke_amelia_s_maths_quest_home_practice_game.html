@@ -1,0 +1,1167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brooke &amp; Amelia's Maths Quest — Home Practice Game</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f4f7f4;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .font-playful {
+      font-family: 'Fredoka', 'Inter', sans-serif;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: gentleShake 0.28s ease-in-out;
+    }
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-bob {
+      animation: floatBob 2.2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#f4f7f4] text-slate-900">
+
+  <!-- TOP GAME HEADER -->
+  <header class="bg-[#14532d] text-white border-b-4 border-[#166534] sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-amber-300 text-slate-950 font-playful font-bold text-xl flex items-center justify-center border-2 border-white shrink-0">
+          🎮
+        </div>
+        <div>
+          <h1 class="font-playful text-base sm:text-xl font-bold tracking-tight leading-tight">
+            Brooke &amp; Amelia's Maths Quest
+          </h1>
+          <p class="text-[11px] sm:text-xs text-[#dcfce7] font-semibold">
+            St Kieran's P4 Home Practice · Tap your name to play!
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          id="soundToggleBtn"
+          onclick="toggleSound()"
+          class="px-3 py-1.5 rounded-xl bg-[#166534] hover:bg-[#15803d] border border-[#86efac]/40 text-xs font-extrabold text-white transition"
+        >
+          🔊 Sound: ON
+        </button>
+
+        <button
+          type="button"
+          id="homeSwitchBtn"
+          onclick="returnToPlayerSelect()"
+          class="hidden px-3 py-1.5 rounded-xl bg-amber-300 hover:bg-amber-200 text-slate-950 text-xs font-extrabold transition"
+        >
+          ⇄ Switch Player
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN GAME STAGE -->
+  <main id="appRoot" class="flex-1 max-w-4xl w-full mx-auto px-4 py-5 flex flex-col justify-center"></main>
+
+  <script>
+    /**
+     * =========================================================================
+     * BROOKE & AMELIA'S MATHS QUEST — INDEPENDENT HOME PRACTICE GAME
+     * Two tailored worlds:
+     *   1. Brooke's Magic Forest (Subitising clusters, Magic Wizard Hat splits to 5,
+     *      Ten-Frame Honeycomb to 10, Frog Lily-Pad Counting On, 10-Pencil Bundles)
+     *   2. Amelia's Adventure Island (Missing-part box locks 3 + [ ? ] = 5,
+     *      Cheeky Robot Trap Buster, See-Saw Balance 10 = 7 + [ ? ],
+     *      Skip-Counting Cupcakes in 2s, Teddy Bears' Picnic Fair Sharing 6 ÷ 2)
+     * =========================================================================
+     */
+
+    const PLAYER_PROFILES = {
+      brooke: {
+        id: "brooke",
+        name: "Brooke",
+        emoji: "🌟",
+        worldName: "Brooke's Magic Forest",
+        tagline: "Spot magic clusters, peek under the Wizard Hat, and fill the honeycomb!",
+        accentBg: "bg-amber-300",
+        accentBorder: "border-amber-500",
+        accentText: "text-amber-950",
+        cardBg: "bg-amber-50",
+        stickers: ["🐞", "🎩", "🐝", "🐸", "🖍️", "🦄", "🌈", "⭐", "🏆"],
+        games: [
+          {
+            id: "b_spot",
+            icon: "🐞",
+            title: "Ladybird Quick-Flash",
+            badge: "Level 1 · Sight",
+            desc: "Spot the grouped ladybirds before the leaf covers them!"
+          },
+          {
+            id: "b_hat",
+            icon: "🎩",
+            title: "Magic Wizard Hat",
+            badge: "Level 2 · Splits to 5",
+            desc: "How many ladybirds are hiding under the Wizard Hat?"
+          },
+          {
+            id: "b_bees",
+            icon: "🐝",
+            title: "Honeycomb 10-Frame",
+            badge: "Level 3 · Bonds to 10",
+            desc: "Count the empty honeycomb cells to make 10 bees!"
+          },
+          {
+            id: "b_frog",
+            icon: "🐸",
+            title: "Frog Lily-Pad Leap",
+            badge: "Level 4 · Count On",
+            desc: "Start on the big lily pad and hop forward—don't go back to 1!"
+          },
+          {
+            id: "b_pencils",
+            icon: "🖍️",
+            title: "10-Bundle Pencils",
+            badge: "Level 5 · Tens & Ones",
+            desc: "1 ten-bundle (10) plus loose pencils—what number is it?"
+          }
+        ]
+      },
+      amelia: {
+        id: "amelia",
+        name: "Amelia",
+        emoji: "🦋",
+        worldName: "Amelia's Adventure Island",
+        tagline: "Unlock treasure chests, beat Cheeky Robot, and share picnic treats!",
+        accentBg: "bg-[#dcfce7]",
+        accentBorder: "border-[#14532d]",
+        accentText: "text-[#14532d]",
+        cardBg: "bg-[#f0fdf4]",
+        stickers: ["💎", "🤖", "⚖️", "🧁", "🧸", "🦋", "🚀", "🌟", "👑"],
+        games: [
+          {
+            id: "a_chest",
+            icon: "🏴‍☠️",
+            title: "Treasure Lock Box",
+            badge: "Level 1 · 3 + [ ? ] = 5",
+            desc: "Find the missing gems inside the chest—remember 5 is the whole!"
+          },
+          {
+            id: "a_robot",
+            icon: "🤖",
+            title: "Cheeky Robot Buster",
+            badge: "Level 2 · Spot the Trap",
+            desc: "Cheeky Robot wrote 3 + [8] = 5! Pick the real missing number!"
+          },
+          {
+            id: "a_seesaw",
+            icon: "⚖️",
+            title: "See-Saw Balance",
+            badge: "Level 3 · 10 = 7 + [ ? ]",
+            desc: "Make both sides of the '=' see-saw weigh the exact same!"
+          },
+          {
+            id: "a_cupcakes",
+            icon: "🧁",
+            title: "Skip-Count Cupcakes",
+            badge: "Level 4 · Groups of 2",
+            desc: "Count in 2s across the picnic plates (2, 4, 6...)!"
+          },
+          {
+            id: "a_teddies",
+            icon: "🧸",
+            title: "Teddy Fair Sharing",
+            badge: "Level 5 · Share ÷ 2",
+            desc: "Share strawberries fairly between 2 teddies—how many does ONE teddy get?"
+          }
+        ]
+      }
+    };
+
+    // ==================== GAME STATE (IN-MEMORY) ====================
+    const state = {
+      screen: "select_player", // "select_player" | "hub" | "play" | "victory"
+      playerId: null,
+      gameId: null,
+      soundOn: true,
+      stars: { brooke: 0, amelia: 0 },
+      stickersUnlocked: { brooke: 0, amelia: 0 },
+      streak: 0,
+      roundNum: 1,
+      totalRounds: 5,
+      currentQuestion: null,
+      selectedAnswer: null,
+      answerStatus: null, // null | "correct" | "try_again"
+      showHintScaffold: false,
+      flashVisible: true,
+      flashTimerId: null
+    };
+
+    // ==================== SOUND EFFECTS (WEB AUDIO API) ====================
+    function playTone(type) {
+      if (!state.soundOn) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const now = ctx.currentTime;
+
+        if (type === "tap") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(520, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === "correct") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.4);
+        } else if (type === "try_again") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(310, now);
+          osc.frequency.linearRampToValueAtTime(260, now + 0.18);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        } else if (type === "victory") {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const o = ctx.createOscillator();
+            const g = ctx.createGain();
+            o.type = "triangle";
+            o.frequency.setValueAtTime(freq, now + idx * 0.11);
+            g.gain.setValueAtTime(0.14, now + idx * 0.11);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.32);
+            o.connect(g);
+            g.connect(ctx.destination);
+            o.start(now + idx * 0.11);
+            o.stop(now + idx * 0.11 + 0.32);
+          });
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      state.soundOn = !state.soundOn;
+      document.getElementById("soundToggleBtn").textContent = state.soundOn ? "🔊 Sound: ON" : "🔇 Sound: OFF";
+    }
+
+    // ==================== NAVIGATION ====================
+    function selectPlayer(playerId) {
+      playTone("tap");
+      clearFlashTimer();
+      state.playerId = playerId;
+      state.screen = "hub";
+      document.getElementById("homeSwitchBtn").classList.remove("hidden");
+      render();
+    }
+
+    function returnToPlayerSelect() {
+      playTone("tap");
+      clearFlashTimer();
+      state.screen = "select_player";
+      state.playerId = null;
+      state.gameId = null;
+      document.getElementById("homeSwitchBtn").classList.add("hidden");
+      render();
+    }
+
+    function returnToWorldHub() {
+      playTone("tap");
+      clearFlashTimer();
+      state.screen = "hub";
+      state.gameId = null;
+      render();
+    }
+
+    function startMiniGame(gameId) {
+      playTone("tap");
+      state.gameId = gameId;
+      state.screen = "play";
+      state.roundNum = 1;
+      state.streak = 0;
+      loadNextQuestion();
+    }
+
+    function clearFlashTimer() {
+      if (state.flashTimerId) {
+        clearTimeout(state.flashTimerId);
+        state.flashTimerId = null;
+      }
+    }
+
+    // ==================== QUESTION GENERATOR (TARGETED PER CHILD) ====================
+    function generateQuestionForGame(gameId, roundIndex) {
+      if (gameId === "b_spot") {
+        // Brooke Game 1: Timed subitising clusters (no straight rows!)
+        const pool = [
+          { count: 3, groups: [2, 1], choices: [2, 3, 4, 5], hint: "Look at the two little groups: 2 and 1!" },
+          { count: 4, groups: [2, 2], choices: [2, 3, 4, 5], hint: "Two pairs of 2 ladybirds!" },
+          { count: 5, groups: [3, 2], choices: [3, 4, 5, 6], hint: "A group of 3 and a pair of 2 make 5!" },
+          { count: 2, groups: [2], choices: [1, 2, 3, 4], hint: "Just one cosy pair of ladybirds!" },
+          { count: 5, groups: [4, 1], choices: [3, 4, 5, 6], hint: "4 in a square plus 1 more = 5!" }
+        ];
+        const item = pool[(roundIndex - 1) % pool.length];
+        return {
+          type: "b_spot",
+          prompt: "How many ladybirds flashed on the leaf?",
+          answer: item.count,
+          choices: item.choices,
+          hint: item.hint,
+          data: item
+        };
+      }
+
+      if (gameId === "b_hat") {
+        // Brooke Game 2: Magic Wizard Hat splits within 4 & 5
+        const pool = [
+          { whole: 5, visible: 3, hidden: 2, choices: [1, 2, 3, 5], hint: "There are 5 altogether. 3 are outside—count the empty spots under the hat!" },
+          { whole: 5, visible: 4, hidden: 1, choices: [1, 2, 4, 5], hint: "4 ladybirds are outside. How many more make 5?" },
+          { whole: 5, visible: 2, hidden: 3, choices: [2, 3, 4, 5], hint: "2 are outside on the leaf. 3 are hiding under the hat!" },
+          { whole: 4, visible: 3, hidden: 1, choices: [1, 2, 3, 4], hint: "4 altogether and 3 outside—just 1 is under the hat!" },
+          { whole: 5, visible: 1, hidden: 4, choices: [1, 3, 4, 5], hint: "Only 1 is outside, so 4 must be hiding under the hat!" }
+        ];
+        const item = pool[(roundIndex - 1) % pool.length];
+        return {
+          type: "b_hat",
+          prompt: `There are ${item.whole} ladybirds altogether. ${item.visible} are outside. How many are under the hat?`,
+          answer: item.hidden,
+          choices: item.choices,
+          hint: item.hint,
+          data: item
+        };
+      }
+
+      if (gameId === "b_bees") {
+        // Brooke Game 3: Ten-Frame Honeycomb bonds to 10
+        const pool = [
+          { bees: 7, empty: 3, choices: [2, 3, 4, 7], hint: "Count the empty white cells in the 10-frame hive!" },
+          { bees: 8, empty: 2, choices: [1, 2, 3, 8], hint: "Look at the bottom row—only 2 cells are empty!" },
+          { bees: 6, empty: 4, choices: [3, 4, 5, 6], hint: "5 on top + 1 on bottom = 6 bees. 4 empty cells left!" },
+          { bees: 9, empty: 1, choices: [1, 2, 5, 9], hint: "Almost full! Just 1 empty cell to reach 10!" },
+          { bees: 5, empty: 5, choices: [3, 4, 5, 10], hint: "Top row of 5 is full; bottom row of 5 is empty!" }
+        ];
+        const item = pool[(roundIndex - 1) % pool.length];
+        return {
+          type: "b_bees",
+          prompt: `The hive holds 10 bees. ${item.bees} are inside—how many more fill the hive?`,
+          answer: item.empty,
+          choices: item.choices,
+          hint: item.hint,
+          data: item
+        };
+      }
+
+      if (gameId === "b_frog") {
+        // Brooke Game 4: Counting on from a given lily pad
+        const pool = [
+          { start: 7, hops: 3, end: 10, choices: [8, 9, 10, 11], hint: "Hold 7 in your head and tap the 3 hops: 8, 9, 10!" },
+          { start: 8, hops: 2, end: 10, choices: [9, 10, 11, 12], hint: "Start at 8 and leap 2 pads: 9, 10!" },
+          { start: 6, hops: 3, end: 9, choices: [7, 8, 9, 10], hint: "Start at 6 and leap 3 pads: 7, 8, 9!" },
+          { start: 5, hops: 4, end: 9, choices: [7, 8, 9, 10], hint: "Start at 5 and leap 4 pads: 6, 7, 8, 9!" },
+          { start: 7, hops: 2, end: 9, choices: [8, 9, 10, 11], hint: "Start at 7 and leap 2 pads: 8, 9!" }
+        ];
+        const item = pool[(roundIndex - 1) % pool.length];
+        return {
+          type: "b_frog",
+          prompt: `Frog starts on pad ${item.start} and leaps ${item.hops} hops forward. Where does Frog land?`,
+          answer: item.end,
+          choices: item.choices,
+          hint: item.hint,
+          data: item
+        };
+      }
+
+      if (gameId === "b_pencils") {
+        // Brooke Game 5: 10-bundle + loose ones
+        const pool = [
+          { total: 14, ones: 4, choices: [5, 10, 14, 41], hint: "1 bundle of 10 pencils + 4 loose pencils = 14!" },
+          { total: 12, ones: 2, choices: [3, 10, 12, 21], hint: "1 bundle of 10 + 2 loose ones = 12!" },
+          { total: 16, ones: 6, choices: [7, 10, 16, 61], hint: "10 in the bundle and 6 outside makes 16!" },
+          { total: 13, ones: 3, choices: [4, 10, 13, 31], hint: "10 in the bundle and 3 loose ones makes 13!" },
+          { total: 15, ones: 5, choices: [6, 10, 15, 51], hint: "10 in the bundle and 5 loose ones makes 15!" }
+        ];
+        const item = pool[(roundIndex - 1) % pool.length];
+        return {
+          type: "b_pencils",
+          prompt: `1 bundle of 10 pencils and ${item.ones} loose pencils. How many pencils altogether?`,
+          answer: item.total,
+          choices: item.choices,
+          hint: item.hint,
+          data: item
+        };
+      }
+
+      if (gameId === "a_chest") {
+        // Amelia Game 1: Missing-part box equations (avoiding 3 + 5 = 8 trap)
+        const pool = [
+          { eq: "3 + [ ? ] = 5", whole: 5, outside: 3, missing: 2, choices: [2, 3, 5, 8], hint: "5 is the whole treasure! 3 gems are outside, so 2 gems are inside (not 3 + 5 = 8)!" },
+          { eq: "1 + [ ? ] = 5", whole: 5, outside: 1, missing: 4, choices: [1, 4, 5, 6], hint: "5 is the whole! 1 gem outside + 4 gems inside = 5." },
+          { eq: "5 = 2 + [ ? ]", whole: 5, outside: 2, missing: 3, choices: [2, 3, 5, 7], hint: "5 is the whole on the left! 2 and 3 make 5." },
+          { eq: "4 + [ ? ] = 5", whole: 5, outside: 4, missing: 1, choices: [1, 4, 5, 9], hint: "4 gems outside + 1 gem inside = 5 altogether!" },
+          { eq: "5 = 3 + [ ? ]", whole: 5, outside: 3, missing: 2, choices: [2, 3, 5, 8], hint: "5 is the whole! 3 and 2 make 5." }
+        ];
+        const item = pool[(roundIndex - 1) % pool.length];
+        return {
+          type: "a_chest",
+          prompt: "Unlock the chest! What number belongs inside [ ? ]?",
+          answer: item.missing,
+          choices: item.choices,
+          hint: item.hint,
+          data: item
+        };
+      }
+
+      if (gameId === "a_robot") {
+        // Amelia Game 2: Cheeky Robot Trap Buster
+        const pool = [
+          { buggy: "3 + [ 8 ] = 5", realEq: "3 + [ ? ] = 5", fix: 2, choices: [2, 3, 5, 8], hint: "Cheeky Robot added 3 + 5 = 8! 5 is the whole, so the real missing part is 2." },
+          { buggy: "1 + [ 6 ] = 5", realEq: "1 + [ ? ] = 5", fix: 4, choices: [1, 4, 5, 6], hint: "Cheeky Robot added 1 + 5 = 6! 1 and 4 make 5." },
+          { buggy: "2 + [ 7 ] = 5", realEq: "2 + [ ? ] = 5", fix: 3, choices: [2, 3, 5, 7], hint: "Cheeky Robot added 2 + 5 = 7! 2 and 3 make 5." },
+          { buggy: "4 + [ 9 ] = 5", realEq: "4 + [ ? ] = 5", fix: 1, choices: [1, 4, 5, 9], hint: "Cheeky Robot added 4 + 5 = 9! 4 and 1 make 5." },
+          { buggy: "5 = 2 + [ 5 ]", realEq: "5 = 2 + [ ? ]", fix: 3, choices: [2, 3, 5, 7], hint: "5 is the whole! 2 + 3 = 5." }
+        ];
+        const item = pool[(roundIndex - 1) % pool.length];
+        return {
+          type: "a_robot",
+          prompt: "Cheeky Robot made a mistake! Pick the REAL number for [ ? ]:",
+          answer: item.fix,
+          choices: item.choices,
+          hint: item.hint,
+          data: item
+        };
+      }
+
+      if (gameId === "a_seesaw") {
+        // Amelia Game 3: Reversed equals balance (10 = 7 + [ ? ])
+        const pool = [
+          { whole: 10, part1: 7, part2: 3, choices: [2, 3, 7, 17], hint: "10 on the left must balance 7 + [ ? ] on the right: 7 + 3 = 10!" },
+          { whole: 10, part1: 8, part2: 2, choices: [2, 3, 8, 18], hint: "8 and 2 make 10!" },
+          { whole: 10, part1: 6, part2: 4, choices: [3, 4, 5, 6], hint: "6 and 4 balance 10!" },
+          { whole: 10, part1: 5, part2: 5, choices: [4, 5, 6, 10], hint: "Double 5 makes 10!" },
+          { whole: 10, part1: 9, part2: 1, choices: [1, 2, 9, 10], hint: "9 and 1 balance 10!" }
+        ];
+        const item = pool[(roundIndex - 1) % pool.length];
+        return {
+          type: "a_seesaw",
+          prompt: "Balance the '=' see-saw! What number goes in [ ? ]?",
+          answer: item.part2,
+          choices: item.choices,
+          hint: item.hint,
+          data: item
+        };
+      }
+
+      if (gameId === "a_cupcakes") {
+        // Amelia Game 4: Equal groups skip-counting in 2s (no finger counting!)
+        const pool = [
+          { plates: 3, perPlate: 2, total: 6, choices: [3, 5, 6, 8], hint: "Skip-count in 2s across the 3 plates: 2... 4... 6!" },
+          { plates: 4, perPlate: 2, total: 8, choices: [4, 6, 8, 10], hint: "Skip-count in 2s across 4 plates: 2, 4, 6, 8!" },
+          { plates: 2, perPlate: 2, total: 4, choices: [2, 4, 6, 8], hint: "2 plates of 2 cupcakes: 2, 4!" },
+          { plates: 5, perPlate: 2, total: 10, choices: [5, 7, 8, 10], hint: "5 plates of 2 cupcakes: 2, 4, 6, 8, 10!" },
+          { plates: 3, perPlate: 2, total: 6, choices: [2, 3, 6, 9], hint: "3 plates × 2 cupcakes = 6 cupcakes altogether!" }
+        ];
+        const item = pool[(roundIndex - 1) % pool.length];
+        return {
+          type: "a_cupcakes",
+          prompt: `${item.plates} plates with ${item.perPlate} cupcakes on each. Skip-count in 2s—how many altogether?`,
+          answer: item.total,
+          choices: item.choices,
+          hint: item.hint,
+          data: item
+        };
+      }
+
+      // Amelia Game 5: Teddy Bears' Picnic Fair Sharing (6 ÷ 2 = 3, avoiding answering "2")
+      const sharePool = [
+        { total: 6, teddies: 2, each: 3, choices: [2, 3, 4, 6], hint: "There are 2 teddies. Deal 6 strawberries 1-by-1—each teddy gets 3!" },
+        { total: 8, teddies: 2, each: 4, choices: [2, 3, 4, 8], hint: "Share 8 strawberries equally between 2 teddies: 4 each!" },
+        { total: 4, teddies: 2, each: 2, choices: [1, 2, 3, 4], hint: "Share 4 strawberries between 2 teddies: 2 each!" },
+        { total: 10, teddies: 2, each: 5, choices: [2, 4, 5, 10], hint: "Half of 10 is 5—each teddy gets 5 strawberries!" },
+        { total: 6, teddies: 2, each: 3, choices: [1, 2, 3, 6], hint: "6 ÷ 2 = 3 strawberries for Teddy 1 and 3 for Teddy 2!" }
+      ];
+      const item = sharePool[(roundIndex - 1) % sharePool.length];
+      return {
+        type: "a_teddies",
+        prompt: `Share ${item.total} strawberries equally between 2 teddies. How many does ONE teddy get?`,
+        answer: item.each,
+        choices: item.choices,
+        hint: item.hint,
+        data: item
+      };
+    }
+
+    function loadNextQuestion() {
+      clearFlashTimer();
+      state.selectedAnswer = null;
+      state.answerStatus = null;
+      state.showHintScaffold = false;
+      state.currentQuestion = generateQuestionForGame(state.gameId, state.roundNum);
+
+      if (state.currentQuestion.type === "b_spot") {
+        triggerBriefFlash();
+      } else {
+        state.flashVisible = true;
+        render();
+      }
+    }
+
+    function triggerBriefFlash() {
+      clearFlashTimer();
+      state.flashVisible = true;
+      render();
+      state.flashTimerId = setTimeout(() => {
+        state.flashVisible = false;
+        state.flashTimerId = null;
+        render();
+      }, 1800);
+    }
+
+    function submitChoice(choiceVal) {
+      if (state.answerStatus === "correct") return;
+      state.selectedAnswer = choiceVal;
+
+      if (choiceVal === state.currentQuestion.answer) {
+        state.answerStatus = "correct";
+        state.streak += 1;
+        state.stars[state.playerId] += 1;
+        state.flashVisible = true;
+        playTone("correct");
+      } else {
+        state.answerStatus = "try_again";
+        state.streak = 0;
+        state.showHintScaffold = true;
+        playTone("try_again");
+      }
+      render();
+    }
+
+    function advanceRound() {
+      playTone("tap");
+      if (state.roundNum < state.totalRounds) {
+        state.roundNum += 1;
+        loadNextQuestion();
+      } else {
+        // Unlock a new sticker!
+        const profile = PLAYER_PROFILES[state.playerId];
+        state.stickersUnlocked[state.playerId] = Math.min(
+          profile.stickers.length,
+          state.stickersUnlocked[state.playerId] + 1
+        );
+        state.screen = "victory";
+        playTone("victory");
+        render();
+      }
+    }
+
+    // ==================== RENDER ROUTER ====================
+    function render() {
+      const root = document.getElementById("appRoot");
+      if (state.screen === "select_player") {
+        root.innerHTML = renderPlayerSelectScreen();
+      } else if (state.screen === "hub") {
+        root.innerHTML = renderWorldHubScreen();
+      } else if (state.screen === "play") {
+        root.innerHTML = renderPlayScreen();
+      } else if (state.screen === "victory") {
+        root.innerHTML = renderVictoryScreen();
+      }
+    }
+
+    // ==================== SCREEN 1: PLAYER SELECT ====================
+    function renderPlayerSelectScreen() {
+      const brooke = PLAYER_PROFILES.brooke;
+      const amelia = PLAYER_PROFILES.amelia;
+
+      return `
+        <div class="space-y-6 py-4 animate-pop">
+          <div class="text-center space-y-2">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-[#dcfce7] border border-[#86efac] text-[#14532d] text-xs font-extrabold uppercase tracking-wider">
+              Welcome Back, Super Mathematicians!
+            </span>
+            <h2 class="font-playful text-2xl sm:text-4xl font-bold text-slate-900">
+              Who is playing today?
+            </h2>
+            <p class="text-sm text-slate-600 max-w-md mx-auto">
+              Each world has games built just for your brainpower. Collect stars to fill your sticker book!
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-3xl mx-auto">
+            <!-- Brooke Card -->
+            <button
+              type="button"
+              onclick="selectPlayer('brooke')"
+              class="text-left p-6 rounded-3xl bg-white hover:bg-amber-50 border-4 border-amber-400 transition flex flex-col justify-between space-y-5 group"
+            >
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-16 h-16 rounded-3xl bg-amber-300 border-2 border-amber-500 flex items-center justify-center text-4xl animate-bob">
+                  ${brooke.emoji}
+                </div>
+                <span class="px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-950 text-xs font-extrabold">
+                  ⭐ ${state.stars.brooke} Stars · ${state.stickersUnlocked.brooke}/${brooke.stickers.length} Stickers
+                </span>
+              </div>
+
+              <div class="space-y-1.5">
+                <h3 class="font-playful text-2xl sm:text-3xl font-bold text-slate-900">
+                  ${brooke.worldName}
+                </h3>
+                <p class="text-sm text-slate-700 font-medium leading-snug">
+                  ${brooke.tagline}
+                </p>
+              </div>
+
+              <div class="pt-2">
+                <span class="inline-flex items-center justify-center w-full py-3 rounded-2xl bg-amber-300 group-hover:bg-amber-400 border-2 border-amber-500 text-slate-950 font-playful text-lg font-bold">
+                  Play as Brooke ➔
+                </span>
+              </div>
+            </button>
+
+            <!-- Amelia Card -->
+            <button
+              type="button"
+              onclick="selectPlayer('amelia')"
+              class="text-left p-6 rounded-3xl bg-white hover:bg-[#f0fdf4] border-4 border-[#14532d] transition flex flex-col justify-between space-y-5 group"
+            >
+              <div class="flex items-start justify-between gap-3">
+                <div class="w-16 h-16 rounded-3xl bg-[#dcfce7] border-2 border-[#14532d] flex items-center justify-center text-4xl animate-bob">
+                  ${amelia.emoji}
+                </div>
+                <span class="px-3 py-1 rounded-full bg-[#dcfce7] border border-[#86efac] text-[#14532d] text-xs font-extrabold">
+                  ⭐ ${state.stars.amelia} Stars · ${state.stickersUnlocked.amelia}/${amelia.stickers.length} Stickers
+                </span>
+              </div>
+
+              <div class="space-y-1.5">
+                <h3 class="font-playful text-2xl sm:text-3xl font-bold text-slate-900">
+                  ${amelia.worldName}
+                </h3>
+                <p class="text-sm text-slate-700 font-medium leading-snug">
+                  ${amelia.tagline}
+                </p>
+              </div>
+
+              <div class="pt-2">
+                <span class="inline-flex items-center justify-center w-full py-3 rounded-2xl bg-[#14532d] group-hover:bg-[#166534] text-white font-playful text-lg font-bold">
+                  Play as Amelia ➔
+                </span>
+              </div>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== SCREEN 2: WORLD HUB & STICKER BOOK ====================
+    function renderWorldHubScreen() {
+      const p = PLAYER_PROFILES[state.playerId];
+      const stars = state.stars[p.id];
+      const unlocked = state.stickersUnlocked[p.id];
+
+      return `
+        <div class="space-y-5 animate-pop">
+          <!-- Player Banner -->
+          <div class="rounded-3xl bg-white border-2 border-[#bbf7d0] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-14 h-14 rounded-2xl ${p.accentBg} border-2 ${p.accentBorder} flex items-center justify-center text-3xl">
+                ${p.emoji}
+              </div>
+              <div>
+                <h2 class="font-playful text-xl sm:text-2xl font-bold text-slate-900">${p.worldName}</h2>
+                <p class="text-xs sm:text-sm text-slate-600">Pick any mini-game below—5 quick rounds wins a new sticker!</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <div class="px-4 py-2 rounded-2xl bg-amber-100 border-2 border-amber-300 font-playful text-base sm:text-lg font-bold text-amber-950">
+                ⭐ ${stars} Stars
+              </div>
+            </div>
+          </div>
+
+          <!-- 5 Mini-Games Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            ${p.games.map(g => `
+              <button
+                type="button"
+                onclick="startMiniGame('${g.id}')"
+                class="text-left p-4 rounded-3xl bg-white hover:${p.cardBg} border-2 border-[#bbf7d0] hover:border-[#14532d] transition flex flex-col justify-between space-y-3"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span class="w-12 h-12 rounded-2xl ${p.cardBg} border border-[#86efac] flex items-center justify-center text-2xl">
+                    ${g.icon}
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-extrabold">
+                    ${g.badge}
+                  </span>
+                </div>
+
+                <div>
+                  <h3 class="font-playful text-lg font-bold text-slate-900">${g.title}</h3>
+                  <p class="text-xs text-slate-600 mt-0.5 leading-snug">${g.desc}</p>
+                </div>
+
+                <div class="pt-1">
+                  <span class="inline-block w-full text-center py-2 rounded-xl bg-[#14532d] text-white text-xs font-extrabold">
+                    Play 5 Rounds ▶
+                  </span>
+                </div>
+              </button>
+            `).join("")}
+          </div>
+
+          <!-- Sticker Reward Book -->
+          <div class="rounded-3xl bg-white border-2 border-[#bbf7d0] p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="font-playful text-base sm:text-lg font-bold text-[#14532d]">
+                🏅 ${p.name}'s Sticker Book (${unlocked}/${p.stickers.length} Unlocked)
+              </h3>
+              <span class="text-xs font-bold text-slate-500">Finish any 5-round game to unlock a sticker!</span>
+            </div>
+            <div class="grid grid-cols-9 gap-2">
+              ${p.stickers.map((st, idx) => {
+                const isEarned = idx < unlocked;
+                return `
+                  <div class="aspect-square rounded-2xl border-2 flex items-center justify-center text-xl sm:text-2xl ${
+                    isEarned
+                      ? "bg-amber-100 border-amber-400 animate-pop"
+                      : "bg-slate-100 border-dashed border-slate-300 text-slate-400"
+                  }">
+                    ${isEarned ? st : "?"}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== SCREEN 3: ACTIVE MINI-GAME ====================
+    function renderPlayScreen() {
+      const p = PLAYER_PROFILES[state.playerId];
+      const q = state.currentQuestion;
+      const isCorrect = state.answerStatus === "correct";
+      const isTryAgain = state.answerStatus === "try_again";
+
+      return `
+        <div class="space-y-4 animate-pop">
+          <!-- Top Game Progress Bar -->
+          <div class="bg-white rounded-3xl border-2 border-[#bbf7d0] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+            <button
+              type="button"
+              onclick="returnToWorldHub()"
+              class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition"
+            >
+              ← Back to ${p.name}'s Games
+            </button>
+
+            <div class="flex items-center gap-1.5">
+              ${Array.from({ length: state.totalRounds }, (_, idx) => {
+                const step = idx + 1;
+                const done = step < state.roundNum || (step === state.roundNum && isCorrect);
+                const current = step === state.roundNum && !isCorrect;
+                return `
+                  <span class="w-7 h-7 rounded-full font-playful text-xs font-bold flex items-center justify-center border-2 ${
+                    done
+                      ? "bg-[#14532d] border-[#14532d] text-white"
+                      : current
+                        ? "bg-amber-300 border-amber-500 text-slate-950"
+                        : "bg-slate-100 border-slate-300 text-slate-400"
+                  }">
+                    ${done ? "★" : step}
+                  </span>
+                `;
+              }).join("")}
+            </div>
+
+            <div class="flex items-center gap-2 text-xs font-extrabold">
+              <span class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-950 border border-amber-300">
+                ⭐ ${state.stars[p.id]}
+              </span>
+              ${state.streak >= 2 ? `
+                <span class="px-2.5 py-1 rounded-xl bg-[#dcfce7] text-[#14532d] border border-[#86efac]">
+                  🔥 ${state.streak} in a row!
+                </span>
+              ` : ""}
+            </div>
+          </div>
+
+          <!-- Playable Visual Stage -->
+          <div class="bg-[#fffdf7] rounded-3xl border-2 border-[#86efac] p-4 sm:p-6 space-y-5">
+            <h2 class="font-playful text-center text-xl sm:text-2xl font-bold text-slate-900">
+              ${q.prompt}
+            </h2>
+
+            <div class="flex justify-center">
+              ${renderVisualForQuestion(q, isCorrect)}
+            </div>
+
+            <!-- 4 Big Touch-Friendly Answer Buttons -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl mx-auto">
+              ${q.choices.map(choice => {
+                let btnStyle = "bg-white hover:bg-[#f0fdf4] border-[#bbf7d0] text-slate-900";
+                if (isCorrect && choice === q.answer) {
+                  btnStyle = "bg-[#14532d] border-[#14532d] text-white animate-pop";
+                } else if (isTryAgain && choice === state.selectedAnswer) {
+                  btnStyle = "bg-rose-100 border-rose-400 text-rose-900 animate-shake";
+                }
+                return `
+                  <button
+                    type="button"
+                    onclick="submitChoice(${choice})"
+                    class="py-4 rounded-2xl border-4 font-playful text-2xl sm:text-3xl font-bold transition ${btnStyle}"
+                  >
+                    ${choice}
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <!-- Gentle Feedback & Hint Scaffold -->
+            ${isCorrect ? `
+              <div class="max-w-lg mx-auto p-4 rounded-2xl bg-[#dcfce7] border-2 border-[#14532d] text-center space-y-3 animate-pop">
+                <p class="font-playful text-lg sm:text-xl font-bold text-[#14532d]">
+                  🎉 Brilliant job, ${p.name}! +1 Star!
+                </p>
+                <button
+                  type="button"
+                  onclick="advanceRound()"
+                  class="px-6 py-2.5 rounded-2xl bg-[#14532d] hover:bg-[#166534] text-white font-playful text-lg font-bold transition"
+                >
+                  ${state.roundNum < state.totalRounds ? "Next Round ➔" : "Claim My Sticker! 🏆"}
+                </button>
+              </div>
+            ` : isTryAgain ? `
+              <div class="max-w-lg mx-auto p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-400 text-center space-y-1 animate-pop">
+                <p class="font-playful text-base sm:text-lg font-bold text-amber-950">
+                  Almost! Have another go—look at the clue:
+                </p>
+                <p class="text-xs sm:text-sm font-semibold text-slate-800">${q.hint}</p>
+              </div>
+            ` : `
+              <div class="text-center">
+                ${state.showHintScaffold ? `
+                  <p class="inline-block px-4 py-2 rounded-2xl bg-amber-50 border border-amber-300 text-xs sm:text-sm font-semibold text-amber-950">
+                    💡 Clue: ${q.hint}
+                  </p>
+                ` : `
+                  <button
+                    type="button"
+                    onclick="state.showHintScaffold=true; render();"
+                    class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-amber-50 border border-slate-300 text-xs font-extrabold text-slate-700"
+                  >
+                    💡 Need a Clue?
+                  </button>
+                `}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== VISUAL RENDERERS FOR EACH MINI-GAME ====================
+    function renderVisualForQuestion(q, isCorrect) {
+      const d = q.data;
+
+      // Brooke 1: Timed Ladybird Cluster Flash
+      if (q.type === "b_spot") {
+        if (state.flashVisible || isCorrect) {
+          return `
+            <div class="p-5 rounded-3xl bg-amber-50 border-4 border-amber-400 flex flex-wrap items-center justify-center gap-5 animate-pop">
+              ${d.groups.map(grp => `
+                <div class="px-4 py-3 rounded-2xl bg-white border-2 border-amber-300 flex items-center gap-2">
+                  ${Array.from({ length: grp }).map(() => `<span class="text-3xl sm:text-4xl">🐞</span>`).join("")}
+                </div>
+              `).join("")}
+            </div>
+          `;
+        }
+        return `
+          <div class="p-5 rounded-3xl bg-[#14532d] text-white border-4 border-[#166534] text-center space-y-2 max-w-md w-full">
+            <div class="text-3xl">🍃</div>
+            <p class="font-playful text-lg font-bold text-amber-300">Leaf Cover Closed! Spot with your eyes, not fingers!</p>
+            <button
+              type="button"
+              onclick="triggerBriefFlash()"
+              class="px-4 py-1.5 rounded-xl bg-amber-300 text-slate-950 text-xs font-extrabold"
+            >
+              ⚡ Flash Again
+            </button>
+          </div>
+        `;
+      }
+
+      // Brooke 2: Magic Wizard Hat
+      if (q.type === "b_hat") {
+        const spots = Array.from({ length: d.whole }, (_, i) => {
+          const hidden = i >= d.visible && !isCorrect;
+          return `
+            <div class="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#f0fdf4] border-2 border-[#86efac] flex items-center justify-center">
+              <span class="text-3xl">🐞</span>
+              ${hidden ? `
+                <div class="absolute inset-0 rounded-2xl bg-[#14532d] flex flex-col items-center justify-center text-white">
+                  <span class="text-2xl">🎩</span>
+                  <span class="text-[10px] font-extrabold text-amber-300">?</span>
+                </div>
+              ` : ""}
+            </div>
+          `;
+        }).join("");
+        return `
+          <div class="p-4 rounded-3xl bg-[#f0fdf4] border-2 border-[#86efac] flex flex-wrap items-center justify-center gap-2.5">
+            ${spots}
+          </div>
+        `;
+      }
+
+      // Brooke 3: Ten-Frame Honeycomb
+      if (q.type === "b_bees") {
+        const cells = Array.from({ length: 10 }, (_, idx) => {
+          const filled = idx < d.bees;
+          return `
+            <div class="w-11 h-11 sm:w-13 sm:h-13 rounded-2xl border-2 flex items-center justify-center text-2xl ${
+              filled
+                ? "bg-amber-200 border-amber-500"
+                : isCorrect
+                  ? "bg-[#dcfce7] border-[#14532d] animate-pop"
+                  : "bg-white border-dashed border-amber-400"
+            }">
+              ${filled || isCorrect ? "🐝" : ""}
+            </div>
+          `;
+        }).join("");
+        return `
+          <div class="p-3.5 rounded-3xl bg-amber-50 border-2 border-amber-400 grid grid-cols-5 grid-rows-2 gap-2">
+            ${cells}
+          </div>
+        `;
+      }
+
+      // Brooke 4: Frog Lily-Pad Leap
+      if (q.type === "b_frog") {
+        const hops = Array.from({ length: d.hops }, (_, i) => `
+          <div class="flex flex-col items-center">
+            <span class="text-[10px] font-extrabold text-[#14532d]">hop ${i + 1}</span>
+            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 flex items-center justify-center font-playful text-lg font-bold ${
+              isCorrect ? "bg-[#dcfce7] border-[#14532d] text-[#14532d]" : "bg-white border-dashed border-slate-400 text-slate-500"
+            }">
+              ${isCorrect ? d.start + i + 1 : "?"}
+            </div>
+          </div>
+        `).join("");
+
+        return `
+          <div class="p-4 rounded-3xl bg-[#f0fdf4] border-2 border-[#86efac] flex flex-wrap items-center justify-center gap-3">
+            <div class="w-16 h-16 rounded-full bg-[#14532d] text-white flex flex-col items-center justify-center font-playful">
+              <span class="text-lg">🐸</span>
+              <span class="text-lg font-bold">${d.start}</span>
+            </div>
+            <span class="text-xl font-extrabold text-[#14532d]">➔</span>
+            ${hops}
+          </div>
+        `;
+      }
+
+      // Brooke 5: 10-Pencil Bundle + Loose Ones
+      if (q.type === "b_pencils") {
+        return `
+          <div class="flex flex-wrap items-center justify-center gap-5">
+            <div class="px-5 py-3 rounded-3xl bg-amber-300 border-2 border-amber-500 text-center">
+              <div class="font-playful text-xl font-bold text-slate-950">🖍️×10 Bundle</div>
+              <span class="text-xs font-extrabold text-amber-950">1 Ten (10)</span>
+            </div>
+            <span class="font-playful text-2xl font-bold text-slate-500">+</span>
+            <div class="px-4 py-3 rounded-3xl bg-white border-2 border-slate-300 flex items-center gap-1.5 text-2xl sm:text-3xl">
+              ${Array.from({ length: d.ones }).map(() => `<span>🖍️</span>`).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      // Amelia 1: Treasure Lock Box
+      if (q.type === "a_chest") {
+        const eqShown = isCorrect ? d.eq.replace("[ ? ]", `[ ${d.missing} ]`) : d.eq;
+        return `
+          <div class="flex flex-col items-center space-y-3">
+            <div class="flex items-center gap-4">
+              <div class="px-4 py-2 rounded-2xl bg-[#f0fdf4] border-2 border-[#86efac] text-2xl">
+                ${Array.from({ length: d.outside }).map(() => `<span>💎</span>`).join("")}
+              </div>
+              <div class="px-4 py-2 rounded-2xl bg-amber-50 border-2 border-amber-400 text-2xl">
+                ${isCorrect ? "🔓" : "🔒"}
+              </div>
+            </div>
+            <div class="px-6 py-3 rounded-2xl bg-white border-4 border-[#14532d] font-playful text-3xl sm:text-4xl font-bold">
+              ${eqShown}
+            </div>
+          </div>
+        `;
+      }
+
+      // Amelia 2: Cheeky Robot Trap Buster
+      if (q.type === "a_robot") {
+        return `
+          <div class="flex flex-col items-center space-y-3">
+            <div class="flex items-center gap-2 px-4 py-2 rounded-2xl bg-rose-50 border-2 border-rose-300">
+              <span class="text-3xl">🤖</span>
+              <span class="font-playful text-lg font-bold text-rose-800 line-through">${d.buggy}</span>
+            </div>
+            <div class="px-6 py-3 rounded-2xl bg-white border-4 border-[#14532d] font-playful text-3xl sm:text-4xl font-bold text-slate-900">
+              ${isCorrect ? d.realEq.replace("[ ? ]", `[ ${d.fix} ]`) : d.realEq}
+            </div>
+          </div>
+        `;
+      }
+
+      // Amelia 3: See-Saw Balance Scale
+      if (q.type === "a_seesaw") {
+        return `
+          <div class="w-full max-w-sm flex flex-col items-center space-y-3">
+            <div class="font-playful text-3xl font-bold text-slate-900">
+              ${d.whole} = ${d.part1} + [ ${isCorrect ? `<span class="text-[#14532d]">${d.part2}</span>` : "?"} ]
+            </div>
+            <div class="w-full flex items-end justify-between px-4 border-b-8 border-[#14532d] pb-2 transition-transform duration-300 ${isCorrect ? "rotate-0" : "-rotate-6"}">
+              <div class="px-4 py-2 rounded-2xl bg-[#14532d] text-white font-playful text-xl font-bold">${d.whole}</div>
+              <div class="flex items-center gap-1.5">
+                <div class="px-3.5 py-2 rounded-2xl bg-amber-300 text-slate-950 font-playful text-xl font-bold">${d.part1}</div>
+                <div class="px-3.5 py-2 rounded-2xl border-2 font-playful text-xl font-bold ${isCorrect ? "bg-[#dcfce7] border-[#14532d] text-[#14532d]" : "bg-white border-dashed border-slate-400 text-slate-400"}">
+                  ${isCorrect ? d.part2 : "?"}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Amelia 4: Skip-Count Cupcakes
+      if (q.type === "a_cupcakes") {
+        return `
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            ${Array.from({ length: d.plates }, (_, idx) => `
+              <div class="p-3 rounded-2xl bg-white border-2 border-[#86efac] flex flex-col items-center space-y-1">
+                <div class="flex gap-1 text-2xl">
+                  ${Array.from({ length: d.perPlate }).map(() => `<span>🧁</span>`).join("")}
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-[#f0fdf4] text-[#14532d] font-playful text-xs font-bold">
+                  ${(idx + 1) * d.perPlate}
+                </span>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      // Amelia 5: Teddy Bears' Picnic Fair Sharing
+      return `
+        <div class="grid grid-cols-2 gap-4 w-full max-w-sm">
+          <div class="p-3 rounded-3xl bg-[#f0fdf4] border-2 border-[#86efac] text-center space-y-1">
+            <div class="text-3xl">🧸</div>
+            <span class="block text-xs font-extrabold text-[#14532d]">Teddy 1</span>
+            <div class="flex flex-wrap justify-center gap-1 text-xl min-h-[28px]">
+              ${isCorrect ? Array.from({ length: d.each }).map(() => `<span>🍓</span>`).join("") : `<span class="font-playful text-slate-400">?</span>`}
+            </div>
+          </div>
+          <div class="p-3 rounded-3xl bg-[#f0fdf4] border-2 border-[#86efac] text-center space-y-1">
+            <div class="text-3xl">🧸</div>
+            <span class="block text-xs font-extrabold text-[#14532d]">Teddy 2</span>
+            <div class="flex flex-wrap justify-center gap-1 text-xl min-h-[28px]">
+              ${isCorrect ? Array.from({ length: d.each }).map(() => `<span>🍓</span>`).join("") : `<span class="font-playful text-slate-400">?</span>`}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== SCREEN 4: VICTORY & STICKER UNLOCK ====================
+    function renderVictoryScreen() {
+      const p = PLAYER_PROFILES[state.playerId];
+      const unlockedCount = state.stickersUnlocked[p.id];
+      const latestSticker = p.stickers[Math.max(0, unlockedCount - 1)];
+
+      return `
+        <div class="max-w-lg mx-auto bg-white rounded-3xl border-4 border-[#14532d] p-6 sm:p-8 text-center space-y-5 animate-pop">
+          <div class="w-24 h-24 mx-auto rounded-3xl bg-amber-300 border-4 border-amber-500 flex items-center justify-center text-5xl animate-bob">
+            ${latestSticker}
+          </div>
+
+          <div class="space-y-1">
+            <span class="px-3 py-1 rounded-full bg-[#dcfce7] text-[#14532d] text-xs font-extrabold uppercase">
+              Quest Complete!
+            </span>
+            <h2 class="font-playful text-2xl sm:text-3xl font-bold text-slate-900">
+              Way to go, ${p.name}!
+            </h2>
+            <p class="text-sm text-slate-600">
+              You earned 5 stars and unlocked a new sticker in your sticker book!
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+            <button
+              type="button"
+              onclick="startMiniGame('${state.gameId}')"
+              class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-amber-300 hover:bg-amber-200 border-2 border-amber-500 text-slate-950 font-playful text-base font-bold"
+            >
+              🔄 Play Again
+            </button>
+
+            <button
+              type="button"
+              onclick="returnToWorldHub()"
+              class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-[#14532d] hover:bg-[#166534] text-white font-playful text-base font-bold"
+            >
+              🗺️ Back to ${p.name}'s Map
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Boot into Player Select screen
+    window.addEventListener("DOMContentLoaded", () => {
+      render();
+    });
+  </script>
+</body>
+</html>
