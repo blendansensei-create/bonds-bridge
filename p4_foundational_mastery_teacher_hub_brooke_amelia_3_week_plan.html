@@ -1,0 +1,3220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P4 Foundational Mastery Teacher Hub — Brooke &amp; Amelia (3-Week Plan)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Flat primary-school palette for St Kieran's Primary School */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f4f7f4;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-playful {
+      font-family: 'Fredoka', 'Inter', sans-serif;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      75% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.22s ease-out forwards;
+    }
+    .seesaw-beam {
+      transition: transform 0.45s ease-out;
+      transform-origin: center center;
+    }
+    /* Optional background pattern overlays for whiteboard mode */
+    .wb-pattern-blank {
+      background-image: none;
+    }
+    .wb-pattern-grid {
+      background-size: 28px 28px;
+      background-image:
+        linear-gradient(to right, rgba(20, 83, 45, 0.11) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 83, 45, 0.11) 1px, transparent 1px);
+    }
+    .wb-pattern-dots {
+      background-size: 24px 24px;
+      background-image: radial-gradient(rgba(20, 83, 45, 0.22) 1.5px, transparent 1.5px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#f4f7f4] text-slate-900">
+
+  <!-- TOP HEADER BAR (St Kieran's Dark Green #14532d / #166534) -->
+  <header class="bg-[#14532d] text-white border-b-4 border-[#166534] sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-white text-[#14532d] border-2 border-[#bbf7d0] flex flex-col items-center justify-center font-playful font-bold leading-none shrink-0">
+          <span class="text-base">SK</span>
+          <span class="text-[9px] uppercase tracking-wider font-sans font-extrabold text-[#166534]">P4</span>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base md:text-lg font-extrabold tracking-tight leading-tight">
+            P4 Foundational Mastery Teacher Hub — Brooke &amp; Amelia (3-Week Plan)
+          </h1>
+          <div class="flex flex-wrap items-center gap-2 mt-1">
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-300 text-slate-950 text-xs font-extrabold">
+              <span>🌟 Brooke</span>
+              <span>· Diag 4/10</span>
+            </span>
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#dcfce7] text-[#14532d] text-xs font-extrabold">
+              <span>🦋 Amelia</span>
+              <span>· Diag 8/10</span>
+            </span>
+            <span class="hidden md:inline-block text-xs text-[#dcfce7] font-medium">
+              St Kieran's Primary School · 15 Sessions (20 Mins/Day)
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Google Doc Sync & JSON Backup Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onclick="openSummaryMatrixModal()"
+          class="px-3 py-2 rounded-xl bg-[#166534] hover:bg-[#15803d] border border-[#86efac]/40 text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5"
+        >
+          <span>📋</span>
+          <span>15-Day Log</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="copyReportToClipboard(true)"
+          class="px-3.5 py-2 rounded-xl bg-amber-300 hover:bg-amber-200 text-slate-950 text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5"
+        >
+          <span>📄</span>
+          <span>Copy Tracker &amp; Open Google Doc</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="exportJsonBackup()"
+          class="px-2.5 py-2 rounded-xl bg-[#166534] hover:bg-[#15803d] border border-[#86efac]/30 text-[#dcfce7] text-xs font-bold transition"
+        >
+          Save JSON
+        </button>
+
+        <label class="px-2.5 py-2 rounded-xl bg-[#166534] hover:bg-[#15803d] border border-[#86efac]/30 text-[#dcfce7] text-xs font-bold transition cursor-pointer">
+          Load JSON
+          <input type="file" accept=".json" onchange="importJsonBackup(event)" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <!-- WEEK & DAY SELECTOR BAR -->
+  <nav class="bg-white border-b-2 border-[#dcfce7]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 space-y-2.5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2" id="weekTabsContainer"></div>
+      <div class="grid grid-cols-5 gap-1.5 sm:gap-2.5" id="dayButtonsContainer"></div>
+    </div>
+  </nav>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 space-y-5">
+
+    <!-- STORY LESSON HEADER & STEM SENTENCE -->
+    <section class="bg-white rounded-3xl border-2 border-[#bbf7d0] p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <div id="lessonStoryIcon" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#f0fdf4] border-2 border-[#86efac] flex items-center justify-center text-2xl sm:text-3xl shrink-0">
+            🎩
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="lessonBadge" class="px-2.5 py-0.5 rounded-lg bg-[#14532d] text-white text-xs font-extrabold uppercase tracking-wider">
+                W1 · Mon (L1)
+              </span>
+              <span id="lessonWarmupTag" class="px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-950 border border-amber-300 text-xs font-bold">
+                Warm-Up: Ladybird Cluster Flash Cards
+              </span>
+              <span id="lessonMainTag" class="px-2.5 py-0.5 rounded-lg bg-[#f0fdf4] text-[#14532d] border border-[#86efac] text-xs font-bold">
+                Main: Magic Wizard Hat &amp; Leaf
+              </span>
+            </div>
+            <h2 id="lessonTitle" class="font-playful text-lg sm:text-xl font-bold text-slate-900 mt-1">
+              Magic Wizard Hat &amp; Ladybird Spots (Part–Whole to 5)
+            </h2>
+          </div>
+        </div>
+
+        <!-- 20-Minute Phase Countdown Timer -->
+        <div class="flex items-center gap-2 bg-[#f4f7f4] border-2 border-[#bbf7d0] rounded-2xl px-3 py-2">
+          <span id="timerStepLabel" class="text-xs font-extrabold uppercase tracking-wide text-[#14532d]">Warm-Up</span>
+          <span id="timerDisplay" class="font-mono text-base font-extrabold text-[#14532d] min-w-[50px] text-center">04:00</span>
+          <button
+            type="button"
+            id="timerToggleBtn"
+            onclick="toggleTimerRun()"
+            class="px-3 py-1 rounded-xl bg-[#14532d] hover:bg-[#166534] text-white text-xs font-extrabold transition"
+          >
+            Start
+          </button>
+          <button
+            type="button"
+            onclick="resetActiveTimer()"
+            class="px-2.5 py-1 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-bold transition"
+          >
+            ↺
+          </button>
+        </div>
+      </div>
+
+      <!-- Stem Sentence & Target Vocabulary Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-[#f0fdf4] border border-[#86efac] rounded-2xl px-3.5 py-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-[#14532d]">Stem Sentence:</span>
+          <span id="stemSentenceText" class="text-xs sm:text-sm font-bold text-slate-900">
+            "The whole is 5. One part is [3]; the missing part under the hat is [2]."
+          </span>
+          <button
+            type="button"
+            onclick="speakStemSentence()"
+            class="px-2.5 py-1 rounded-xl bg-white hover:bg-[#dcfce7] border border-[#86efac] text-[#14532d] text-xs font-extrabold transition"
+          >
+            🔊 Read Aloud
+          </button>
+        </div>
+        <div id="vocabChipsContainer" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+    </section>
+
+    <!-- MAIN 12-COL SPLIT: LESSON STEPS & DIFFERENTIATION (4 COLS) + INTERACTIVE WHITEBOARD STAGE (8 COLS) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- LEFT COLUMN (4 COLS): 4-STEP 20-MIN SCRIPT & BROOKE/AMELIA PROMPTS -->
+      <aside class="lg:col-span-4 space-y-4">
+        <div class="bg-white rounded-3xl border-2 border-[#bbf7d0] p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#14532d]">
+              20-Minute Session Flow
+            </h3>
+            <span class="text-[11px] font-bold text-slate-500">Tap step to switch</span>
+          </div>
+          <div id="lessonStepsContainer" class="space-y-2"></div>
+        </div>
+
+        <!-- Brooke vs Amelia Targeted Coaching Cards -->
+        <div class="bg-white rounded-3xl border-2 border-[#bbf7d0] p-4 space-y-3">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-[#14532d]">
+            Targeted Coaching Prompts
+          </h3>
+
+          <div class="p-3 rounded-2xl bg-amber-50 border-2 border-amber-300 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-amber-950">🌟 Brooke (Diag 4/10)</span>
+              <span id="brookePhaseBadge" class="px-2 py-0.5 rounded-lg bg-amber-200 text-amber-950 text-[10px] font-extrabold uppercase">Warm-Up</span>
+            </div>
+            <p id="brookeFocusText" class="text-xs text-slate-800 leading-snug"></p>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-[#f0fdf4] border-2 border-[#86efac] space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-[#14532d]">🦋 Amelia (Diag 8/10)</span>
+              <span id="ameliaPhaseBadge" class="px-2 py-0.5 rounded-lg bg-[#dcfce7] text-[#14532d] text-[10px] font-extrabold uppercase">Warm-Up</span>
+            </div>
+            <p id="ameliaFocusText" class="text-xs text-slate-800 leading-snug"></p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT COLUMN (8 COLS): DEDICATED WARM-UP VS. MAIN STORY STAGE + WHITEBOARD TOOLKIT -->
+      <section id="stageSectionCard" class="lg:col-span-8 bg-white rounded-3xl border-2 border-[#bbf7d0] p-4 sm:p-5 flex flex-col space-y-3">
+        <!-- Stage Top Bar with Explicit ⚡ Warm-Up Mode vs 🎯 Main Activity Mode Toggle -->
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex rounded-2xl bg-[#f4f7f4] p-1 border-2 border-[#bbf7d0]">
+              <button
+                type="button"
+                id="modeWarmupBtn"
+                onclick="setStageMode('warmup')"
+                class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5"
+              >
+                <span>⚡ Warm-Up Mode (4m)</span>
+              </button>
+              <button
+                type="button"
+                id="modeMainBtn"
+                onclick="setStageMode('main')"
+                class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5"
+              >
+                <span>🎯 Main Activity Mode (16m)</span>
+              </button>
+            </div>
+
+            <span id="stageCounterBadge" class="px-2.5 py-1 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700">
+              Card 1
+            </span>
+          </div>
+
+          <!-- Whiteboard Overlay & Toolkit Controls -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              id="toggleMathDrawerBtn"
+              onclick="toggleMathDrawer()"
+              class="px-3 py-1.5 rounded-xl border-2 border-[#86efac] bg-[#f0fdf4] hover:bg-[#dcfce7] text-[#14532d] text-xs font-extrabold transition flex items-center gap-1"
+            >
+              <span>📏 Number Line / 100-Square</span>
+            </button>
+
+            <button
+              type="button"
+              id="toggleFocusBtn"
+              onclick="toggleStageFocus()"
+              class="px-3 py-1.5 rounded-xl border-2 border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-extrabold transition flex items-center gap-1"
+            >
+              <span>⛶ Focus</span>
+            </button>
+
+            <button
+              type="button"
+              id="toggleScratchpadBtn"
+              onclick="toggleScratchpad()"
+              class="px-3 py-1.5 rounded-xl border-2 border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-extrabold transition flex items-center gap-1.5"
+            >
+              <span>✏️ Whiteboard: OFF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Expandable Whiteboard Toolkit Bar (Shown when Whiteboard is ON) -->
+        <div id="scratchpadPalette" class="hidden flex-wrap items-center justify-between gap-2 bg-[#f4f7f4] border-2 border-[#bbf7d0] rounded-2xl px-3 py-2 text-xs">
+          <!-- Tools: Pen, Highlighter, Eraser, Shape/Hop Arc -->
+          <div class="flex flex-wrap items-center gap-1">
+            <button type="button" id="toolBtn-pen" onclick="setPenMode('pen')" class="px-2.5 py-1 rounded-xl font-extrabold border transition bg-[#14532d] text-white border-[#14532d]">✏️ Pen</button>
+            <button type="button" id="toolBtn-highlighter" onclick="setPenMode('highlighter')" class="px-2.5 py-1 rounded-xl font-extrabold border transition bg-white text-slate-800 border-slate-300 hover:bg-amber-100">🖍️ Marker</button>
+            <button type="button" id="toolBtn-shape" onclick="setPenMode('shape')" class="px-2.5 py-1 rounded-xl font-extrabold border transition bg-white text-slate-800 border-slate-300 hover:bg-[#f0fdf4]">⌒ Hop / Shape</button>
+            <button type="button" id="toolBtn-eraser" onclick="setPenMode('eraser')" class="px-2.5 py-1 rounded-xl font-extrabold border transition bg-white text-slate-800 border-slate-300 hover:bg-slate-100">🧹 Eraser</button>
+          </div>
+
+          <!-- Colours & Stroke Size -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="setPenColor('#14532d')" class="w-5 h-5 rounded-full bg-[#14532d] border border-white ring-1 ring-slate-400" title="St Kieran's Green"></button>
+            <button type="button" onclick="setPenColor('#dc2626')" class="w-5 h-5 rounded-full bg-red-600 border border-white ring-1 ring-slate-400" title="Red Ink"></button>
+            <button type="button" onclick="setPenColor('#2563eb')" class="w-5 h-5 rounded-full bg-blue-600 border border-white ring-1 ring-slate-400" title="Blue Ink"></button>
+            <button type="button" onclick="setPenColor('#d97706')" class="w-5 h-5 rounded-full bg-amber-600 border border-white ring-1 ring-slate-400" title="Amber Ink"></button>
+
+            <select id="strokeSizeSelect" onchange="setStrokeSize(Number(this.value))" aria-label="Stroke size" class="px-2 py-1 rounded-xl bg-white border border-slate-300 font-bold text-slate-800">
+              <option value="3">Thin</option>
+              <option value="5" selected>Medium</option>
+              <option value="9">Thick</option>
+            </select>
+          </div>
+
+          <!-- Background Pattern + Paste Image + Undo + Clear -->
+          <div class="flex flex-wrap items-center gap-1">
+            <select id="bgPatternSelect" onchange="setWhiteboardPattern(this.value)" aria-label="Background overlay" class="px-2 py-1 rounded-xl bg-white border border-slate-300 font-bold text-slate-800">
+              <option value="blank">Bg: Plain</option>
+              <option value="grid">Bg: Grid</option>
+              <option value="dots">Bg: Dots</option>
+            </select>
+
+            <button type="button" onclick="triggerImageFilePicker()" class="px-2.5 py-1 rounded-xl bg-white hover:bg-[#f0fdf4] border border-slate-300 font-extrabold text-slate-800" title="Paste (Ctrl+V) or insert image">
+              🖼️ Image
+            </button>
+            <input type="file" id="wbImageInput" accept="image/*" onchange="handleImageFileUpload(event)" class="hidden" />
+
+            <button type="button" onclick="undoScratchpad()" class="px-2.5 py-1 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 font-extrabold text-slate-800">
+              ↩ Undo
+            </button>
+            <button type="button" onclick="clearScratchpad()" class="px-2.5 py-1 rounded-xl bg-rose-100 hover:bg-rose-200 border border-rose-300 font-extrabold text-rose-800">
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Optional Collapsed-by-Default Number Line / 100-Square Drawer -->
+        <div id="mathDrawerPanel" class="hidden rounded-2xl bg-[#f4f7f4] border-2 border-[#86efac] p-3.5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="inline-flex rounded-xl bg-white p-1 border border-[#86efac]">
+              <button type="button" id="drawerTabLine" onclick="setDrawerTab('line')" class="px-3 py-1 rounded-lg text-xs font-extrabold bg-[#14532d] text-white">
+                0–10 / 0–20 Number Line
+              </button>
+              <button type="button" id="drawerTabSquare" onclick="setDrawerTab('square')" class="px-3 py-1 rounded-lg text-xs font-extrabold text-slate-700 hover:bg-[#f0fdf4]">
+                100-Square Grid
+              </button>
+            </div>
+            <button type="button" onclick="toggleMathDrawer()" class="text-xs font-extrabold text-[#14532d] hover:underline">
+              Hide Drawer ✕
+            </button>
+          </div>
+          <div id="mathDrawerContent"></div>
+        </div>
+
+        <!-- Stage Container (Cream #fffdf7 background, distinct border for Warm-Up vs Main) -->
+        <div id="whiteboardWrapper" class="relative rounded-3xl bg-[#fffdf7] wb-pattern-blank border-2 border-[#86efac] min-h-[430px] p-4 sm:p-6 flex flex-col justify-between overflow-hidden select-none">
+          <!-- Optional Pasted Image Layer inside Whiteboard -->
+          <div id="pastedImageLayer" class="hidden relative z-10 mb-3 flex justify-center">
+            <div class="relative inline-block rounded-2xl border-2 border-[#86efac] bg-white p-1.5">
+              <img id="pastedImageEl" alt="Pasted whiteboard visual" class="max-h-44 rounded-xl object-contain" />
+              <button
+                type="button"
+                onclick="clearPastedImage()"
+                class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-rose-600 text-white text-xs font-extrabold flex items-center justify-center"
+                title="Remove image"
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+
+          <div id="storyStageContainer" class="flex-1 flex flex-col justify-between z-10"></div>
+
+          <!-- Transparent Pen Overlay Canvas (hidden/non-blocking when OFF) -->
+          <canvas
+            id="scratchpadCanvas"
+            class="hidden absolute inset-0 w-full h-full z-20 cursor-crosshair touch-none"
+          ></canvas>
+        </div>
+      </section>
+    </div>
+
+    <!-- LIVE PUPIL PROGRESS TRACKER LINKED TO GOOGLE DOC -->
+    <section class="bg-white rounded-3xl border-2 border-[#bbf7d0] p-4 sm:p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-[#166534]"></span>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">
+              Live Pupil Progress Tracker · <span id="trackerLessonTitle" class="text-[#14532d]">W1 · Mon (L1)</span>
+            </h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+            Auto-saved locally and synced in one click to your St Kieran's Google Doc tracker.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="https://docs.google.com/document/d/1Xs4C5c9N8WitgTVubqzR4B-yED8ptVYyc_b0MQY9-r0/edit"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3.5 py-2.5 rounded-xl bg-[#f0fdf4] hover:bg-[#dcfce7] border-2 border-[#86efac] text-[#14532d] text-xs sm:text-sm font-bold transition flex items-center gap-1.5"
+          >
+            <span>Open Google Doc</span>
+            <span>↗</span>
+          </a>
+          <button
+            type="button"
+            onclick="copyReportToClipboard(true)"
+            class="px-4 py-2.5 rounded-xl bg-[#14532d] hover:bg-[#166534] text-white text-xs sm:text-sm font-extrabold transition flex items-center gap-2"
+          >
+            <span>📋 Copy Tracker &amp; Open Google Doc</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scoring Key Strip -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs bg-[#f4f7f4] border border-[#bbf7d0] rounded-2xl p-3">
+        <div>
+          <span class="font-extrabold text-[#14532d]">E (Effort):</span>
+          <span class="text-slate-700">1 = Passive · 2 = Needs prompting · 3 = Good focus · 4 = Resilient &amp; engaged</span>
+        </div>
+        <div>
+          <span class="font-extrabold text-[#14532d]">P (Progress):</span>
+          <span class="text-slate-700">1 = Counts in 1s / guesses · 2 = Concrete only · 3 = Pictorial · 4 = Fluent &amp; explains why</span>
+        </div>
+      </div>
+
+      <!-- Side-by-Side Pupil Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5" id="pupilTrackingGrid"></div>
+    </section>
+
+  </main>
+
+  <!-- 15-DAY LOG MODAL -->
+  <div id="summaryMatrixModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-white rounded-3xl border-2 border-[#14532d] max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-[#14532d] text-white flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold">St Kieran's P4 · 15-Session Tracker Log</h3>
+          <p class="text-xs text-[#dcfce7]">Tap any row to open that lesson</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="copyReportToClipboard(true)"
+            class="px-3 py-1.5 rounded-xl bg-amber-300 text-slate-950 text-xs font-extrabold hover:bg-amber-200"
+          >
+            Copy &amp; Open Google Doc
+          </button>
+          <button
+            type="button"
+            onclick="closeSummaryMatrixModal()"
+            class="px-3 py-1.5 rounded-xl bg-[#166534] text-white text-xs font-bold hover:bg-[#15803d] border border-[#86efac]/40"
+          >
+            Close ✕
+          </button>
+        </div>
+      </div>
+      <div class="overflow-auto p-4">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-[#f0fdf4] border-b-2 border-[#86efac] text-[#14532d]">
+              <th class="py-2.5 px-3 font-extrabold">Session</th>
+              <th class="py-2.5 px-3 font-extrabold">Warm-Up vs. Main Theme</th>
+              <th class="py-2.5 px-3 font-extrabold">Brooke (E / P &amp; Notes)</th>
+              <th class="py-2.5 px-3 font-extrabold">Amelia (E / P &amp; Notes)</th>
+            </tr>
+          </thead>
+          <tbody id="matrixTableBody" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST BANNER -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div class="bg-[#14532d] text-white border-2 border-[#bbf7d0] px-4 py-3 rounded-2xl text-xs sm:text-sm font-extrabold flex items-center gap-2">
+      <span>✓</span>
+      <span id="toastMessage">Saved!</span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * ST KIERAN'S PRIMARY SCHOOL · P4 FOUNDATIONAL MASTERY TEACHER HUB
+     * Timed auto-hiding Warm-Up flashes (1.2s / 1.8s / 2.5s) with clustered
+     * non-row patterns, Flash Again, Peek (Hold), and Reveal Answer.
+     * =========================================================================
+     */
+
+    const GOOGLE_DOC_URL = "https://docs.google.com/document/d/1Xs4C5c9N8WitgTVubqzR4B-yED8ptVYyc_b0MQY9-r0/edit";
+    const STORAGE_KEY = "st_kierans_p4_hub_v4";
+
+    const WEEKS = [
+      {
+        weekNum: 1,
+        title: "Week 1: Splits Within 5 & Missing-Part Boxes",
+        subtitle: "Mon–Fri · Timed Cluster Warm-Ups + Wizard Hat, Train, Chest, Robot & Star Jar"
+      },
+      {
+        weekNum: 2,
+        title: "Week 2: Bonds to 10, Reversed = & Counting On/Back",
+        subtitle: "Mon–Fri · Timed Cluster Warm-Ups + Bees, See-Saw, Frog, Caterpillar & Rainbow"
+      },
+      {
+        weekNum: 3,
+        title: "Week 3: Tens/Ones Value, Equal Groups & Sharing",
+        subtitle: "Mon–Fri · Timed Cluster Warm-Ups + Pencils, Monster Cards, Cupcakes, Teddies & Finale"
+      }
+    ];
+
+    const LESSONS = [
+      // ===================== WEEK 1 =====================
+      {
+        id: "W1L1",
+        week: 1,
+        day: "Mon",
+        code: "W1 · Mon (L1)",
+        icon: "🎩",
+        warmupTag: "Warm-Up: Ladybird Cluster Flash",
+        mainTag: "Main: Magic Wizard Hat & Leaf",
+        title: "Magic Wizard Hat & Ladybird Spots (Part–Whole to 5)",
+        vocab: ["whole", "part", "altogether", "hiding", "missing part"],
+        stem: "The whole is 5. One part is [3]; the missing part under the hat is [2].",
+        warmup: {
+          type: "cluster_spots",
+          heading: "⚡ Warm-Up (4m): Ladybird Cluster Flash",
+          instruction: "Eyes on the screen—spot the grouped ladybirds BEFORE the cover drops!",
+          answerLabel: "Ladybirds in Cluster",
+          items: [
+            { count: 3, emoji: "🐞", groups: [2, 1], caption: "Cluster A (2 + 1 shape)" },
+            { count: 5, emoji: "🐞", groups: [3, 2], caption: "Cluster B (3 + 2 domino shape)" },
+            { count: 4, emoji: "🐞", groups: [2, 2], caption: "Cluster C (2 + 2 square shape)" },
+            { count: 2, emoji: "🐞", groups: [2], caption: "Cluster D (1 pair)" },
+            { count: 5, emoji: "🐞", groups: [4, 1], caption: "Cluster E (4 + 1 dice-5 shape)" }
+          ]
+        },
+        steps: [
+          { mode: "warmup", label: "Warm-Up", mins: 4, text: "Timed cluster flash (1.8s default)—spot grouped ladybirds before the cover drops; no counting in 1s." },
+          { mode: "main", label: "Core CPA", mins: 8, text: "Switch to Magic Wizard Hat & Leaf: 5 ladybirds total, some tucked under the hat—work out how many hide." },
+          { mode: "main", label: "Practice", mins: 5, text: "Tap Next Round across wholes of 3, 4, and 5; state the stem sentence before lifting the Wizard Hat." },
+          { mode: "main", label: "Prove It", mins: 3, text: "Show 3 visible and 2 under the hat: ask 'How many altogether? How many under the hat?'" }
+        ],
+        brookeWarmup: "Hands behind back / no pointing! Name the cluster size as soon as the flash pops.",
+        ameliaWarmup: "Spot the two sub-clusters (e.g., 3 and 2) to see 5 instantly.",
+        brookeMain: "Insist Brooke touches the visible ladybirds first and uses the whole (5) to find the hidden part—no guessing.",
+        ameliaMain: "Have Amelia predict the hidden count under the Wizard Hat and say the matching missing-part sentence."
+      },
+      {
+        id: "W1L2",
+        week: 1,
+        day: "Tue",
+        code: "W1 · Tue (L2)",
+        icon: "🚂",
+        warmupTag: "Warm-Up: 5-Frame Cluster Flash",
+        mainTag: "Main: Rainbow Train & Cherry Tree Splits",
+        title: "5-Carriage Train & Cherry Tree Splits",
+        vocab: ["whole", "part", "carriage", "empty slot", "cherry model"],
+        stem: "5 carriages altogether: [3] red carriages and [2] yellow carriages.",
+        warmup: {
+          type: "cluster_spots",
+          heading: "⚡ Warm-Up (4m): Grouped Dot Flash (1–5)",
+          instruction: "Quick flash! Notice how the dots are grouped—say how many before it covers!",
+          answerLabel: "Dots Flashed",
+          items: [
+            { count: 4, emoji: "🟢", groups: [2, 2], caption: "2 + 2 cluster" },
+            { count: 3, emoji: "🟢", groups: [2, 1], caption: "2 + 1 cluster" },
+            { count: 5, emoji: "🟢", groups: [3, 2], caption: "3 + 2 cluster" },
+            { count: 2, emoji: "🟢", groups: [2], caption: "Pair of 2" },
+            { count: 4, emoji: "🟢", groups: [3, 1], caption: "3 + 1 cluster" }
+          ]
+        },
+        steps: [
+          { mode: "warmup", label: "Warm-Up", mins: 4, text: "Flash grouped dots briefly so pupils see chunks rather than counting 1-by-1." },
+          { mode: "main", label: "Core CPA", mins: 8, text: "Switch to Rainbow Train & Cherry Tree: link red carriages to the missing yellow part of 5." },
+          { mode: "main", label: "Practice", mins: 5, text: "Step through rounds of 5-splits and 4-splits—conceal the missing cherry circle until revealed." },
+          { mode: "main", label: "Prove It", mins: 3, text: "Ask both girls to explain how the empty carriages match the missing cherry part." }
+        ],
+        brookeWarmup: "Use Flash Again if needed—never let Brooke count a static picture on screen.",
+        ameliaWarmup: "Ask Amelia which two smaller groups she saw inside the flash.",
+        brookeMain: "Use the train carriages so Brooke sees the missing part clearly before clicking Reveal.",
+        ameliaMain: "Link each train split to 3 + [ ] = 5 and 5 = 3 + [ ]."
+      },
+      {
+        id: "W1L3",
+        week: 1,
+        day: "Wed",
+        code: "W1 · Wed (L3)",
+        icon: "🏴‍☠️",
+        warmupTag: "Warm-Up: Gem Cluster Quick-Flash",
+        mainTag: "Main: Pirate Treasure Chest Padlock",
+        title: "Treasure Chest Missing-Part Lock (3 + [ ? ] = 5 & 5 = 3 + [ ? ])",
+        vocab: ["padlock", "missing part", "equal to", "whole", "gems"],
+        stem: "3 gems outside and [2] gems locked inside make 5 gems altogether.",
+        warmup: {
+          type: "cluster_spots",
+          heading: "⚡ Warm-Up (4m): Gem Cluster Quick-Flash",
+          instruction: "Snap sight on the gem cluster before the face-down cover closes!",
+          answerLabel: "Gems Flashed",
+          items: [
+            { count: 5, emoji: "💎", groups: [4, 1], caption: "4 + 1 gem cluster" },
+            { count: 3, emoji: "💎", groups: [2, 1], caption: "2 + 1 gem cluster" },
+            { count: 4, emoji: "💎", groups: [2, 2], caption: "2 + 2 gem cluster" },
+            { count: 2, emoji: "💎", groups: [2], caption: "2 gems" }
+          ]
+        },
+        steps: [
+          { mode: "warmup", label: "Warm-Up", mins: 4, text: "Quick-flash gem clusters before opening the Pirate Treasure Chest." },
+          { mode: "main", label: "Core CPA", mins: 8, text: "Switch to Pirate Treasure Chest: count gems outside, then solve the glowing [ ? ] lock equation." },
+          { mode: "main", label: "Practice", mins: 5, text: "Play through 3 + [ ? ] = 5, 1 + [ ? ] = 5, and reversed equals 5 = 2 + [ ? ]." },
+          { mode: "main", label: "Prove It", mins: 3, text: "Ask: 'Why is 5 the whole treasure and NOT a gem to add onto 3?'" }
+        ],
+        brookeWarmup: "Keep Brooke relaxed and brisk—shout the cluster number as it flashes.",
+        ameliaWarmup: "Challenge Amelia to spot the total without counting each gem.",
+        brookeMain: "Match the visible gems outside the chest to the first number in the padlock equation.",
+        ameliaMain: "Directly target Amelia's Q4 habit (3 + 5 = 8) by checking the whole total (5) first."
+      },
+      {
+        id: "W1L4",
+        week: 1,
+        day: "Thu",
+        code: "W1 · Thu (L4)",
+        icon: "🤖",
+        warmupTag: "Warm-Up: Star Cluster Timed Flash",
+        mainTag: "Main: Cheeky Robot Fix-It Shop",
+        title: "Cheeky Robot Fix-It Shop (Catching the 3 + [8] = 5 Trap!)",
+        vocab: ["mistake", "whole", "part", "too big", "fix it"],
+        stem: "Cheeky Robot added the whole! 5 is the whole, so the missing part is [2].",
+        warmup: {
+          type: "cluster_spots",
+          heading: "⚡ Warm-Up (4m): Star Cluster Timed Flash",
+          instruction: "Glance at the star cluster before it hides!",
+          answerLabel: "Stars Flashed",
+          items: [
+            { count: 5, emoji: "⭐", groups: [3, 2], caption: "3 + 2 star cluster" },
+            { count: 3, emoji: "⭐", groups: [3], caption: "Triangle of 3" },
+            { count: 4, emoji: "⭐", groups: [2, 2], caption: "2 + 2 star cluster" },
+            { count: 5, emoji: "⭐", groups: [4, 1], caption: "4 + 1 star cluster" }
+          ]
+        },
+        steps: [
+          { mode: "warmup", label: "Warm-Up", mins: 4, text: "Timed star-cluster flash before inspecting Cheeky Robot's cards." },
+          { mode: "main", label: "Core CPA", mins: 8, text: "Switch to Cheeky Robot Fix-It Shop: spot why 3 + [ 8 ] = 5 and 1 + [ 6 ] = 5 are broken." },
+          { mode: "main", label: "Practice", mins: 5, text: "Fix 5 robot cards and check why the robot's wrong number is bigger than the whole." },
+          { mode: "main", label: "Prove It", mins: 3, text: "Have Amelia and Brooke explain how to repair Cheeky Robot's card." }
+        ],
+        brookeWarmup: "Try 1.8s first; use 2.5s if Brooke needs a slightly longer glimpse.",
+        ameliaWarmup: "Build rapid subitising confidence right before the robot error hunt.",
+        brookeMain: "Show how a number like 8 cannot fit inside a whole of 5.",
+        ameliaMain: "Let Amelia explain aloud why Cheeky Robot added 3 + 5 instead of finding the missing part."
+      },
+      {
+        id: "W1L5",
+        week: 1,
+        day: "Fri",
+        code: "W1 · Fri (L5)",
+        icon: "🫙",
+        warmupTag: "Warm-Up: Mixed Cluster Sprint",
+        mainTag: "Main: Star Jar Celebration & Missing-Part Rounds",
+        title: "Friday Star Jar Challenge (Week 1 Retrieval)",
+        vocab: ["star jar", "whole", "missing part", "equal to", "fluent"],
+        stem: "The whole is [5]. One part is [4]; the missing part is [1].",
+        warmup: {
+          type: "cluster_spots",
+          heading: "⚡ Warm-Up (4m): Mixed Cluster Sprint",
+          instruction: "Fast sight flash—call out how many before the cover card closes!",
+          answerLabel: "Items Flashed",
+          items: [
+            { count: 4, emoji: "🟡", groups: [2, 2], caption: "2 + 2 cluster" },
+            { count: 5, emoji: "🟡", groups: [3, 2], caption: "3 + 2 cluster" },
+            { count: 2, emoji: "🟡", groups: [2], caption: "2 dots" },
+            { count: 3, emoji: "🟡", groups: [2, 1], caption: "2 + 1 cluster" }
+          ]
+        },
+        steps: [
+          { mode: "warmup", label: "Warm-Up", mins: 4, text: "Fast cluster flash sprint to wake up visual sight for Friday's challenge." },
+          { mode: "main", label: "Core CPA", mins: 8, text: "Switch to Star Jar Challenge: solve missing-part rounds and drop stars into the jar." },
+          { mode: "main", label: "Practice", mins: 5, text: "Complete 6 missing-part rounds across concrete splits and box equations." },
+          { mode: "main", label: "Prove It", mins: 3, text: "Recite the Week 1 stem sentence and log today's effort and progress scores." }
+        ],
+        brookeWarmup: "Check that Brooke names the group without counting in 1s.",
+        ameliaWarmup: "Check fast, confident responses on the flash sprint.",
+        brookeMain: "Verify Brooke solves splits to 5 without guessing.",
+        ameliaMain: "Verify Amelia solves 3 + [ ? ] = 5 and 5 = 2 + [ ? ] cleanly."
+      },
+
+      // ===================== WEEK 2 =====================
+      {
+        id: "W2L6",
+        week: 2,
+        day: "Mon",
+        code: "W2 · Mon (L6)",
+        icon: "🐝",
+        warmupTag: "Warm-Up: Bee Cluster Flash (Up to 5)",
+        mainTag: "Main: Honeycomb & Busy Bees (Bonds to 10)",
+        title: "Ten-Frame Honeycomb & Bees (Bonds to 10)",
+        vocab: ["honeycomb", "bond to 10", "empty cells", "whole", "altogether"],
+        stem: "The hive holds 10 bees. [7] bees are inside; [3] more bees fill the hive.",
+        warmup: {
+          type: "cluster_spots",
+          heading: "⚡ Warm-Up (4m): Bee Cluster Flash",
+          instruction: "Quick flash of grouped bees before the cover drops!",
+          answerLabel: "Bees Flashed",
+          items: [
+            { count: 5, emoji: "🐝", groups: [3, 2], caption: "3 + 2 bees" },
+            { count: 3, emoji: "🐝", groups: [2, 1], caption: "2 + 1 bees" },
+            { count: 4, emoji: "🐝", groups: [2, 2], caption: "2 + 2 bees" },
+            { count: 5, emoji: "🐝", groups: [4, 1], caption: "4 + 1 bees" }
+          ]
+        },
+        steps: [
+          { mode: "warmup", label: "Warm-Up", mins: 4, text: "Timed bee cluster flash to warm up quick visual recognition." },
+          { mode: "main", label: "Core CPA", mins: 8, text: "Switch to Honeycomb & Busy Bees: find how many more bees fill the 10-cell hive." },
+          { mode: "main", label: "Practice", mins: 5, text: "Practise 7, 8, 6, 9, and 5 bees in the hive—reveal missing bees after predicting." },
+          { mode: "main", label: "Prove It", mins: 3, text: "Show 7 bees in the hive: prove why 3 more bees make 10." }
+        ],
+        brookeWarmup: "Use Week 1 confidence on small clusters to give Brooke an immediate win.",
+        ameliaWarmup: "Keep oral responses brisk and accurate.",
+        brookeMain: "Use the top 5 honeycomb cells as a visual anchor for Brooke.",
+        ameliaMain: "Have Amelia state both 7 + [ ] = 10 and 10 − 7 = [ ]."
+      },
+      {
+        id: "W2L7",
+        week: 2,
+        day: "Tue",
+        code: "W2 · Tue (L7)",
+        icon: "⚖️",
+        warmupTag: "Warm-Up: Weight Cluster Flash",
+        mainTag: "Main: Animated See-Saw Balance Scale (10 = 7 + [ ? ])",
+        title: "See-Saw Balance Scale (10 = 7 + [ ? ] & Reversed Equals)",
+        vocab: ["balance", "equal to", "same weight", "left pan", "right pan"],
+        stem: "10 on the left balances [7] and [3] on the right: 10 = 7 + 3.",
+        warmup: {
+          type: "cluster_spots",
+          heading: "⚡ Warm-Up (4m): Weight Cluster Flash",
+          instruction: "Spot the cluster of weights before it hides!",
+          answerLabel: "Weights Flashed",
+          items: [
+            { count: 4, emoji: "⚖️", groups: [2, 2], caption: "2 + 2 weights" },
+            { count: 5, emoji: "⚖️", groups: [3, 2], caption: "3 + 2 weights" },
+            { count: 2, emoji: "⚖️", groups: [2], caption: "2 weights" },
+            { count: 3, emoji: "⚖️", groups: [2, 1], caption: "2 + 1 weights" }
+          ]
+        },
+        steps: [
+          { mode: "warmup", label: "Warm-Up", mins: 4, text: "Timed cluster flash before balancing the see-saw scale." },
+          { mode: "main", label: "Core CPA", mins: 8, text: "Switch to See-Saw Balance Scale: balance 10 against two parts on the right (10 = 7 + [ ? ])." },
+          { mode: "main", label: "Practice", mins: 5, text: "Work through reversed-equals balance rounds—reveal to level the beam." },
+          { mode: "main", label: "Prove It", mins: 3, text: "Ask: 'What does the = sign mean when the see-saw is level?'" }
+        ],
+        brookeWarmup: "Encourage instant sight without pointing at the screen.",
+        ameliaWarmup: "Call out the cluster size quickly.",
+        brookeMain: "Reinforce that '=' means 'the same amount on both sides'.",
+        ameliaMain: "Check when the total on the left changes from 10 to 9 or 8."
+      },
+      {
+        id: "W2L8",
+        week: 2,
+        day: "Wed",
+        code: "W2 · Wed (L8)",
+        icon: "🐸",
+        warmupTag: "Warm-Up: Lily-Pad Hop Cluster Flash",
+        mainTag: "Main: Frog Lily-Pad Leap (Counting On)",
+        title: "Frog Lily-Pad Leap (Counting On From a Covered Number)",
+        vocab: ["count on", "hidden pad", "hops", "start at", "land on"],
+        stem: "Frog starts hidden on [7] and leaps [3] hops: 8, 9, 10!",
+        warmup: {
+          type: "cluster_spots",
+          heading: "⚡ Warm-Up (4m): Hop Cluster Timed Flash",
+          instruction: "How many hop-dots were in the cluster? Flash!",
+          answerLabel: "Hop-Dots Flashed",
+          items: [
+            { count: 3, emoji: "🟢", groups: [2, 1], caption: "3 hop-dots" },
+            { count: 4, emoji: "🟢", groups: [2, 2], caption: "4 hop-dots" },
+            { count: 2, emoji: "🟢", groups: [2], caption: "2 hop-dots" },
+            { count: 5, emoji: "🟢", groups: [3, 2], caption: "5 hop-dots" }
+          ]
+        },
+        steps: [
+          { mode: "warmup", label: "Warm-Up", mins: 4, text: "Timed cluster flash to warm up small step counts before frog leaps." },
+          { mode: "main", label: "Core CPA", mins: 8, text: "Switch to Frog Lily-Pad Leap: start on the covered pad (e.g., 7) and hop forward without counting from 1." },
+          { mode: "main", label: "Practice", mins: 5, text: "Practise +2, +3, and +4 hops from starting pads—reveal landing stones." },
+          { mode: "main", label: "Prove It", mins: 3, text: "Ask why starting on 7 and hopping 3 beats starting back at 1." }
+        ],
+        brookeWarmup: "Support Brooke with Flash Again if needed.",
+        ameliaWarmup: "Aim for instant subitising.",
+        brookeMain: "Directly targets Brooke's Q6 hesitation: hold the start pad and count '8, 9, 10'.",
+        ameliaMain: "Ask Amelia how many hops it takes to jump from 7 to 10."
+      },
+      {
+        id: "W2L9",
+        week: 2,
+        day: "Thu",
+        code: "W2 · Thu (L9)",
+        icon: "🐛",
+        warmupTag: "Warm-Up: Apple Cluster Flash",
+        mainTag: "Main: Hungry Caterpillar Nibbles (8 − 3 & 3 + [ ? ] = 8)",
+        title: "Hungry Caterpillar Take-Away & Inverse (8 − 3 & 3 + [ ? ] = 8)",
+        vocab: ["take away", "nibbled", "left", "inverse", "part-whole"],
+        stem: "8 juicy apples; caterpillar nibbles [3], leaving [5] apples.",
+        warmup: {
+          type: "cluster_spots",
+          heading: "⚡ Warm-Up (4m): Apple Cluster Flash",
+          instruction: "Quick sight check on the apple cluster before it covers!",
+          answerLabel: "Apples Flashed",
+          items: [
+            { count: 5, emoji: "🍎", groups: [3, 2], caption: "3 + 2 apples" },
+            { count: 3, emoji: "🍎", groups: [2, 1], caption: "2 + 1 apples" },
+            { count: 4, emoji: "🍎", groups: [2, 2], caption: "2 + 2 apples" },
+            { count: 2, emoji: "🍎", groups: [2], caption: "2 apples" }
+          ]
+        },
+        steps: [
+          { mode: "warmup", label: "Warm-Up", mins: 4, text: "Fast apple-cluster flash before the Hungry Caterpillar task." },
+          { mode: "main", label: "Core CPA", mins: 8, text: "Switch to Hungry Caterpillar: watch apples nibbled away (8 − 3) alongside 3 + [ ? ] = 8." },
+          { mode: "main", label: "Practice", mins: 5, text: "Solve take-away & missing-part rounds—reveal remaining apples." },
+          { mode: "main", label: "Prove It", mins: 3, text: "Compare 8 − 3 and 3 + [ ? ] = 8—show why both give 5." }
+        ],
+        brookeWarmup: "Spot the group without counting 1-by-1.",
+        ameliaWarmup: "Rapid sight callout.",
+        brookeMain: "Targets Brooke's Q7 miss (answered 7 for 8 − 3): count the bright apples still left.",
+        ameliaMain: "Link subtraction (8 − 3) directly to the missing part (3 + [ ] = 8)."
+      },
+      {
+        id: "W2L10",
+        week: 2,
+        day: "Fri",
+        code: "W2 · Fri (L10)",
+        icon: "🌈",
+        warmupTag: "Warm-Up: Gem Cluster Sprint",
+        mainTag: "Main: Rainbow Bridge Challenge",
+        title: "Rainbow Bridge Mastery Dash (Week 2 Mixed Retrieval)",
+        vocab: ["rainbow step", "bond to 10", "count on", "take away", "equal to"],
+        stem: "Start at [7] and count on [3] makes [10]; 8 take away [3] is [5].",
+        warmup: {
+          type: "cluster_spots",
+          heading: "⚡ Warm-Up (4m): Gem Cluster Sprint",
+          instruction: "Rapid sight flash before crossing the Rainbow Bridge!",
+          answerLabel: "Gems Flashed",
+          items: [
+            { count: 4, emoji: "💎", groups: [2, 2], caption: "2 + 2 cluster" },
+            { count: 5, emoji: "💎", groups: [4, 1], caption: "4 + 1 cluster" },
+            { count: 3, emoji: "💎", groups: [3], caption: "3 cluster" },
+            { count: 5, emoji: "💎", groups: [3, 2], caption: "3 + 2 cluster" }
+          ]
+        },
+        steps: [
+          { mode: "warmup", label: "Warm-Up", mins: 4, text: "Fast gem-cluster sight check to warm up Week 2." },
+          { mode: "main", label: "Core CPA", mins: 8, text: "Switch to Rainbow Bridge Challenge: step across mixed Week 2 tasks." },
+          { mode: "main", label: "Practice", mins: 5, text: "Solve 6 mixed bond, counting-on, and take-away steps." },
+          { mode: "main", label: "Prove It", mins: 3, text: "Say the Week 2 stem sentence and update the tracker." }
+        ],
+        brookeWarmup: "Check fast sight recognition without counting.",
+        ameliaWarmup: "Aim for instant recall.",
+        brookeMain: "Check non-guessing accuracy on 7 + 3 and 8 − 3.",
+        ameliaMain: "Check smooth switching between 10 = 6 + [ ], 7 + 3, and 8 − 3."
+      },
+
+      // ===================== WEEK 3 =====================
+      {
+        id: "W3L11",
+        week: 3,
+        day: "Mon",
+        code: "W3 · Mon (L11)",
+        icon: "🖍️",
+        warmupTag: "Warm-Up: Pencil Cluster Flash",
+        mainTag: "Main: Rainbow Pencil Rubber-Band Bundler",
+        title: "Pencil-Pot & Rubber-Band Bundler (14 = 1 Ten + 4 Ones)",
+        vocab: ["ten", "ones", "bundle", "ten-pack", "place value"],
+        stem: "14 is 1 ten-bundle [10] and 4 loose ones.",
+        warmup: {
+          type: "cluster_spots",
+          heading: "⚡ Warm-Up (4m): Pencil Cluster Flash",
+          instruction: "Quick flash of small pencil clusters before bundling 10!",
+          answerLabel: "Pencils Flashed",
+          items: [
+            { count: 4, emoji: "✏️", groups: [2, 2], caption: "2 + 2 pencils" },
+            { count: 5, emoji: "✏️", groups: [3, 2], caption: "3 + 2 pencils" },
+            { count: 3, emoji: "✏️", groups: [2, 1], caption: "2 + 1 pencils" },
+            { count: 2, emoji: "✏️", groups: [2], caption: "2 pencils" }
+          ]
+        },
+        steps: [
+          { mode: "warmup", label: "Warm-Up", mins: 4, text: "Quick pencil-cluster sight flash before bundling 10 into 1 ten." },
+          { mode: "main", label: "Core CPA", mins: 8, text: "Switch to Rainbow Pencil Bundler: snap 10 pencils into 1 Ten-Bundle + loose ones (e.g., 14)." },
+          { mode: "main", label: "Practice", mins: 5, text: "Explore 14, 12, 16, 18—reveal the true value of the '1' digit (10)." },
+          { mode: "main", label: "Prove It", mins: 3, text: "Ask: 'Why is the 1 in 14 worth 10 and not 1 single pencil?'" }
+        ],
+        brookeWarmup: "Keep Brooke brisk on small sight clusters.",
+        ameliaWarmup: "Rapid mental callout.",
+        brookeMain: "Targets Brooke's Q8 miss (answered 3): snapping 10 pencils into 1 bundle proves '1' = 10.",
+        ameliaMain: "Write 14 = 10 + 4 and 16 = 10 + [ ] alongside the bundle."
+      },
+      {
+        id: "W3L12",
+        week: 3,
+        day: "Tue",
+        code: "W3 · Tue (L12)",
+        icon: "👾",
+        warmupTag: "Warm-Up: Monster Eye Flash",
+        mainTag: "Main: Monster Overlapping Number Cards",
+        title: "Monster Overlapping Number Cards (Busting 1 + 4 = 14)",
+        vocab: ["ten", "ones", "overlap", "partition", "teen number"],
+        stem: "Slide [4] over the zero in [10] to make 14 — 10 and 4!",
+        warmup: {
+          type: "cluster_spots",
+          heading: "⚡ Warm-Up (4m): Monster Cluster Flash",
+          instruction: "Spot the monster cluster before it hides!",
+          answerLabel: "Monsters Flashed",
+          items: [
+            { count: 3, emoji: "👾", groups: [2, 1], caption: "2 + 1 monsters" },
+            { count: 5, emoji: "👾", groups: [3, 2], caption: "3 + 2 monsters" },
+            { count: 4, emoji: "👾", groups: [2, 2], caption: "2 + 2 monsters" },
+            { count: 2, emoji: "👾", groups: [2], caption: "2 monsters" }
+          ]
+        },
+        steps: [
+          { mode: "warmup", label: "Warm-Up", mins: 4, text: "Timed monster-cluster flash to warm up attention before overlapping cards." },
+          { mode: "main", label: "Core CPA", mins: 8, text: "Switch to Monster Overlapping Number Cards: pull teen cards apart to reveal 10 + ones." },
+          { mode: "main", label: "Practice", mins: 5, text: "Partition teen numbers and check why 14 is 10 + 4, never 1 + 4." },
+          { mode: "main", label: "Prove It", mins: 3, text: "Pull apart 18 and explain both monster cards." }
+        ],
+        brookeWarmup: "Spot the group fast without counting.",
+        ameliaWarmup: "Fast sight callout.",
+        brookeMain: "Pulling the card aside reveals the hidden 0 in 10.",
+        ameliaMain: "Solve 14 = [ ] + 4 and 10 + [ ] = 17."
+      },
+      {
+        id: "W3L13",
+        week: 3,
+        day: "Wed",
+        code: "W3 · Wed (L13)",
+        icon: "🧁",
+        warmupTag: "Warm-Up: Cupcake Cluster Flash",
+        mainTag: "Main: Cupcake Picnic Plates (Skip-Count in 2s)",
+        title: "Cupcake Picnic Plates & Skip-Counting in 2s (3 × 2)",
+        vocab: ["equal groups", "plates of", "altogether", "count in 2s", "pairs"],
+        stem: "There are [3] plates with [2] cupcakes on each: 2, 4, 6 altogether!",
+        warmup: {
+          type: "cluster_spots",
+          heading: "⚡ Warm-Up (4m): Cupcake Cluster Flash",
+          instruction: "Quick flash of cupcake clusters—say how many before the cover closes!",
+          answerLabel: "Cupcakes Flashed",
+          items: [
+            { count: 2, emoji: "🧁", groups: [2], caption: "1 pair of cupcakes" },
+            { count: 4, emoji: "🧁", groups: [2, 2], caption: "2 pairs of cupcakes" },
+            { count: 3, emoji: "🧁", groups: [2, 1], caption: "3 cupcakes" },
+            { count: 5, emoji: "🧁", groups: [3, 2], caption: "5 cupcakes" }
+          ]
+        },
+        steps: [
+          { mode: "warmup", label: "Warm-Up", mins: 4, text: "Quick sight flash on 2, 4, 3, and 5 before counting groups of 2." },
+          { mode: "main", label: "Core CPA", mins: 8, text: "Switch to Cupcake Picnic Plates: tap each plate to skip-count ('2... 4... 6!')." },
+          { mode: "main", label: "Practice", mins: 5, text: "Explore 3 plates of 2, 4 plates of 2, 2 plates of 3, and 5 plates of 2." },
+          { mode: "main", label: "Prove It", mins: 3, text: "Show how 3 plates of 2 makes 6 without counting every cupcake in 1s." }
+        ],
+        brookeWarmup: "Name the group quickly at a glance.",
+        ameliaWarmup: "Spot pairs fast.",
+        brookeMain: "Targets Brooke's Q9 miss (answered 3): tap each plate and count the total cupcakes.",
+        ameliaMain: "Coach Amelia to count in 2s ('2, 4, 6') rather than counting in 1s on fingers."
+      },
+      {
+        id: "W3L14",
+        week: 3,
+        day: "Thu",
+        code: "W3 · Thu (L14)",
+        icon: "🧸",
+        warmupTag: "Warm-Up: Berry Cluster Flash",
+        mainTag: "Main: Teddy Bears' Picnic Fair Sharing (6 ÷ 2)",
+        title: "Teddy Bears' Picnic Fair Sharing (6 ÷ 2 vs. 3 × 2)",
+        vocab: ["share equally", "between", "each teddy", "fair", "deal 1-by-1"],
+        stem: "[6] strawberries shared equally between [2] teddies gives [3] each.",
+        warmup: {
+          type: "cluster_spots",
+          heading: "⚡ Warm-Up (4m): Berry Cluster Flash",
+          instruction: "Spot the strawberry cluster before it hides!",
+          answerLabel: "Berries Flashed",
+          items: [
+            { count: 4, emoji: "🍓", groups: [2, 2], caption: "2 + 2 berries" },
+            { count: 3, emoji: "🍓", groups: [3], caption: "3 berries" },
+            { count: 5, emoji: "🍓", groups: [3, 2], caption: "3 + 2 berries" },
+            { count: 2, emoji: "🍓", groups: [2], caption: "2 berries" }
+          ]
+        },
+        steps: [
+          { mode: "warmup", label: "Warm-Up", mins: 4, text: "Quick sight flash of small berry clusters before sharing fairly." },
+          { mode: "main", label: "Core CPA", mins: 8, text: "Switch to Teddy Bears' Picnic: deal strawberries 1-by-1 between 2 teddies (6 ÷ 2 = 3 each)." },
+          { mode: "main", label: "Practice", mins: 5, text: "Share 4, 6, 8, and 10 strawberries equally between 2 teddies." },
+          { mode: "main", label: "Prove It", mins: 3, text: "Ask: 'Why does 6 shared between 2 teddies give 3 each, not 2 each?'" }
+        ],
+        brookeWarmup: "Name the cluster before the cover drops.",
+        ameliaWarmup: "Quick sight recognition.",
+        brookeMain: "Targets Brooke's Q10 miss (answered 2): deal 1-by-1 and count one teddy's strawberries.",
+        ameliaMain: "Targets Amelia's Q10 miss (answered 2): 2 is how many teddies; 3 is each teddy's share."
+      },
+      {
+        id: "W3L15",
+        week: 3,
+        day: "Fri",
+        code: "W3 · Fri (L15)",
+        icon: "🏆",
+        warmupTag: "Warm-Up: Trophy Star Cluster Flash",
+        mainTag: "Main: Grand Finale Trophy Challenge",
+        title: "Grand Finale Trophy Celebration & Diagnostic Re-Check",
+        vocab: ["mastery", "missing part", "bond to 10", "ten", "share equally"],
+        stem: "We can solve 3 + [2] = 5, 10 = 7 + [3], 14 = 10 + 4, and 6 ÷ 2 = [3]!",
+        warmup: {
+          type: "cluster_spots",
+          heading: "⚡ Warm-Up (4m): Trophy Star Cluster Flash",
+          instruction: "Final sight-recognition flash before the Trophy Finale!",
+          answerLabel: "Stars Flashed",
+          items: [
+            { count: 4, emoji: "⭐", groups: [2, 2], caption: "2 + 2 stars" },
+            { count: 5, emoji: "⭐", groups: [4, 1], caption: "4 + 1 stars" },
+            { count: 3, emoji: "⭐", groups: [2, 1], caption: "2 + 1 stars" },
+            { count: 5, emoji: "⭐", groups: [3, 2], caption: "3 + 2 stars" }
+          ]
+        },
+        steps: [
+          { mode: "warmup", label: "Warm-Up", mins: 4, text: "Final fast cluster flash to celebrate instant sight recognition." },
+          { mode: "main", label: "Core CPA", mins: 8, text: "Switch to Grand Finale Trophy Challenge: solve items mirroring the original diagnostic targets." },
+          { mode: "main", label: "Practice", mins: 5, text: "Both girls explain their strategy aloud before revealing each trophy answer." },
+          { mode: "main", label: "Prove It", mins: 3, text: "Complete final Week 3 tracker ratings and sync to your Google Doc." }
+        ],
+        brookeWarmup: "Celebrate instant sight recognition without counting in 1s.",
+        ameliaWarmup: "Fast, confident sight check.",
+        brookeMain: "Log Brooke's progress from her 4/10 baseline.",
+        ameliaMain: "Log Amelia's mastery of 3 + [ ] = 5 and 6 ÷ 2 = 3."
+      }
+    ];
+
+    const QUICK_CHIPS = {
+      brooke: [
+        "Spotted clusters at a glance without counting in 1s",
+        "Solved Wizard Hat split without guessing",
+        "Used 5-frame / 10-frame empty spaces well",
+        "Counted on without restarting from 1",
+        "Solved take-away within 10",
+        "Explained 1 ten-bundle = 10 ones",
+        "Dealt 1-by-1 to share fairly (3 each)"
+      ],
+      amelia: [
+        "Mapped split to 3 + [ ] = 5 without 3 + 5 = 8 trap",
+        "Explained Cheeky Robot error clearly",
+        "Balanced reversed equals (10 = 7 + [ ])",
+        "Linked take-away to missing part",
+        "Skip-counted in 2s instead of 1s",
+        "Solved 6 ÷ 2 = 3 and explained teddies vs share"
+      ]
+    };
+
+    // ==================== STATE ====================
+    let appState = {
+      activeLessonIndex: 0,
+      records: {}
+    };
+
+    let stageState = {
+      mode: "warmup",
+      warmupIdx: 0,
+      warmupRevealed: false,
+      warmupFlashDurationMs: 1800, // 1.2s / 1.8s / 2.5s
+      warmupVisibleNow: true,
+      warmupPeekingHold: false,
+      warmupFlashTimerId: null,
+      mainIdx: 0,
+      mainRevealed: false,
+      round: 1,
+      cupcakeTapped: [false, false, false, false, false],
+      dealtToTeddy1: 0,
+      dealtToTeddy2: 0,
+      bundled: false,
+      cardsMerged: true,
+      starsEarned: 0,
+      rainbowSteps: 0
+    };
+
+    let timerState = {
+      stepIndex: 0,
+      secondsRemaining: 240,
+      running: false,
+      intervalId: null
+    };
+
+    let scratchState = {
+      enabled: false,
+      drawing: false,
+      color: "#14532d",
+      mode: "pen", // "pen" | "highlighter" | "shape" | "eraser"
+      strokeSize: 5,
+      pattern: "blank",
+      shapeStart: null,
+      snapshotBeforeShape: null,
+      history: []
+    };
+
+    let drawerState = {
+      open: false,
+      tab: "line",
+      lineMax: 10,
+      hopFrom: 7,
+      hopSteps: 3,
+      hiddenLineNums: [],
+      squareFilter: "none", // "none" | "odds" | "evens" | "tens"
+      hiddenSquareNums: []
+    };
+
+    let focusModeActive = false;
+
+    // ==================== INIT & STORAGE ====================
+    window.addEventListener("DOMContentLoaded", () => {
+      loadFromStorage();
+      selectLesson(appState.activeLessonIndex, false);
+      initScratchpadEvents();
+      initClipboardPasteEvent();
+      window.addEventListener("resize", () => {
+        if (scratchState.enabled) resizeScratchpadCanvas(true);
+      });
+    });
+
+    function loadFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            appState.activeLessonIndex = parsed.activeLessonIndex || 0;
+            appState.records = parsed.records || {};
+          }
+        }
+      } catch (e) {
+        console.warn("Storage load warning:", e);
+      }
+      LESSONS.forEach(lesson => {
+        if (!appState.records[lesson.id]) {
+          appState.records[lesson.id] = {
+            brooke: { status: "Present", effort: null, progress: null, notes: "" },
+            amelia: { status: "Present", effort: null, progress: null, notes: "" }
+          };
+        }
+      });
+    }
+
+    function saveToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          activeLessonIndex: appState.activeLessonIndex,
+          records: appState.records
+        }));
+      } catch (e) {
+        console.warn("Storage save warning:", e);
+      }
+    }
+
+    // ==================== LESSON & MODE SWITCHING ====================
+    function selectLesson(lessonIndex, shouldSave = true) {
+      appState.activeLessonIndex = lessonIndex;
+      stageState.mode = "warmup";
+      stageState.warmupIdx = 0;
+      stageState.warmupRevealed = false;
+      stageState.mainIdx = 0;
+      stageState.mainRevealed = false;
+      stageState.round = 1;
+      resetMainManipulativeSubstate();
+      selectTimerStep(0, false);
+
+      renderWeekTabs();
+      renderDayButtons();
+      renderLessonHeader();
+      renderLessonSteps();
+      updateModeButtonsUI();
+      updateDifferentiationBadges();
+      renderStoryStage();
+      renderPupilTrackingCards();
+
+      if (shouldSave) saveToStorage();
+    }
+
+    function resetMainManipulativeSubstate() {
+      stageState.cupcakeTapped = [false, false, false, false, false];
+      stageState.dealtToTeddy1 = 0;
+      stageState.dealtToTeddy2 = 0;
+      stageState.bundled = false;
+      stageState.cardsMerged = true;
+    }
+
+    function setStageMode(newMode) {
+      stageState.mode = newMode;
+      if (newMode === "warmup" && timerState.stepIndex !== 0) {
+        selectTimerStep(0, false);
+        return;
+      }
+      if (newMode === "main" && timerState.stepIndex === 0) {
+        selectTimerStep(1, false);
+        return;
+      }
+      updateModeButtonsUI();
+      updateDifferentiationBadges();
+      renderLessonSteps();
+      renderStoryStage();
+    }
+
+    function updateModeButtonsUI() {
+      const wBtn = document.getElementById("modeWarmupBtn");
+      const mBtn = document.getElementById("modeMainBtn");
+      const wrapper = document.getElementById("whiteboardWrapper");
+
+      if (stageState.mode === "warmup") {
+        wBtn.className = "px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 bg-amber-300 text-slate-950 border border-amber-500";
+        mBtn.className = "px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 text-slate-600 hover:bg-white";
+        wrapper.className = "relative rounded-3xl bg-[#fffdf7] border-2 border-amber-400 min-h-[430px] p-4 sm:p-6 flex flex-col justify-between overflow-hidden select-none";
+      } else {
+        clearWarmupFlashTimer();
+        stageState.warmupPeekingHold = false;
+        mBtn.className = "px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 bg-[#14532d] text-white";
+        wBtn.className = "px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5 text-slate-600 hover:bg-white";
+        wrapper.className = `relative rounded-3xl bg-[#fffdf7] wb-pattern-${scratchState.pattern} border-2 border-[#86efac] min-h-[430px] p-4 sm:p-6 flex flex-col justify-between overflow-hidden select-none`;
+      }
+    }
+
+    function updateDifferentiationBadges() {
+      const lesson = LESSONS[appState.activeLessonIndex];
+      const isWarmup = stageState.mode === "warmup";
+      document.getElementById("brookePhaseBadge").textContent = isWarmup ? "Warm-Up" : "Main Story";
+      document.getElementById("ameliaPhaseBadge").textContent = isWarmup ? "Warm-Up" : "Main Story";
+      document.getElementById("brookeFocusText").textContent = isWarmup ? lesson.brookeWarmup : lesson.brookeMain;
+      document.getElementById("ameliaFocusText").textContent = isWarmup ? lesson.ameliaWarmup : lesson.ameliaMain;
+    }
+
+    function switchWeek(weekNum) {
+      const idx = LESSONS.findIndex(l => l.week === weekNum);
+      if (idx !== -1) selectLesson(idx);
+    }
+
+    function isLessonLogged(lessonId) {
+      const rec = appState.records[lessonId];
+      if (!rec) return false;
+      return Boolean(
+        rec.brooke.effort || rec.brooke.progress || rec.brooke.notes.trim() ||
+        rec.amelia.effort || rec.amelia.progress || rec.amelia.notes.trim() ||
+        rec.brooke.status === "Absent" || rec.amelia.status === "Absent"
+      );
+    }
+
+    function renderWeekTabs() {
+      const currentLesson = LESSONS[appState.activeLessonIndex];
+      const container = document.getElementById("weekTabsContainer");
+
+      container.innerHTML = WEEKS.map(w => {
+        const isActive = currentLesson.week === w.weekNum;
+        const weekLessons = LESSONS.filter(l => l.week === w.weekNum);
+        const loggedCount = weekLessons.filter(l => isLessonLogged(l.id)).length;
+
+        return `
+          <button
+            type="button"
+            onclick="switchWeek(${w.weekNum})"
+            class="text-left p-3 rounded-2xl border-2 transition flex flex-col justify-between ${
+              isActive
+                ? "bg-[#14532d] border-[#14532d] text-white"
+                : "bg-[#f4f7f4] hover:bg-[#f0fdf4] border-[#bbf7d0] text-slate-900"
+            }"
+          >
+            <div class="flex items-center justify-between gap-2 w-full">
+              <span class="text-xs sm:text-sm font-extrabold leading-tight">${w.title}</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold shrink-0 ${
+                isActive ? "bg-amber-300 text-slate-950" : "bg-white border border-[#86efac] text-[#14532d]"
+              }">
+                ${loggedCount}/5
+              </span>
+            </div>
+            <span class="text-[11px] mt-1 ${isActive ? "text-[#dcfce7]" : "text-slate-600"}">
+              ${w.subtitle}
+            </span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderDayButtons() {
+      const currentLesson = LESSONS[appState.activeLessonIndex];
+      const weekLessons = LESSONS.filter(l => l.week === currentLesson.week);
+      const container = document.getElementById("dayButtonsContainer");
+
+      container.innerHTML = weekLessons.map(lesson => {
+        const globalIdx = LESSONS.findIndex(l => l.id === lesson.id);
+        const isActive = globalIdx === appState.activeLessonIndex;
+        const logged = isLessonLogged(lesson.id);
+
+        return `
+          <button
+            type="button"
+            onclick="selectLesson(${globalIdx})"
+            class="py-2 px-2 rounded-2xl border-2 text-center transition flex flex-col items-center justify-center ${
+              isActive
+                ? "border-[#14532d] bg-[#f0fdf4] text-[#14532d]"
+                : "border-slate-200 bg-white hover:bg-[#f4f7f4] text-slate-700"
+            }"
+          >
+            <div class="flex items-center gap-1">
+              <span class="text-base">${lesson.icon}</span>
+              <span class="text-xs sm:text-sm font-extrabold">${lesson.day}</span>
+              <span class="w-2 h-2 rounded-full ${logged ? "bg-[#166534]" : "bg-slate-300"}"></span>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-500 truncate max-w-full">
+              Lesson ${lesson.id.split("L")[1]}
+            </span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderLessonHeader() {
+      const lesson = LESSONS[appState.activeLessonIndex];
+      document.getElementById("lessonStoryIcon").textContent = lesson.icon;
+      document.getElementById("lessonBadge").textContent = lesson.code;
+      document.getElementById("lessonWarmupTag").textContent = lesson.warmupTag;
+      document.getElementById("lessonMainTag").textContent = lesson.mainTag;
+      document.getElementById("lessonTitle").textContent = lesson.title;
+      document.getElementById("stemSentenceText").textContent = `"${lesson.stem}"`;
+      document.getElementById("trackerLessonTitle").textContent = `${lesson.code} — ${lesson.title}`;
+
+      document.getElementById("vocabChipsContainer").innerHTML = lesson.vocab.map(word => `
+        <span class="px-2.5 py-1 rounded-xl bg-[#f4f7f4] border border-[#bbf7d0] text-xs font-bold text-[#14532d]">
+          ${word}
+        </span>
+      `).join("");
+    }
+
+    function renderLessonSteps() {
+      const lesson = LESSONS[appState.activeLessonIndex];
+      const container = document.getElementById("lessonStepsContainer");
+
+      container.innerHTML = lesson.steps.map((step, idx) => {
+        const isCurrent = timerState.stepIndex === idx;
+        const badgeStyle = step.mode === "warmup"
+          ? "bg-amber-200 text-amber-950"
+          : "bg-[#dcfce7] text-[#14532d]";
+
+        return `
+          <div
+            onclick="selectTimerStep(${idx}, true)"
+            class="p-2.5 rounded-2xl border-2 cursor-pointer transition ${
+              isCurrent
+                ? "border-[#14532d] bg-[#f0fdf4]"
+                : "border-slate-200 bg-white hover:bg-[#f4f7f4]"
+            }"
+          >
+            <div class="flex items-center justify-between gap-2 mb-0.5">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-extrabold uppercase tracking-wide ${isCurrent ? "text-[#14532d]" : "text-slate-800"}">
+                  ${idx + 1}. ${step.label}
+                </span>
+                <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md ${badgeStyle}">
+                  ${step.mode === "warmup" ? "⚡ Warm-Up" : "🎯 Main"}
+                </span>
+              </div>
+              <span class="px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-[11px] font-mono font-bold text-slate-700">
+                ${step.mins}m
+              </span>
+            </div>
+            <p class="text-xs text-slate-700 leading-snug">${step.text}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // ==================== PHASE TIMER ====================
+    function selectTimerStep(stepIdx, autoStart = false) {
+      stopTimerInterval();
+      const lesson = LESSONS[appState.activeLessonIndex];
+      const step = lesson.steps[stepIdx];
+      timerState.stepIndex = stepIdx;
+      timerState.secondsRemaining = step.mins * 60;
+      timerState.running = false;
+
+      stageState.mode = step.mode;
+      updateModeButtonsUI();
+      updateDifferentiationBadges();
+      renderLessonSteps();
+      renderStoryStage();
+
+      document.getElementById("timerStepLabel").textContent = step.label;
+      updateTimerDisplay();
+
+      if (autoStart) {
+        toggleTimerRun();
+      } else {
+        document.getElementById("timerToggleBtn").textContent = "Start";
+      }
+    }
+
+    function toggleTimerRun() {
+      if (timerState.running) {
+        stopTimerInterval();
+        timerState.running = false;
+        document.getElementById("timerToggleBtn").textContent = "Resume";
+      } else {
+        timerState.running = true;
+        document.getElementById("timerToggleBtn").textContent = "Pause";
+        timerState.intervalId = setInterval(() => {
+          if (timerState.secondsRemaining > 0) {
+            timerState.secondsRemaining--;
+            updateTimerDisplay();
+          } else {
+            stopTimerInterval();
+            timerState.running = false;
+            document.getElementById("timerToggleBtn").textContent = "Done";
+            playGentleChime();
+            showToast("Phase timer complete!");
+          }
+        }, 1000);
+      }
+    }
+
+    function resetActiveTimer() {
+      selectTimerStep(timerState.stepIndex, false);
+    }
+
+    function stopTimerInterval() {
+      if (timerState.intervalId) {
+        clearInterval(timerState.intervalId);
+        timerState.intervalId = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timerState.secondsRemaining / 60);
+      const secs = timerState.secondsRemaining % 60;
+      const el = document.getElementById("timerDisplay");
+      el.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      el.className = timerState.secondsRemaining <= 15
+        ? "font-mono text-base font-extrabold text-rose-600 min-w-[50px] text-center"
+        : "font-mono text-base font-extrabold text-[#14532d] min-w-[50px] text-center";
+    }
+
+    function playGentleChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.22);
+        gain.gain.setValueAtTime(0.14, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.45);
+      } catch (e) {}
+    }
+
+    function speakStemSentence() {
+      const lesson = LESSONS[appState.activeLessonIndex];
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(lesson.stem.replace(/\[|\]/g, ""));
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      } else {
+        showToast("Read aloud unavailable in this browser.");
+      }
+    }
+
+    // ==================== WARM-UP TIMED AUTO-HIDE FLASH ENGINE ====================
+    function clearWarmupFlashTimer() {
+      if (stageState.warmupFlashTimerId) {
+        clearTimeout(stageState.warmupFlashTimerId);
+        stageState.warmupFlashTimerId = null;
+      }
+    }
+
+    function triggerWarmupFlash() {
+      clearWarmupFlashTimer();
+      stageState.warmupVisibleNow = true;
+      stageState.warmupPeekingHold = false;
+      renderStoryStage();
+
+      stageState.warmupFlashTimerId = setTimeout(() => {
+        stageState.warmupVisibleNow = false;
+        stageState.warmupFlashTimerId = null;
+        renderStoryStage();
+      }, stageState.warmupFlashDurationMs);
+    }
+
+    function setFlashSpeed(ms) {
+      stageState.warmupFlashDurationMs = ms;
+      triggerWarmupFlash();
+    }
+
+    function nextWarmupCard(total) {
+      stageState.warmupIdx = (stageState.warmupIdx + 1) % total;
+      stageState.warmupRevealed = false;
+      triggerWarmupFlash();
+    }
+
+    function startPeekHold() {
+      clearWarmupFlashTimer();
+      stageState.warmupPeekingHold = true;
+      stageState.warmupVisibleNow = true;
+      renderStoryStage();
+    }
+
+    function endPeekHold() {
+      stageState.warmupPeekingHold = false;
+      stageState.warmupVisibleNow = false;
+      renderStoryStage();
+    }
+
+    function toggleWarmupReveal() {
+      stageState.warmupRevealed = !stageState.warmupRevealed;
+      renderStoryStage();
+    }
+
+    function renderClusterGroupsMarkup(item) {
+      // Render clustered non-row sub-groups so pupils see visual chunks rather than a straight line
+      return `
+        <div class="flex flex-wrap items-center justify-center gap-5 sm:gap-7">
+          ${item.groups.map((grpSize, gIdx) => `
+            <div class="px-4 py-3 rounded-3xl bg-white border-2 border-amber-400 flex flex-wrap items-center justify-center gap-2 max-w-[140px]">
+              ${Array.from({ length: grpSize }).map(() => `
+                <span class="text-3xl sm:text-4xl leading-none">${item.emoji}</span>
+              `).join("")}
+            </div>
+            ${gIdx < item.groups.length - 1 ? `<span class="text-amber-500 font-playful text-2xl font-bold">·</span>` : ""}
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderWarmupStage(lesson) {
+      const w = lesson.warmup;
+      const total = w.items.length;
+      const item = w.items[stageState.warmupIdx % total];
+      document.getElementById("stageCounterBadge").textContent = `⚡ Warm-Up Card ${(stageState.warmupIdx % total) + 1}/${total}`;
+
+      const showClusterVisual = stageState.warmupVisibleNow || stageState.warmupPeekingHold;
+      const speeds = [
+        { label: "1.2s", ms: 1200 },
+        { label: "1.8s", ms: 1800 },
+        { label: "2.5s", ms: 2500 }
+      ];
+
+      return `
+        <div class="flex flex-col justify-between h-full space-y-3.5">
+          <!-- Top Bar: Heading + Flash Speed Selector + Flash Card Trigger -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-200 text-amber-950 text-xs font-extrabold">
+              ${w.heading}
+            </span>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-extrabold text-slate-600">Flash Speed:</span>
+              <div class="inline-flex rounded-xl bg-white p-0.5 border border-slate-300">
+                ${speeds.map(sp => `
+                  <button
+                    type="button"
+                    onclick="setFlashSpeed(${sp.ms})"
+                    class="px-2 py-0.5 rounded-lg text-xs font-extrabold transition ${
+                      stageState.warmupFlashDurationMs === sp.ms
+                        ? "bg-[#14532d] text-white"
+                        : "text-slate-700 hover:bg-amber-100"
+                    }"
+                  >
+                    ${sp.label}
+                  </button>
+                `).join("")}
+              </div>
+
+              <button
+                type="button"
+                onclick="triggerWarmupFlash()"
+                class="px-3 py-1 rounded-xl bg-amber-300 hover:bg-amber-200 border border-amber-500 text-slate-950 text-xs font-extrabold transition"
+              >
+                ⚡ Flash Card
+              </button>
+            </div>
+          </div>
+
+          <p class="font-playful text-center text-lg sm:text-xl font-bold text-slate-900">
+            ${w.instruction}
+          </p>
+
+          <!-- Center Flash Box: Either Brief Clustered Visual OR Face-Down Cover Card -->
+          <div class="flex-1 flex flex-col items-center justify-center space-y-3 py-2">
+            ${showClusterVisual ? `
+              <div class="p-5 rounded-3xl bg-amber-50 border-4 border-amber-400 flex flex-col items-center justify-center space-y-2 animate-pop min-h-[160px] w-full max-w-xl">
+                ${renderClusterGroupsMarkup(item)}
+                <span class="text-[11px] font-bold text-amber-900 pt-1">
+                  ${stageState.warmupPeekingHold ? "👁️ Teacher Peek Active" : `⚡ Flashing for ${(stageState.warmupFlashDurationMs / 1000).toFixed(1)}s...`}
+                </span>
+              </div>
+            ` : `
+              <div class="p-6 rounded-3xl bg-[#14532d] text-white border-4 border-[#166534] flex flex-col items-center justify-center text-center space-y-1.5 min-h-[160px] w-full max-w-xl animate-pop">
+                <span class="text-3xl sm:text-4xl">🙈</span>
+                <div class="font-playful text-xl sm:text-2xl font-bold text-amber-300">
+                  Hands Behind Back — No Counting!
+                </div>
+                <p class="text-xs text-[#dcfce7] max-w-md">
+                  Visual auto-covered so pupils cannot count items one-by-one on screen. Use <strong>⚡ Flash Again</strong> or <strong>👁️ Peek (Hold)</strong> if needed.
+                </p>
+              </div>
+            `}
+
+            <!-- Concealed Answer Pill (Hidden until Reveal Answer clicked) -->
+            <div class="px-5 py-2 rounded-2xl border-2 font-playful text-lg sm:text-xl font-bold ${
+              stageState.warmupRevealed
+                ? "bg-[#dcfce7] border-[#14532d] text-[#14532d] animate-pop"
+                : "bg-slate-100 border-dashed border-slate-400 text-slate-500"
+            }">
+              ${stageState.warmupRevealed ? `✓ ${w.answerLabel}: ${item.count}` : `${w.answerLabel}: ? (Hidden)`}
+            </div>
+          </div>
+
+          <!-- Warm-Up Controls Footer -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t-2 border-amber-200">
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onclick="triggerWarmupFlash()"
+                class="px-3 py-2 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-amber-400 text-amber-950 text-xs sm:text-sm font-extrabold transition"
+              >
+                ⚡ Flash Again
+              </button>
+
+              <button
+                type="button"
+                onmousedown="startPeekHold()"
+                onmouseup="endPeekHold()"
+                onmouseleave="if(stageState.warmupPeekingHold) endPeekHold()"
+                ontouchstart="event.preventDefault(); startPeekHold()"
+                ontouchend="event.preventDefault(); endPeekHold()"
+                class="px-3 py-2 rounded-2xl bg-white hover:bg-slate-100 border-2 border-slate-300 text-slate-800 text-xs sm:text-sm font-extrabold transition"
+              >
+                👁️ Peek (Hold)
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onclick="nextWarmupCard(${total})"
+                class="px-3.5 py-2 rounded-2xl bg-white hover:bg-[#f4f7f4] border-2 border-slate-300 text-slate-800 text-xs sm:text-sm font-extrabold transition"
+              >
+                ⏭ Next Card
+              </button>
+
+              <button
+                type="button"
+                onclick="toggleWarmupReveal()"
+                class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-extrabold transition ${
+                  stageState.warmupRevealed
+                    ? "bg-slate-200 text-slate-800 border-2 border-slate-300"
+                    : "bg-[#14532d] hover:bg-[#166534] text-white border-2 border-[#14532d]"
+                }"
+              >
+                ${stageState.warmupRevealed ? "🙈 Hide Answer" : "Reveal Answer"}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== MAIN STORY STAGE ROUTER (15 DISTINCT THEMES) ====================
+    function renderStoryStage() {
+      const lesson = LESSONS[appState.activeLessonIndex];
+      const container = document.getElementById("storyStageContainer");
+
+      if (stageState.mode === "warmup") {
+        container.innerHTML = renderWarmupStage(lesson);
+        return;
+      }
+
+      clearWarmupFlashTimer();
+      document.getElementById("stageCounterBadge").textContent = `🎯 Main Round ${stageState.round} · ${lesson.day}`;
+
+      switch (lesson.id) {
+        case "W1L1": container.innerHTML = renderW1L1WizardHat(); break;
+        case "W1L2": container.innerHTML = renderW1L2TrainButterfly(); break;
+        case "W1L3": container.innerHTML = renderW1L3TreasureChest(); break;
+        case "W1L4": container.innerHTML = renderW1L4CheekyRobot(); break;
+        case "W1L5": container.innerHTML = renderW1L5StarJar(); break;
+        case "W2L6": container.innerHTML = renderW2L6HoneycombBees(); break;
+        case "W2L7": container.innerHTML = renderW2L7SeesawScale(); break;
+        case "W2L8": container.innerHTML = renderW2L8FrogLilyPad(); break;
+        case "W2L9": container.innerHTML = renderW2L9HungryCaterpillar(); break;
+        case "W2L10": container.innerHTML = renderW2L10RainbowBridge(); break;
+        case "W3L11": container.innerHTML = renderW3L11PencilBundler(); break;
+        case "W3L12": container.innerHTML = renderW3L12MonsterCards(); break;
+        case "W3L13": container.innerHTML = renderW3L13CupcakePlates(); break;
+        case "W3L14": container.innerHTML = renderW3L14TeddyPicnic(); break;
+        case "W3L15": container.innerHTML = renderW3L15GrandFinale(); break;
+        default: container.innerHTML = renderW1L1WizardHat();
+      }
+    }
+
+    function nextMainRound(totalItems) {
+      stageState.mainIdx = (stageState.mainIdx + 1) % totalItems;
+      stageState.mainRevealed = false;
+      stageState.round += 1;
+      resetMainManipulativeSubstate();
+      renderStoryStage();
+    }
+
+    function toggleMainReveal() {
+      stageState.mainRevealed = !stageState.mainRevealed;
+      if (stageState.mainRevealed) {
+        stageState.bundled = true;
+        stageState.cardsMerged = false;
+      } else {
+        stageState.bundled = false;
+        stageState.cardsMerged = true;
+      }
+      renderStoryStage();
+    }
+
+    function renderMainFooter(totalItems, hintText, revealLabel = "Reveal Answer", hideLabel = "🙈 Hide Answer") {
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t-2 border-[#bbf7d0]">
+          <span class="text-xs font-bold text-slate-600">${hintText}</span>
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick="nextMainRound(${totalItems})"
+              class="px-3.5 py-2 rounded-2xl bg-white hover:bg-[#f4f7f4] border-2 border-slate-300 text-slate-800 text-xs sm:text-sm font-extrabold transition"
+            >
+              🎲 Next Round
+            </button>
+            <button
+              type="button"
+              onclick="toggleMainReveal()"
+              class="px-4 py-2 rounded-2xl text-xs sm:text-sm font-extrabold transition ${
+                stageState.mainRevealed
+                  ? "bg-slate-200 text-slate-800 border-2 border-slate-300"
+                  : "bg-[#14532d] hover:bg-[#166534] text-white border-2 border-[#14532d]"
+              }"
+            >
+              ${stageState.mainRevealed ? hideLabel : revealLabel}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // --- W1 L1 MAIN: MAGIC WIZARD HAT & LEAF ---
+    function renderW1L1WizardHat() {
+      const rounds = [
+        { whole: 5, visible: 3, hidden: 2 },
+        { whole: 5, visible: 4, hidden: 1 },
+        { whole: 5, visible: 2, hidden: 3 },
+        { whole: 4, visible: 3, hidden: 1 },
+        { whole: 5, visible: 1, hidden: 4 },
+        { whole: 4, visible: 2, hidden: 2 }
+      ];
+      const r = rounds[stageState.mainIdx % rounds.length];
+
+      const ladybirds = Array.from({ length: r.whole }, (_, i) => {
+        const isHidden = i >= r.visible;
+        return `
+          <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#f0fdf4] border-2 border-[#86efac] flex items-center justify-center">
+            <span class="text-3xl sm:text-4xl">🐞</span>
+            ${isHidden && !stageState.mainRevealed ? `
+              <div class="absolute inset-0 rounded-2xl bg-[#14532d] border-2 border-[#166534] flex flex-col items-center justify-center text-white">
+                <span class="text-2xl sm:text-3xl">🎩</span>
+                <span class="text-xs font-extrabold text-amber-300">?</span>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="flex flex-col justify-between h-full space-y-4">
+          <div class="text-center space-y-1">
+            <span class="px-3 py-1 rounded-full bg-[#f0fdf4] border border-[#86efac] text-[#14532d] text-xs font-extrabold">
+              🎩 Main Story: Magic Wizard Hat &amp; Leaf (Whole = ${r.whole})
+            </span>
+            <p class="font-playful text-xl sm:text-2xl font-bold text-slate-900">
+              ${r.visible} ladybirds are on the leaf. How many are hiding under the Wizard Hat?
+            </p>
+          </div>
+
+          <div class="flex-1 flex flex-col items-center justify-center space-y-4">
+            <div class="p-4 rounded-3xl bg-[#f0fdf4] border-2 border-[#86efac] flex flex-wrap items-center justify-center gap-3">
+              ${ladybirds}
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3 font-playful text-base sm:text-lg font-bold">
+              <span class="px-3.5 py-1.5 rounded-xl bg-white border-2 border-slate-300">Whole = <strong>${r.whole}</strong></span>
+              <span class="px-3.5 py-1.5 rounded-xl bg-white border-2 border-slate-300">Visible = <strong>${r.visible}</strong></span>
+              <span class="px-3.5 py-1.5 rounded-xl border-2 ${stageState.mainRevealed ? "bg-[#dcfce7] border-[#14532d] text-[#14532d]" : "bg-amber-50 border-amber-300 text-amber-950"}">
+                Under Hat = <strong>${stageState.mainRevealed ? r.hidden : "?"}</strong>
+              </span>
+            </div>
+          </div>
+
+          ${renderMainFooter(rounds.length, "Brooke: touch the visible ladybirds first; don't guess!", "🎩 Lift Wizard Hat", "🎩 Lower Wizard Hat")}
+        </div>
+      `;
+    }
+
+    // --- W1 L2 MAIN: RAINBOW TRAIN & CHERRY TREE SPLITS ---
+    function renderW1L2TrainButterfly() {
+      const rounds = [
+        { whole: 5, red: 3, yellow: 2 },
+        { whole: 5, red: 4, yellow: 1 },
+        { whole: 5, red: 2, yellow: 3 },
+        { whole: 5, red: 1, yellow: 4 },
+        { whole: 4, red: 3, yellow: 1 }
+      ];
+      const r = rounds[stageState.mainIdx % rounds.length];
+
+      const carriages = Array.from({ length: r.whole }, (_, idx) => {
+        const isRed = idx < r.red;
+        return `
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border-2 flex flex-col items-center justify-center font-playful font-bold text-lg ${
+            isRed
+              ? "bg-rose-500 border-rose-700 text-white"
+              : stageState.mainRevealed
+                ? "bg-amber-300 border-amber-500 text-slate-950 animate-pop"
+                : "bg-white border-dashed border-slate-400 text-slate-400"
+          }">
+            <span>${isRed ? "●" : stageState.mainRevealed ? "★" : "?"}</span>
+            <span class="text-[10px]">${idx + 1}</span>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="flex flex-col justify-between h-full space-y-4">
+          <div class="text-center">
+            <p class="font-playful text-xl sm:text-2xl font-bold text-slate-900">
+              Train has <span class="text-[#14532d]">${r.whole}</span> carriages. <span class="text-rose-600">${r.red}</span> are red—how many empty carriages need yellow stars?
+            </p>
+          </div>
+
+          <div class="flex-1 flex flex-col md:flex-row items-center justify-center gap-6">
+            <div class="flex items-center gap-1.5 bg-[#f4f7f4] p-3 rounded-3xl border-2 border-[#bbf7d0]">
+              <div class="w-12 h-14 rounded-2xl bg-[#14532d] text-white flex items-center justify-center text-2xl">🚂</div>
+              ${carriages}
+            </div>
+
+            <div class="flex flex-col items-center bg-white p-3.5 rounded-3xl border-2 border-[#bbf7d0] min-w-[165px]">
+              <div class="w-14 h-14 rounded-full bg-[#14532d] text-white flex items-center justify-center font-playful text-2xl font-bold">${r.whole}</div>
+              <div class="flex items-center gap-8 my-1 text-slate-400 font-bold"><span>╱</span><span>╲</span></div>
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-full bg-rose-500 text-white flex items-center justify-center font-playful text-xl font-bold">${r.red}</div>
+                <div class="w-12 h-12 rounded-full border-2 flex items-center justify-center font-playful text-xl font-bold ${
+                  stageState.mainRevealed ? "bg-amber-300 border-amber-500 text-slate-950" : "bg-slate-50 border-dashed border-slate-400 text-slate-500"
+                }">
+                  ${stageState.mainRevealed ? r.yellow : "?"}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          ${renderMainFooter(rounds.length, "Empty carriages = missing part in the Cherry Tree!", "🌟 Reveal Missing Part", "🙈 Hide Answer")}
+        </div>
+      `;
+    }
+
+    // --- W1 L3 MAIN: PIRATE TREASURE CHEST PADLOCK ---
+    function renderW1L3TreasureChest() {
+      const rounds = [
+        { whole: 5, outside: 3, locked: 2, eq: "3 + [ ? ] = 5" },
+        { whole: 5, outside: 1, locked: 4, eq: "1 + [ ? ] = 5" },
+        { whole: 5, outside: 2, locked: 3, eq: "5 = 2 + [ ? ]" },
+        { whole: 5, outside: 4, locked: 1, eq: "4 + [ ? ] = 5" },
+        { whole: 5, outside: 3, locked: 2, eq: "5 = 3 + [ ? ]" }
+      ];
+      const r = rounds[stageState.mainIdx % rounds.length];
+      const shownEq = stageState.mainRevealed ? r.eq.replace("[ ? ]", `[ ${r.locked} ]`) : r.eq;
+
+      return `
+        <div class="flex flex-col justify-between h-full space-y-4">
+          <div class="text-center">
+            <span class="px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-950 text-xs font-extrabold">
+              🏴‍☠️ Treasure Chest Padlock — Whole = ${r.whole} Gems
+            </span>
+          </div>
+
+          <div class="flex-1 flex flex-col items-center justify-center space-y-4">
+            <div class="flex flex-wrap items-center justify-center gap-6">
+              <div class="bg-[#f0fdf4] border-2 border-[#86efac] rounded-2xl p-3 text-center">
+                <span class="block text-xs font-extrabold text-[#14532d] mb-1">Outside (${r.outside})</span>
+                <div class="flex items-center justify-center gap-1.5 text-2xl sm:text-3xl">
+                  ${Array.from({ length: r.outside }).map(() => `<span>💎</span>`).join("")}
+                </div>
+              </div>
+
+              <div class="bg-amber-50 border-2 border-amber-400 rounded-3xl p-4 text-center min-w-[155px]">
+                <div class="text-3xl sm:text-4xl mb-1">${stageState.mainRevealed ? "🔓" : "🔒"}</div>
+                <span class="block text-xs font-extrabold text-amber-950">Locked Inside</span>
+                <div class="mt-1 text-sm font-playful font-bold text-[#14532d]">
+                  ${stageState.mainRevealed ? `${r.locked} gems` : "? gems"}
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 py-3 rounded-2xl bg-white border-4 border-[#14532d] font-playful text-3xl sm:text-5xl font-bold text-slate-900">
+              ${shownEq}
+            </div>
+          </div>
+
+          ${renderMainFooter(rounds.length, "Amelia: check the whole total (5) before solving [ ? ]!", "🔓 Unlock Chest", "🔒 Lock Chest")}
+        </div>
+      `;
+    }
+
+    // --- W1 L4 MAIN: CHEEKY ROBOT FIX-IT SHOP ---
+    function renderW1L4CheekyRobot() {
+      const traps = [
+        { buggy: "3 + [ 8 ] = 5", fix: "3 + [ 2 ] = 5", why: "Cheeky Robot added 3 + 5 = 8! 5 is the whole, not a part to add." },
+        { buggy: "1 + [ 6 ] = 5", fix: "1 + [ 4 ] = 5", why: "Cheeky Robot added 1 + 5 = 6! You can't have 6 inside a whole of 5." },
+        { buggy: "2 + [ 5 ] = 5", fix: "2 + [ 3 ] = 5", why: "Cheeky Robot copied 5 into the box! 2 and 3 make 5." },
+        { buggy: "5 = 4 + [ 9 ]", fix: "5 = 4 + [ 1 ]", why: "Cheeky Robot added 5 + 4 = 9! 5 is the whole on the left." }
+      ];
+      const t = traps[stageState.mainIdx % traps.length];
+
+      return `
+        <div class="flex flex-col justify-between h-full space-y-4">
+          <div class="flex items-center justify-center gap-3">
+            <span class="text-4xl">🤖</span>
+            <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl px-4 py-2">
+              <p class="text-xs sm:text-sm font-extrabold text-amber-950">
+                "Beep-boop! Did I get this right?" — Spot &amp; fix Cheeky Robot's mistake!
+              </p>
+            </div>
+          </div>
+
+          <div class="flex-1 flex flex-col items-center justify-center space-y-4">
+            <div class="px-6 py-4 rounded-3xl border-4 ${stageState.mainRevealed ? "bg-[#f0fdf4] border-[#14532d]" : "bg-rose-50 border-rose-400"} font-playful text-3xl sm:text-5xl font-bold">
+              ${stageState.mainRevealed
+                ? `<span class="text-[#14532d]">✓ ${t.fix}</span>`
+                : `<span class="text-rose-700">✕ ${t.buggy}</span>`}
+            </div>
+
+            ${stageState.mainRevealed ? `
+              <p class="max-w-lg text-center text-xs sm:text-sm font-bold text-[#14532d] bg-[#dcfce7] px-4 py-2.5 rounded-2xl border border-[#86efac]">
+                ${t.why}
+              </p>
+            ` : `
+              <p class="text-xs text-slate-600">Ask Amelia &amp; Brooke: "Why is the robot's box number wrong?"</p>
+            `}
+          </div>
+
+          ${renderMainFooter(traps.length, "Let Brooke & Amelia explain the fix before revealing!", "🔧 Reveal Fix", "🤖 Show Buggy Card")}
+        </div>
+      `;
+    }
+
+    // --- W1 L5 MAIN: STAR JAR CELEBRATION ---
+    function renderW1L5StarJar() {
+      const rounds = [
+        { q: "3 + [ ? ] = 5", ans: "2" },
+        { q: "5 = 1 + [ ? ]", ans: "4" },
+        { q: "2 + [ ? ] = 5", ans: "3" },
+        { q: "4 + [ ? ] = 5", ans: "1" },
+        { q: "5 = 3 + [ ? ]", ans: "2" }
+      ];
+      const r = rounds[stageState.mainIdx % rounds.length];
+
+      return `
+        <div class="flex flex-col justify-between h-full space-y-4">
+          <div class="text-center">
+            <span class="px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-950 text-xs font-extrabold">
+              🫙 Friday Star Jar Challenge — Stars in Jar: ${stageState.starsEarned}
+            </span>
+          </div>
+
+          <div class="flex-1 flex flex-col sm:flex-row items-center justify-center gap-6">
+            <div class="bg-white border-4 border-[#14532d] rounded-3xl p-5 text-center space-y-3 min-w-[230px]">
+              <div class="font-playful text-4xl sm:text-5xl font-bold text-slate-900">
+                ${stageState.mainRevealed ? r.q.replace("[ ? ]", `[ ${r.ans} ]`) : r.q}
+              </div>
+              <button
+                type="button"
+                onclick="stageState.starsEarned++; renderStoryStage();"
+                class="px-4 py-1.5 rounded-xl bg-amber-300 hover:bg-amber-200 text-slate-950 text-xs font-extrabold border border-amber-400"
+              >
+                ⭐ Drop Star in Jar
+              </button>
+            </div>
+
+            <div class="w-36 h-40 rounded-b-3xl rounded-t-xl border-4 border-[#86efac] bg-[#f0fdf4] p-2 flex flex-wrap-reverse content-start justify-center gap-1">
+              ${Array.from({ length: Math.min(stageState.starsEarned, 12) }).map(() => `<span class="text-2xl animate-pop">⭐</span>`).join("")}
+            </div>
+          </div>
+
+          ${renderMainFooter(rounds.length, "Solve the missing part, reveal, and drop a star!", "Reveal Answer", "🙈 Hide Answer")}
+        </div>
+      `;
+    }
+
+    // --- W2 L6 MAIN: HONEYCOMB & BUSY BEES ---
+    function renderW2L6HoneycombBees() {
+      const hives = [
+        { bees: 7, empty: 3 },
+        { bees: 8, empty: 2 },
+        { bees: 6, empty: 4 },
+        { bees: 9, empty: 1 },
+        { bees: 5, empty: 5 }
+      ];
+      const h = hives[stageState.mainIdx % hives.length];
+
+      const cells = Array.from({ length: 10 }, (_, idx) => {
+        const hasBee = idx < h.bees;
+        return `
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border-2 flex items-center justify-center text-2xl sm:text-3xl ${
+            hasBee
+              ? "bg-amber-200 border-amber-500"
+              : stageState.mainRevealed
+                ? "bg-[#dcfce7] border-[#14532d] animate-pop"
+                : "bg-white border-dashed border-amber-400"
+          }">
+            ${hasBee || stageState.mainRevealed ? "🐝" : ""}
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="flex flex-col justify-between h-full space-y-4">
+          <div class="text-center">
+            <p class="font-playful text-xl sm:text-2xl font-bold text-slate-900">
+              Hive holds <span class="text-[#14532d]">10</span> bees. <span class="text-amber-800">${h.bees}</span> bees are home—how many more bees fill the hive?
+            </p>
+          </div>
+
+          <div class="flex-1 flex flex-col items-center justify-center space-y-4">
+            <div class="p-3.5 rounded-3xl bg-amber-50 border-2 border-amber-400 grid grid-cols-5 grid-rows-2 gap-2">
+              ${cells}
+            </div>
+            <div class="font-playful text-2xl sm:text-3xl font-bold text-slate-900 bg-white px-5 py-2 rounded-2xl border-2 border-[#bbf7d0]">
+              ${h.bees} + [ ${stageState.mainRevealed ? `<span class="text-[#14532d]">${h.empty}</span>` : "?"} ] = 10
+            </div>
+          </div>
+
+          ${renderMainFooter(hives.length, "Spot the empty cells in the 10-frame honeycomb!", "🐝 Reveal Missing Bees", "🙈 Hide Bees")}
+        </div>
+      `;
+    }
+
+    // --- W2 L7 MAIN: SEE-SAW BALANCE SCALE ---
+    function renderW2L7SeesawScale() {
+      const scales = [
+        { whole: 10, part1: 7, part2: 3 },
+        { whole: 10, part1: 8, part2: 2 },
+        { whole: 10, part1: 6, part2: 4 },
+        { whole: 10, part1: 5, part2: 5 },
+        { whole: 9, part1: 6, part2: 3 }
+      ];
+      const s = scales[stageState.mainIdx % scales.length];
+
+      return `
+        <div class="flex flex-col justify-between h-full space-y-4">
+          <div class="text-center">
+            <p class="font-playful text-xl sm:text-2xl font-bold text-slate-900">
+              Balance the see-saw! What number completes the equation?
+            </p>
+          </div>
+
+          <div class="flex-1 flex flex-col items-center justify-center space-y-5">
+            <div class="font-playful text-3xl sm:text-5xl font-bold text-slate-900 bg-white px-6 py-2.5 rounded-2xl border-4 border-[#14532d]">
+              ${s.whole} = ${s.part1} + [ ${stageState.mainRevealed ? `<span class="text-[#14532d]">${s.part2}</span>` : "?"} ]
+            </div>
+
+            <div class="w-full max-w-md flex flex-col items-center pt-3">
+              <div class="seesaw-beam ${stageState.mainRevealed ? "rotate-0" : "-rotate-6"} w-full flex items-end justify-between px-4 border-b-8 border-[#14532d] pb-2">
+                <div class="px-5 py-3 rounded-2xl bg-[#14532d] text-white font-playful text-2xl font-bold">${s.whole}</div>
+                <div class="flex items-center gap-2">
+                  <div class="px-4 py-3 rounded-2xl bg-amber-300 text-slate-950 font-playful text-2xl font-bold">${s.part1}</div>
+                  <div class="px-4 py-3 rounded-2xl font-playful text-2xl font-bold border-2 ${
+                    stageState.mainRevealed ? "bg-[#dcfce7] border-[#14532d] text-[#14532d]" : "bg-slate-50 border-dashed border-slate-400 text-slate-500"
+                  }">
+                    ${stageState.mainRevealed ? s.part2 : "?"}
+                  </div>
+                </div>
+              </div>
+              <div class="w-0 h-0 border-l-[20px] border-l-transparent border-r-[20px] border-r-transparent border-b-[28px] border-b-amber-400"></div>
+            </div>
+          </div>
+
+          ${renderMainFooter(scales.length, "Both sides of '=' must hold the same total!", "⚖️ Balance & Reveal", "↺ Tilt Scale")}
+        </div>
+      `;
+    }
+
+    // --- W2 L8 MAIN: FROG LILY-PAD LEAP ---
+    function renderW2L8FrogLilyPad() {
+      const leaps = [
+        { start: 7, hops: 3, end: 10 },
+        { start: 8, hops: 2, end: 10 },
+        { start: 6, hops: 3, end: 9 },
+        { start: 5, hops: 4, end: 9 },
+        { start: 7, hops: 2, end: 9 }
+      ];
+      const l = leaps[stageState.mainIdx % leaps.length];
+
+      const stones = Array.from({ length: l.hops }, (_, i) => {
+        const val = l.start + i + 1;
+        return `
+          <div class="flex flex-col items-center">
+            <span class="text-xs font-bold text-[#14532d] mb-1">hop ${i + 1}</span>
+            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full border-2 flex items-center justify-center font-playful text-xl font-bold ${
+              stageState.mainRevealed
+                ? "bg-[#dcfce7] border-[#14532d] text-[#14532d] animate-pop"
+                : "bg-white border-dashed border-slate-400 text-slate-500"
+            }">
+              ${stageState.mainRevealed ? val : "?"}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="flex flex-col justify-between h-full space-y-4">
+          <div class="text-center">
+            <p class="font-playful text-xl sm:text-2xl font-bold text-slate-900">
+              Frog starts on lily pad <span class="text-[#14532d]">${l.start}</span> and leaps <span class="text-amber-800">${l.hops}</span> hops. Where does Frog land?
+            </p>
+          </div>
+
+          <div class="flex-1 flex flex-col items-center justify-center bg-[#f0fdf4] border-2 border-[#86efac] rounded-3xl p-4 space-y-4">
+            <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
+              <div class="flex flex-col items-center">
+                <span class="text-xs font-extrabold text-[#14532d] mb-1">Start Pad</span>
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#14532d] text-white flex flex-col items-center justify-center font-playful">
+                  <span class="text-xl">🐸</span>
+                  <span class="text-xl font-bold">${l.start}</span>
+                </div>
+              </div>
+              <span class="text-2xl font-extrabold text-[#14532d]">➔</span>
+              <div class="flex items-center gap-2 sm:gap-3">${stones}</div>
+            </div>
+
+            <div class="font-playful text-2xl sm:text-3xl font-bold text-slate-900 bg-white px-5 py-2 rounded-2xl border-2 border-[#bbf7d0]">
+              ${l.start} + ${l.hops} = [ ${stageState.mainRevealed ? `<span class="text-[#14532d]">${l.end}</span>` : "?"} ]
+            </div>
+          </div>
+
+          ${renderMainFooter(leaps.length, "Brooke: hold the start number and count hops forward—no starting at 1!", "🐸 Reveal Landing", "🙈 Hide Landing")}
+        </div>
+      `;
+    }
+
+    // --- W2 L9 MAIN: HUNGRY CATERPILLAR NIBBLES ---
+    function renderW2L9HungryCaterpillar() {
+      const snacks = [
+        { total: 8, eaten: 3, left: 5 },
+        { total: 9, eaten: 4, left: 5 },
+        { total: 7, eaten: 2, left: 5 },
+        { total: 10, eaten: 4, left: 6 },
+        { total: 8, eaten: 2, left: 6 }
+      ];
+      const s = snacks[stageState.mainIdx % snacks.length];
+
+      const apples = Array.from({ length: s.total }, (_, idx) => {
+        const isNibbled = idx >= s.left;
+        return `
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl border-2 flex items-center justify-center text-2xl ${
+            isNibbled ? "bg-slate-100 border-dashed border-slate-300 opacity-35" : "bg-rose-50 border-rose-300"
+          }">
+            ${isNibbled ? "🐛" : "🍎"}
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="flex flex-col justify-between h-full space-y-4">
+          <div class="text-center">
+            <p class="font-playful text-xl sm:text-2xl font-bold text-slate-900">
+              🐛 Caterpillar had <span class="text-rose-600">${s.total}</span> apples and nibbled <span class="text-amber-800">${s.eaten}</span>. How many apples remain?
+            </p>
+          </div>
+
+          <div class="flex-1 flex flex-col items-center justify-center space-y-4">
+            <div class="flex flex-wrap items-center justify-center gap-2 bg-white p-3 rounded-3xl border-2 border-[#bbf7d0] max-w-lg">
+              ${apples}
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-lg font-playful text-2xl font-bold text-center">
+              <div class="p-3 rounded-2xl bg-rose-50 border-2 border-rose-300">
+                ${s.total} − ${s.eaten} = [ ${stageState.mainRevealed ? `<span class="text-[#14532d]">${s.left}</span>` : "?"} ]
+              </div>
+              <div class="p-3 rounded-2xl bg-[#f0fdf4] border-2 border-[#86efac]">
+                ${s.eaten} + [ ${stageState.mainRevealed ? `<span class="text-[#14532d]">${s.left}</span>` : "?"} ] = ${s.total}
+              </div>
+            </div>
+          </div>
+
+          ${renderMainFooter(snacks.length, "Count the bright remaining apples to check both equations!", "🍎 Reveal Remaining", "🙈 Hide Answer")}
+        </div>
+      `;
+    }
+
+    // --- W2 L10 MAIN: RAINBOW BRIDGE CHALLENGE ---
+    function renderW2L10RainbowBridge() {
+      const steps = [
+        { q: "10 = 6 + [ ? ]", ans: "4", tag: "Reversed Equals Bond to 10" },
+        { q: "7 + 3 = [ ? ]", ans: "10", tag: "Counting On From 7" },
+        { q: "8 − 3 = [ ? ]", ans: "5", tag: "Take-Away Within 10" },
+        { q: "4 + [ ? ] = 10", ans: "6", tag: "Missing Bond to 10" },
+        { q: "6 + 3 = [ ? ]", ans: "9", tag: "Counting On From 6" }
+      ];
+      const st = steps[stageState.mainIdx % steps.length];
+      const rainbowColors = ["bg-rose-400", "bg-amber-400", "bg-emerald-400", "bg-sky-400", "bg-violet-400"];
+
+      return `
+        <div class="flex flex-col justify-between h-full space-y-4">
+          <div class="text-center space-y-1">
+            <span class="px-3 py-1 rounded-full bg-[#f0fdf4] border border-[#86efac] text-[#14532d] text-xs font-extrabold">
+              🌈 Rainbow Bridge Mastery Dash · ${st.tag}
+            </span>
+          </div>
+
+          <div class="flex-1 flex flex-col items-center justify-center space-y-4">
+            <div class="flex items-center gap-2">
+              ${rainbowColors.map((col, idx) => `
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl ${idx <= (stageState.mainIdx % 5) ? col : "bg-slate-200"} border-2 border-slate-700 flex items-center justify-center font-playful font-bold text-white">
+                  ${idx + 1}
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="px-6 py-4 rounded-3xl bg-white border-4 border-[#14532d] font-playful text-3xl sm:text-5xl font-bold text-slate-900">
+              ${stageState.mainRevealed ? st.q.replace("[ ? ]", `[ ${st.ans} ]`) : st.q}
+            </div>
+          </div>
+
+          ${renderMainFooter(steps.length, "Solve each Rainbow Bridge step aloud before revealing!", "🌈 Reveal Step", "🙈 Hide Step")}
+        </div>
+      `;
+    }
+
+    // --- W3 L11 MAIN: RAINBOW PENCIL RUBBER-BAND BUNDLER ---
+    function renderW3L11PencilBundler() {
+      const nums = [
+        { total: 14, tens: 1, ones: 4 },
+        { total: 12, tens: 1, ones: 2 },
+        { total: 16, tens: 1, ones: 6 },
+        { total: 18, tens: 1, ones: 8 }
+      ];
+      const n = nums[stageState.mainIdx % nums.length];
+
+      return `
+        <div class="flex flex-col justify-between h-full space-y-4">
+          <div class="text-center">
+            <p class="font-playful text-xl sm:text-2xl font-bold text-slate-900">
+              Number <span class="text-[#14532d]">${n.total}</span>: What is the '1' digit really worth?
+            </p>
+          </div>
+
+          <div class="flex-1 flex flex-col sm:flex-row items-center justify-center gap-6">
+            <div class="p-4 rounded-3xl bg-[#f0fdf4] border-2 border-[#86efac] text-center space-y-2">
+              <span class="block text-xs font-extrabold uppercase text-[#14532d]">Tens Pot (1 Ten-Bundle)</span>
+              <div class="px-4 py-3 rounded-2xl bg-amber-300 border-2 border-amber-500 font-playful text-lg font-bold text-slate-950">
+                🖍️×10 Bundle!
+              </div>
+              <button
+                type="button"
+                onclick="stageState.bundled = !stageState.bundled; renderStoryStage();"
+                class="px-3 py-1 rounded-xl bg-white border border-[#86efac] text-xs font-extrabold text-[#14532d]"
+              >
+                ${stageState.bundled ? "✓ 10 Ones Snapped Together" : "Snap 10 into 1 Bundle"}
+              </button>
+            </div>
+
+            <div class="p-4 rounded-3xl bg-white border-2 border-slate-300 text-center space-y-2">
+              <span class="block text-xs font-extrabold uppercase text-slate-600">Loose Ones (${n.ones})</span>
+              <div class="flex flex-wrap items-center justify-center gap-1.5 text-2xl sm:text-3xl min-h-[48px]">
+                ${Array.from({ length: n.ones }).map(() => `<span>🖍️</span>`).join("")}
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center">
+            <span class="inline-block px-5 py-2 rounded-2xl border-2 font-playful text-xl sm:text-2xl font-bold ${
+              stageState.mainRevealed
+                ? "bg-[#dcfce7] border-[#14532d] text-[#14532d]"
+                : "bg-slate-100 border-dashed border-slate-400 text-slate-500"
+            }">
+              ${stageState.mainRevealed ? `${n.total} = 10 (1 ten) + ${n.ones} ones` : `The '1' in ${n.total} stands for: ?`}
+            </span>
+          </div>
+
+          ${renderMainFooter(nums.length, "Brooke: point to the 10-bundle and say '10'!", "🖍️ Reveal Value", "🙈 Hide Value")}
+        </div>
+      `;
+    }
+
+    // --- W3 L12 MAIN: MONSTER OVERLAPPING NUMBER CARDS ---
+    function renderW3L12MonsterCards() {
+      const teens = [
+        { whole: 14, ones: 4 },
+        { whole: 17, ones: 7 },
+        { whole: 13, ones: 3 },
+        { whole: 18, ones: 8 },
+        { whole: 15, ones: 5 }
+      ];
+      const t = teens[stageState.mainIdx % teens.length];
+      const separated = !stageState.cardsMerged || stageState.mainRevealed;
+
+      return `
+        <div class="flex flex-col justify-between h-full space-y-4">
+          <div class="text-center">
+            <p class="font-playful text-xl sm:text-2xl font-bold text-slate-900">
+              👾 Pull apart the Monster Number Card <span class="text-[#14532d]">${t.whole}</span> to see the hidden zero!
+            </p>
+          </div>
+
+          <div class="flex-1 flex flex-col items-center justify-center space-y-4">
+            <div class="flex items-center justify-center gap-4">
+              ${separated ? `
+                <div class="px-6 py-4 rounded-3xl bg-[#14532d] text-white font-playful text-4xl sm:text-5xl font-bold animate-pop">
+                  10
+                </div>
+                <span class="font-playful text-3xl font-bold text-slate-500">+</span>
+                <div class="px-6 py-4 rounded-3xl bg-amber-300 text-slate-950 border-2 border-amber-500 font-playful text-4xl sm:text-5xl font-bold animate-pop">
+                  ${t.ones}
+                </div>
+              ` : `
+                <div class="px-8 py-4 rounded-3xl bg-[#14532d] text-white font-playful text-5xl sm:text-6xl font-bold border-4 border-amber-300">
+                  ${t.whole}
+                </div>
+              `}
+            </div>
+
+            <button
+              type="button"
+              onclick="stageState.cardsMerged = !stageState.cardsMerged; renderStoryStage();"
+              class="px-4 py-2 rounded-2xl bg-amber-300 hover:bg-amber-200 border-2 border-amber-500 text-slate-950 text-xs sm:text-sm font-extrabold"
+            >
+              ${separated ? "🔗 Slide Cards Together" : "↔️ Pull Cards Apart"}
+            </button>
+          </div>
+
+          ${renderMainFooter(teens.length, "Bust the 1 + 4 = 14 mistake by showing 10 + 4!", "👾 Reveal Partition", "🙈 Hide Partition")}
+        </div>
+      `;
+    }
+
+    // --- W3 L13 MAIN: CUPCAKE PICNIC PLATES ---
+    function renderW3L13CupcakePlates() {
+      const setups = [
+        { plates: 3, perPlate: 2, total: 6 },
+        { plates: 4, perPlate: 2, total: 8 },
+        { plates: 2, perPlate: 3, total: 6 },
+        { plates: 5, perPlate: 2, total: 10 }
+      ];
+      const s = setups[stageState.mainIdx % setups.length];
+
+      const platesHtml = Array.from({ length: s.plates }, (_, pIdx) => {
+        const isTapped = stageState.cupcakeTapped[pIdx] || stageState.mainRevealed;
+        const runningCount = (pIdx + 1) * s.perPlate;
+        return `
+          <button
+            type="button"
+            onclick="stageState.cupcakeTapped[${pIdx}] = !stageState.cupcakeTapped[${pIdx}]; renderStoryStage();"
+            class="p-3.5 rounded-3xl border-2 transition flex flex-col items-center space-y-1.5 min-w-[100px] ${
+              isTapped ? "bg-[#dcfce7] border-[#14532d]" : "bg-white border-slate-300 hover:border-[#86efac]"
+            }"
+          >
+            <span class="text-[11px] font-extrabold text-slate-500">Plate ${pIdx + 1}</span>
+            <div class="flex items-center gap-1 text-2xl sm:text-3xl">
+              ${Array.from({ length: s.perPlate }).map(() => `<span>🧁</span>`).join("")}
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-playful font-bold ${
+              isTapped ? "bg-[#14532d] text-white" : "bg-slate-100 text-slate-400"
+            }">
+              ${isTapped ? runningCount : "?"}
+            </span>
+          </button>
+        `;
+      }).join("");
+
+      return `
+        <div class="flex flex-col justify-between h-full space-y-4">
+          <div class="text-center">
+            <p class="font-playful text-xl sm:text-2xl font-bold text-slate-900">
+              ${s.plates} plates with ${s.perPlate} cupcakes on each. Tap each plate to skip-count!
+            </p>
+          </div>
+
+          <div class="flex-1 flex flex-col items-center justify-center space-y-4">
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              ${platesHtml}
+            </div>
+
+            <div class="font-playful text-2xl sm:text-3xl font-bold text-slate-900 bg-white px-5 py-2 rounded-2xl border-2 border-[#bbf7d0]">
+              ${s.plates} × ${s.perPlate} = [ ${stageState.mainRevealed ? `<span class="text-[#14532d]">${s.total}</span>` : "?"} ] altogether
+            </div>
+          </div>
+
+          ${renderMainFooter(setups.length, "Amelia: tap each plate and skip-count in 2s instead of fingers!", "🧁 Reveal Total", "🙈 Hide Total")}
+        </div>
+      `;
+    }
+
+    // --- W3 L14 MAIN: TEDDY BEARS' PICNIC FAIR SHARING ---
+    function renderW3L14TeddyPicnic() {
+      const shares = [
+        { total: 6, teddies: 2, each: 3 },
+        { total: 8, teddies: 2, each: 4 },
+        { total: 4, teddies: 2, each: 2 },
+        { total: 10, teddies: 2, each: 5 }
+      ];
+      const sh = shares[stageState.mainIdx % shares.length];
+      const dealtTotal = stageState.dealtToTeddy1 + stageState.dealtToTeddy2;
+      const remaining = Math.max(0, sh.total - dealtTotal);
+
+      const t1Count = stageState.mainRevealed ? sh.each : stageState.dealtToTeddy1;
+      const t2Count = stageState.mainRevealed ? sh.each : stageState.dealtToTeddy2;
+      const basketCount = stageState.mainRevealed ? 0 : remaining;
+
+      return `
+        <div class="flex flex-col justify-between h-full space-y-4">
+          <div class="text-center">
+            <p class="font-playful text-xl sm:text-2xl font-bold text-slate-900">
+              Share <span class="text-rose-600">${sh.total}</span> strawberries equally between <span class="text-[#14532d]">2</span> teddies!
+            </p>
+          </div>
+
+          <div class="flex-1 flex flex-col items-center justify-center space-y-3">
+            <!-- Picnic Basket -->
+            <div class="px-4 py-2 rounded-2xl bg-amber-50 border-2 border-amber-300 flex items-center gap-2">
+              <span class="text-xs font-extrabold text-amber-950">Basket (${basketCount}):</span>
+              <div class="flex flex-wrap gap-1 text-xl">
+                ${Array.from({ length: basketCount }).map(() => `<span>🍓</span>`).join("") || `<span class="text-xs text-slate-500 font-bold">Empty!</span>`}
+              </div>
+              ${basketCount >= 2 ? `
+                <button
+                  type="button"
+                  onclick="stageState.dealtToTeddy1++; stageState.dealtToTeddy2++; renderStoryStage();"
+                  class="px-3 py-1 rounded-xl bg-[#14532d] text-white text-xs font-extrabold hover:bg-[#166534]"
+                >
+                  Deal 1 Each 🍓
+                </button>
+              ` : ""}
+            </div>
+
+            <!-- Two Teddies -->
+            <div class="grid grid-cols-2 gap-4 w-full max-w-md">
+              <div class="p-3 rounded-3xl bg-[#f0fdf4] border-2 border-[#86efac] text-center space-y-1">
+                <div class="text-3xl">🧸</div>
+                <span class="block text-xs font-extrabold text-[#14532d]">Teddy 1 (${t1Count})</span>
+                <div class="flex flex-wrap justify-center gap-1 text-xl min-h-[28px]">
+                  ${Array.from({ length: t1Count }).map(() => `<span>🍓</span>`).join("")}
+                </div>
+              </div>
+              <div class="p-3 rounded-3xl bg-[#f0fdf4] border-2 border-[#86efac] text-center space-y-1">
+                <div class="text-3xl">🧸</div>
+                <span class="block text-xs font-extrabold text-[#14532d]">Teddy 2 (${t2Count})</span>
+                <div class="flex flex-wrap justify-center gap-1 text-xl min-h-[28px]">
+                  ${Array.from({ length: t2Count }).map(() => `<span>🍓</span>`).join("")}
+                </div>
+              </div>
+            </div>
+
+            <div class="font-playful text-2xl font-bold text-slate-900 bg-white px-5 py-1.5 rounded-2xl border-2 border-[#bbf7d0]">
+              ${sh.total} ÷ 2 = [ ${stageState.mainRevealed ? `<span class="text-[#14532d]">${sh.each}</span>` : "?"} ] each
+            </div>
+          </div>
+
+          ${renderMainFooter(shares.length, "2 is the number of teddies; count how many berries ONE teddy gets!", "🍓 Reveal Each Share", "↺ Reset Basket")}
+        </div>
+      `;
+    }
+
+    // --- W3 L15 MAIN: GRAND FINALE TROPHY CHALLENGE ---
+    function renderW3L15GrandFinale() {
+      const checks = [
+        { badge: "Diagnostic Q4 Check", prompt: "3 + [ ? ] = 5", ans: "2", note: "Whole is 5; missing part is 2 (not 8!)." },
+        { badge: "Diagnostic Q5 Check", prompt: "10 = 7 + [ ? ]", ans: "3", note: "7 and 3 balance 10." },
+        { badge: "Diagnostic Q8 Check", prompt: "In 14, the '1' ten = [ ? ]", ans: "10", note: "1 ten-bundle = 10 ones." },
+        { badge: "Diagnostic Q9 Check", prompt: "3 plates of 2 = [ ? ]", ans: "6", note: "Skip-count: 2, 4, 6." },
+        { badge: "Diagnostic Q10 Check", prompt: "6 ÷ 2 teddies = [ ? ] each", ans: "3", note: "6 shared equally between 2 is 3 each." }
+      ];
+      const c = checks[stageState.mainIdx % checks.length];
+
+      return `
+        <div class="flex flex-col justify-between h-full space-y-4">
+          <div class="text-center">
+            <span class="px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-950 text-xs font-extrabold">
+              🏆 Grand Finale Trophy Check · ${c.badge}
+            </span>
+          </div>
+
+          <div class="flex-1 flex flex-col items-center justify-center space-y-4 text-center">
+            <div class="text-5xl">🏆</div>
+            <div class="px-6 py-4 rounded-3xl bg-white border-4 border-[#14532d] font-playful text-3xl sm:text-5xl font-bold text-slate-900">
+              ${stageState.mainRevealed ? c.prompt.replace("[ ? ]", `[ ${c.ans} ]`) : c.prompt}
+            </div>
+            ${stageState.mainRevealed ? `
+              <p class="text-xs sm:text-sm font-bold text-[#14532d] bg-[#dcfce7] px-4 py-2 rounded-2xl border border-[#86efac]">
+                ✓ ${c.note}
+              </p>
+            ` : `
+              <p class="text-xs text-slate-600">Have Brooke &amp; Amelia explain how they solved it before revealing!</p>
+            `}
+          </div>
+
+          ${renderMainFooter(checks.length, "Log final Week 3 progress and copy to your Google Doc!", "🏆 Reveal Trophy Answer", "🙈 Hide Answer")}
+        </div>
+      `;
+    }
+
+    // ==================== INTERACTIVE WHITEBOARD TOOLKIT ====================
+    function toggleStageFocus() {
+      focusModeActive = !focusModeActive;
+      const section = document.getElementById("stageSectionCard");
+      const btn = document.getElementById("toggleFocusBtn");
+      if (focusModeActive) {
+        section.classList.remove("lg:col-span-8");
+        section.classList.add("lg:col-span-12");
+        btn.innerHTML = "<span>⛶ Exit Focus</span>";
+        btn.className = "px-3 py-1.5 rounded-xl border-2 border-[#14532d] bg-[#dcfce7] text-[#14532d] text-xs font-extrabold transition flex items-center gap-1";
+      } else {
+        section.classList.remove("lg:col-span-12");
+        section.classList.add("lg:col-span-8");
+        btn.innerHTML = "<span>⛶ Focus</span>";
+        btn.className = "px-3 py-1.5 rounded-xl border-2 border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-extrabold transition flex items-center gap-1";
+      }
+      if (scratchState.enabled) {
+        setTimeout(() => resizeScratchpadCanvas(true), 50);
+      }
+    }
+
+    function toggleScratchpad() {
+      scratchState.enabled = !scratchState.enabled;
+      const canvas = document.getElementById("scratchpadCanvas");
+      const palette = document.getElementById("scratchpadPalette");
+      const btn = document.getElementById("toggleScratchpadBtn");
+
+      if (scratchState.enabled) {
+        canvas.classList.remove("hidden");
+        palette.classList.remove("hidden");
+        palette.classList.add("flex");
+        btn.innerHTML = "<span>✏️ Whiteboard: ON</span>";
+        btn.className = "px-3 py-1.5 rounded-xl border-2 border-amber-500 bg-amber-100 text-amber-950 text-xs font-extrabold transition flex items-center gap-1.5";
+        resizeScratchpadCanvas(true);
+        if (scratchState.history.length === 0) {
+          saveScratchSnapshot();
+        }
+      } else {
+        canvas.classList.add("hidden");
+        palette.classList.add("hidden");
+        palette.classList.remove("flex");
+        btn.innerHTML = "<span>✏️ Whiteboard: OFF</span>";
+        btn.className = "px-3 py-1.5 rounded-xl border-2 border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-extrabold transition flex items-center gap-1.5";
+      }
+    }
+
+    function resizeScratchpadCanvas(preserveExisting = false) {
+      const wrapper = document.getElementById("whiteboardWrapper");
+      const canvas = document.getElementById("scratchpadCanvas");
+      if (!wrapper || !canvas) return;
+      const targetW = wrapper.clientWidth;
+      const targetH = wrapper.clientHeight;
+      if (targetW === 0 || targetH === 0) return;
+
+      let prevCanvas = null;
+      if (preserveExisting && canvas.width > 0 && canvas.height > 0) {
+        prevCanvas = document.createElement("canvas");
+        prevCanvas.width = canvas.width;
+        prevCanvas.height = canvas.height;
+        prevCanvas.getContext("2d").drawImage(canvas, 0, 0);
+      }
+
+      canvas.width = targetW;
+      canvas.height = targetH;
+
+      if (prevCanvas) {
+        canvas.getContext("2d").drawImage(prevCanvas, 0, 0, targetW, targetH);
+      }
+    }
+
+    function saveScratchSnapshot() {
+      const canvas = document.getElementById("scratchpadCanvas");
+      if (!canvas || canvas.width === 0 || canvas.height === 0) return;
+      try {
+        scratchState.history.push(canvas.toDataURL());
+        if (scratchState.history.length > 20) scratchState.history.shift();
+      } catch (e) {}
+    }
+
+    function undoScratchpad() {
+      const canvas = document.getElementById("scratchpadCanvas");
+      const ctx = canvas.getContext("2d");
+      if (scratchState.history.length <= 1) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        scratchState.history = [];
+        saveScratchSnapshot();
+        return;
+      }
+      scratchState.history.pop();
+      const prevUrl = scratchState.history[scratchState.history.length - 1];
+      const img = new Image();
+      img.onload = () => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      };
+      img.src = prevUrl;
+    }
+
+    function setPenColor(hex) {
+      if (scratchState.mode === "eraser" || scratchState.mode === "highlighter") {
+        setPenMode("pen");
+      }
+      scratchState.color = hex;
+    }
+
+    function setStrokeSize(size) {
+      scratchState.strokeSize = size;
+    }
+
+    function setWhiteboardPattern(pattern) {
+      scratchState.pattern = pattern;
+      const wrapper = document.getElementById("whiteboardWrapper");
+      wrapper.classList.remove("wb-pattern-blank", "wb-pattern-grid", "wb-pattern-dots");
+      wrapper.classList.add(`wb-pattern-${pattern}`);
+    }
+
+    function setPenMode(mode) {
+      scratchState.mode = mode;
+      ["pen", "highlighter", "shape", "eraser"].forEach(m => {
+        const btn = document.getElementById(`toolBtn-${m}`);
+        if (!btn) return;
+        btn.className = m === mode
+          ? "px-2.5 py-1 rounded-xl font-extrabold border transition bg-[#14532d] text-white border-[#14532d]"
+          : "px-2.5 py-1 rounded-xl font-extrabold border transition bg-white text-slate-800 border-slate-300 hover:bg-slate-100";
+      });
+    }
+
+    function clearScratchpad() {
+      const canvas = document.getElementById("scratchpadCanvas");
+      const ctx = canvas.getContext("2d");
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      saveScratchSnapshot();
+    }
+
+    function triggerImageFilePicker() {
+      if (!scratchState.enabled) toggleScratchpad();
+      document.getElementById("wbImageInput").click();
+    }
+
+    function handleImageFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => displayPastedImage(e.target.result);
+      reader.readAsDataURL(file);
+      event.target.value = "";
+    }
+
+    function displayPastedImage(dataUrl) {
+      const layer = document.getElementById("pastedImageLayer");
+      const img = document.getElementById("pastedImageEl");
+      img.src = dataUrl;
+      layer.classList.remove("hidden");
+      showToast("Image placed on whiteboard!");
+    }
+
+    function clearPastedImage() {
+      document.getElementById("pastedImageLayer").classList.add("hidden");
+      document.getElementById("pastedImageEl").src = "";
+    }
+
+    function initClipboardPasteEvent() {
+      window.addEventListener("paste", (event) => {
+        if (!scratchState.enabled) return;
+        const items = event.clipboardData && event.clipboardData.items;
+        if (!items) return;
+        for (let i = 0; i < items.length; i++) {
+          if (items[i].type.indexOf("image") !== -1) {
+            const blob = items[i].getAsFile();
+            const reader = new FileReader();
+            reader.onload = (e) => displayPastedImage(e.target.result);
+            reader.readAsDataURL(blob);
+            break;
+          }
+        }
+      });
+    }
+
+    function initScratchpadEvents() {
+      const canvas = document.getElementById("scratchpadCanvas");
+      const ctx = canvas.getContext("2d");
+
+      const getPos = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      };
+
+      const startDraw = (e) => {
+        if (!scratchState.enabled) return;
+        scratchState.drawing = true;
+        const pos = getPos(e);
+        scratchState.shapeStart = pos;
+        if (scratchState.mode === "shape") {
+          scratchState.snapshotBeforeShape = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(pos.x, pos.y);
+        }
+      };
+
+      const draw = (e) => {
+        if (!scratchState.drawing || !scratchState.enabled) return;
+        if (e.cancelable) e.preventDefault();
+        const pos = getPos(e);
+
+        if (scratchState.mode === "shape" && scratchState.shapeStart && scratchState.snapshotBeforeShape) {
+          ctx.putImageData(scratchState.snapshotBeforeShape, 0, 0);
+          ctx.save();
+          ctx.globalCompositeOperation = "source-over";
+          ctx.strokeStyle = scratchState.color;
+          ctx.lineWidth = scratchState.strokeSize;
+          ctx.lineCap = "round";
+          // Draw a clean curved hop-arc between start and current pointer
+          const sx = scratchState.shapeStart.x;
+          const sy = scratchState.shapeStart.y;
+          const midX = (sx + pos.x) / 2;
+          const arcLift = Math.max(28, Math.abs(pos.x - sx) * 0.35);
+          const ctrlY = Math.min(sy, pos.y) - arcLift;
+          ctx.beginPath();
+          ctx.moveTo(sx, sy);
+          ctx.quadraticCurveTo(midX, ctrlY, pos.x, pos.y);
+          ctx.stroke();
+          ctx.restore();
+          return;
+        }
+
+        ctx.save();
+        if (scratchState.mode === "eraser") {
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.lineWidth = Math.max(22, scratchState.strokeSize * 4);
+        } else if (scratchState.mode === "highlighter") {
+          ctx.globalCompositeOperation = "multiply";
+          ctx.globalAlpha = 0.28;
+          ctx.strokeStyle = scratchState.color;
+          ctx.lineWidth = Math.max(16, scratchState.strokeSize * 3);
+        } else {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.strokeStyle = scratchState.color;
+          ctx.lineWidth = scratchState.strokeSize;
+        }
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      const endDraw = () => {
+        if (!scratchState.drawing) return;
+        scratchState.drawing = false;
+        scratchState.shapeStart = null;
+        scratchState.snapshotBeforeShape = null;
+        saveScratchSnapshot();
+      };
+
+      canvas.addEventListener("mousedown", startDraw);
+      canvas.addEventListener("mousemove", draw);
+      window.addEventListener("mouseup", endDraw);
+      canvas.addEventListener("touchstart", startDraw, { passive: false });
+      canvas.addEventListener("touchmove", draw, { passive: false });
+      canvas.addEventListener("touchend", endDraw);
+    }
+
+    // ==================== OPTIONAL NUMBER LINE & 100-SQUARE DRAWER ====================
+    function toggleMathDrawer() {
+      drawerState.open = !drawerState.open;
+      const panel = document.getElementById("mathDrawerPanel");
+      const btn = document.getElementById("toggleMathDrawerBtn");
+      if (drawerState.open) {
+        panel.classList.remove("hidden");
+        btn.className = "px-3 py-1.5 rounded-xl border-2 border-[#14532d] bg-[#dcfce7] text-[#14532d] text-xs font-extrabold transition flex items-center gap-1";
+        renderMathDrawer();
+      } else {
+        panel.classList.add("hidden");
+        btn.className = "px-3 py-1.5 rounded-xl border-2 border-[#86efac] bg-[#f0fdf4] hover:bg-[#dcfce7] text-[#14532d] text-xs font-extrabold transition flex items-center gap-1";
+      }
+    }
+
+    function setDrawerTab(tab) {
+      drawerState.tab = tab;
+      document.getElementById("drawerTabLine").className = tab === "line"
+        ? "px-3 py-1 rounded-lg text-xs font-extrabold bg-[#14532d] text-white"
+        : "px-3 py-1 rounded-lg text-xs font-extrabold text-slate-700 hover:bg-[#f0fdf4]";
+      document.getElementById("drawerTabSquare").className = tab === "square"
+        ? "px-3 py-1 rounded-lg text-xs font-extrabold bg-[#14532d] text-white"
+        : "px-3 py-1 rounded-lg text-xs font-extrabold text-slate-700 hover:bg-[#f0fdf4]";
+      renderMathDrawer();
+    }
+
+    function renderMathDrawer() {
+      const container = document.getElementById("mathDrawerContent");
+      if (drawerState.tab === "line") {
+        const max = drawerState.lineMax;
+        const start = Math.min(drawerState.hopFrom, max);
+        const end = Math.min(start + drawerState.hopSteps, max);
+
+        const ticks = Array.from({ length: max + 1 }, (_, n) => {
+          const isHidden = drawerState.hiddenLineNums.includes(n);
+          const isStart = n === start;
+          const isEnd = n === end;
+          const inHop = n > start && n <= end;
+          return `
+            <button
+              type="button"
+              onclick="toggleHiddenLineNum(${n})"
+              title="Tap to hide/reveal ${n}"
+              class="w-7 h-9 sm:w-8 sm:h-10 rounded-xl border-2 font-playful text-xs sm:text-sm font-bold flex items-center justify-center transition ${
+                isHidden
+                  ? "bg-slate-800 border-slate-900 text-amber-300"
+                  : isStart
+                    ? "bg-[#14532d] border-[#14532d] text-white"
+                    : isEnd
+                      ? "bg-amber-300 border-amber-500 text-slate-950"
+                      : inHop
+                        ? "bg-[#dcfce7] border-[#86efac] text-[#14532d]"
+                        : "bg-white border-slate-300 text-slate-800 hover:bg-[#f0fdf4]"
+              }"
+            >
+              ${isHidden ? "?" : n}
+            </button>
+          `;
+        }).join("");
+
+        container.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex items-center gap-1.5">
+                <span class="font-extrabold text-slate-700">Range:</span>
+                <button type="button" onclick="drawerState.lineMax=10;renderMathDrawer();" class="px-2 py-0.5 rounded-lg border font-extrabold ${max === 10 ? "bg-[#14532d] text-white border-[#14532d]" : "bg-white text-slate-700 border-slate-300"}">0–10</button>
+                <button type="button" onclick="drawerState.lineMax=20;renderMathDrawer();" class="px-2 py-0.5 rounded-lg border font-extrabold ${max === 20 ? "bg-[#14532d] text-white border-[#14532d]" : "bg-white text-slate-700 border-slate-300"}">0–20</button>
+              </div>
+              <div class="flex items-center gap-1.5 font-bold text-[#14532d]">
+                <span>Hop from</span>
+                <input type="number" min="0" max="${max - 1}" value="${start}" onchange="drawerState.hopFrom=Math.max(0,Math.min(${max-1},Number(this.value)||0));renderMathDrawer();" class="w-12 px-1.5 py-0.5 rounded-lg border border-slate-300 bg-white text-center font-extrabold" />
+                <span>+</span>
+                <input type="number" min="1" max="10" value="${drawerState.hopSteps}" onchange="drawerState.hopSteps=Math.max(1,Math.min(10,Number(this.value)||1));renderMathDrawer();" class="w-12 px-1.5 py-0.5 rounded-lg border border-slate-300 bg-white text-center font-extrabold" />
+                <span>= <strong>${end}</strong></span>
+              </div>
+              <button type="button" onclick="drawerState.hiddenLineNums=[];renderMathDrawer();" class="px-2 py-0.5 rounded-lg bg-white border border-slate-300 font-bold text-slate-700">
+                Reveal All ?
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-1 pt-1">${ticks}</div>
+            <p class="text-[11px] text-slate-600 text-center">Tap any number on the line to cover/uncover it as a "?" card.</p>
+          </div>
+        `;
+      } else {
+        const cells = Array.from({ length: 100 }, (_, i) => {
+          const n = i + 1;
+          const isHidden = drawerState.hiddenSquareNums.includes(n);
+          let highlightClass = "bg-white border-slate-200 text-slate-800 hover:bg-[#f0fdf4]";
+          if (!isHidden) {
+            if (drawerState.squareFilter === "odds" && n % 2 === 1) highlightClass = "bg-amber-200 border-amber-400 text-amber-950 font-extrabold";
+            if (drawerState.squareFilter === "evens" && n % 2 === 0) highlightClass = "bg-[#dcfce7] border-[#86efac] text-[#14532d] font-extrabold";
+            if (drawerState.squareFilter === "tens" && n % 10 === 0) highlightClass = "bg-[#14532d] border-[#14532d] text-white font-extrabold";
+          } else {
+            highlightClass = "bg-slate-800 border-slate-900 text-amber-300 font-extrabold";
+          }
+          return `
+            <button
+              type="button"
+              onclick="toggleHiddenSquareNum(${n})"
+              class="h-7 rounded-lg border text-xs flex items-center justify-center transition ${highlightClass}"
+            >
+              ${isHidden ? "?" : n}
+            </button>
+          `;
+        }).join("");
+
+        container.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex flex-wrap items-center gap-1">
+                <span class="font-extrabold text-slate-700 mr-1">Highlight:</span>
+                <button type="button" onclick="drawerState.squareFilter='none';renderMathDrawer();" class="px-2 py-0.5 rounded-lg border font-extrabold ${drawerState.squareFilter==='none'?'bg-[#14532d] text-white border-[#14532d]':'bg-white text-slate-700 border-slate-300'}">None</button>
+                <button type="button" onclick="drawerState.squareFilter='odds';renderMathDrawer();" class="px-2 py-0.5 rounded-lg border font-extrabold ${drawerState.squareFilter==='odds'?'bg-amber-400 text-slate-950 border-amber-500':'bg-white text-slate-700 border-slate-300'}">Odds</button>
+                <button type="button" onclick="drawerState.squareFilter='evens';renderMathDrawer();" class="px-2 py-0.5 rounded-lg border font-extrabold ${drawerState.squareFilter==='evens'?'bg-[#166534] text-white border-[#166534]':'bg-white text-slate-700 border-slate-300'}">Evens</button>
+                <button type="button" onclick="drawerState.squareFilter='tens';renderMathDrawer();" class="px-2 py-0.5 rounded-lg border font-extrabold ${drawerState.squareFilter==='tens'?'bg-[#14532d] text-white border-[#14532d]':'bg-white text-slate-700 border-slate-300'}">Tens</button>
+              </div>
+              <button type="button" onclick="drawerState.hiddenSquareNums=[];renderMathDrawer();" class="px-2 py-0.5 rounded-lg bg-white border border-slate-300 font-bold text-slate-700">
+                Uncover All
+              </button>
+            </div>
+            <div class="grid grid-cols-10 gap-1">${cells}</div>
+          </div>
+        `;
+      }
+    }
+
+    function toggleHiddenLineNum(n) {
+      const idx = drawerState.hiddenLineNums.indexOf(n);
+      if (idx === -1) drawerState.hiddenLineNums.push(n);
+      else drawerState.hiddenLineNums.splice(idx, 1);
+      renderMathDrawer();
+    }
+
+    function toggleHiddenSquareNum(n) {
+      const idx = drawerState.hiddenSquareNums.indexOf(n);
+      if (idx === -1) drawerState.hiddenSquareNums.push(n);
+      else drawerState.hiddenSquareNums.splice(idx, 1);
+      renderMathDrawer();
+    }
+
+    // ==================== LIVE PUPIL TRACKER ====================
+    function renderPupilTrackingCards() {
+      const lesson = LESSONS[appState.activeLessonIndex];
+      const rec = appState.records[lesson.id];
+      const grid = document.getElementById("pupilTrackingGrid");
+
+      const pupils = [
+        { key: "brooke", name: "🌟 Brooke", diag: "Diag 4/10", accent: "amber", chips: QUICK_CHIPS.brooke },
+        { key: "amelia", name: "🦋 Amelia", diag: "Diag 8/10", accent: "green", chips: QUICK_CHIPS.amelia }
+      ];
+
+      grid.innerHTML = pupils.map(p => {
+        const data = rec[p.key];
+        const isAbsent = data.status === "Absent";
+        const headerBg = p.accent === "amber" ? "bg-amber-50 border-amber-200" : "bg-[#f0fdf4] border-[#86efac]";
+        const badgeStyle = p.accent === "amber" ? "bg-amber-300 text-slate-950" : "bg-[#14532d] text-white";
+
+        return `
+          <div class="rounded-3xl border-2 border-[#bbf7d0] overflow-hidden flex flex-col bg-white">
+            <div class="px-4 py-3 ${headerBg} border-b flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <h4 class="text-base font-extrabold text-slate-900">${p.name}</h4>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${badgeStyle}">${p.diag}</span>
+              </div>
+
+              <div class="inline-flex rounded-xl bg-white p-0.5 border border-slate-300">
+                <button
+                  type="button"
+                  onclick="setPupilStatus('${p.key}', 'Present')"
+                  class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition ${
+                    !isAbsent ? "bg-[#14532d] text-white" : "text-slate-600 hover:bg-slate-100"
+                  }"
+                >
+                  Present
+                </button>
+                <button
+                  type="button"
+                  onclick="setPupilStatus('${p.key}', 'Absent')"
+                  class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition ${
+                    isAbsent ? "bg-rose-600 text-white" : "text-slate-600 hover:bg-slate-100"
+                  }"
+                >
+                  Absent
+                </button>
+              </div>
+            </div>
+
+            <div class="p-4 space-y-4 ${isAbsent ? "opacity-50" : ""}">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-extrabold uppercase tracking-wide text-slate-600 mb-1.5">
+                    Effort (E: 1–4)
+                  </label>
+                  <div class="grid grid-cols-4 gap-1.5">
+                    ${[1, 2, 3, 4].map(val => `
+                      <button
+                        type="button"
+                        onclick="setPupilScore('${p.key}', 'effort', ${val})"
+                        class="py-2 rounded-xl font-extrabold text-sm border-2 transition ${
+                          data.effort === val
+                            ? "bg-[#14532d] border-[#14532d] text-white"
+                            : "bg-white border-slate-200 text-slate-700 hover:border-[#86efac]"
+                        }"
+                      >
+                        ${val}
+                      </button>
+                    `).join("")}
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-extrabold uppercase tracking-wide text-slate-600 mb-1.5">
+                    Progress (P: 1–4)
+                  </label>
+                  <div class="grid grid-cols-4 gap-1.5">
+                    ${[1, 2, 3, 4].map(val => `
+                      <button
+                        type="button"
+                        onclick="setPupilScore('${p.key}', 'progress', ${val})"
+                        class="py-2 rounded-xl font-extrabold text-sm border-2 transition ${
+                          data.progress === val
+                            ? "bg-[#14532d] border-[#14532d] text-white"
+                            : "bg-white border-slate-200 text-slate-700 hover:border-[#86efac]"
+                        }"
+                      >
+                        ${val}
+                      </button>
+                    `).join("")}
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <span class="block text-[11px] font-extrabold uppercase tracking-wide text-slate-500 mb-1.5">
+                  Quick Strategy Tags:
+                </span>
+                <div class="flex flex-wrap gap-1.5">
+                  ${p.chips.map(chip => `
+                    <button
+                      type="button"
+                      onclick="appendStockComment('${p.key}', '${chip.replace(/'/g, "\\'")}')"
+                      class="px-2.5 py-1 rounded-xl bg-[#f4f7f4] hover:bg-[#dcfce7] border border-[#bbf7d0] text-xs font-semibold text-slate-800 transition text-left"
+                    >
+                      + ${chip}
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold uppercase tracking-wide text-slate-600 mb-1">
+                  Teacher Notes (${p.name.replace(/^[^\s]+\s/, "")})
+                </label>
+                <textarea
+                  rows="2"
+                  oninput="updatePupilNotes('${p.key}', this.value)"
+                  placeholder="Tap tags or type session notes..."
+                  class="w-full rounded-2xl border-2 border-slate-200 focus:border-[#14532d] focus:outline-none p-2.5 text-xs sm:text-sm text-slate-800"
+                >${data.notes}</textarea>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setPupilStatus(pupilKey, status) {
+      const lesson = LESSONS[appState.activeLessonIndex];
+      appState.records[lesson.id][pupilKey].status = status;
+      if (status === "Absent" && !appState.records[lesson.id][pupilKey].notes.trim()) {
+        appState.records[lesson.id][pupilKey].notes = "Absent today.";
+      }
+      saveToStorage();
+      renderPupilTrackingCards();
+      renderWeekTabs();
+      renderDayButtons();
+    }
+
+    function setPupilScore(pupilKey, field, val) {
+      const lesson = LESSONS[appState.activeLessonIndex];
+      const current = appState.records[lesson.id][pupilKey][field];
+      appState.records[lesson.id][pupilKey][field] = current === val ? null : val;
+      saveToStorage();
+      renderPupilTrackingCards();
+      renderWeekTabs();
+      renderDayButtons();
+    }
+
+    function appendStockComment(pupilKey, commentText) {
+      const lesson = LESSONS[appState.activeLessonIndex];
+      const existing = appState.records[lesson.id][pupilKey].notes.trim();
+      const sep = existing ? (existing.endsWith(".") ? " " : ". ") : "";
+      appState.records[lesson.id][pupilKey].notes = `${existing}${sep}${commentText}.`;
+      saveToStorage();
+      renderPupilTrackingCards();
+      renderWeekTabs();
+      renderDayButtons();
+    }
+
+    function updatePupilNotes(pupilKey, text) {
+      const lesson = LESSONS[appState.activeLessonIndex];
+      appState.records[lesson.id][pupilKey].notes = text;
+      saveToStorage();
+      renderWeekTabs();
+      renderDayButtons();
+    }
+
+    // ==================== GOOGLE DOC EXPORT & LOG MODAL ====================
+    function formatPupilSummaryCell(entry) {
+      if (entry.status === "Absent") {
+        return `ABSENT${entry.notes ? " — " + entry.notes : ""}`;
+      }
+      const eStr = entry.effort ? entry.effort : "___";
+      const pStr = entry.progress ? entry.progress : "___";
+      const noteStr = entry.notes.trim() ? ` | Notes: ${entry.notes.trim()}` : "";
+      return `E: ${eStr}  P: ${pStr}${noteStr}`;
+    }
+
+    function buildGoogleDocReportText() {
+      const lines = [
+        "ST KIERAN'S PRIMARY SCHOOL — P4 FOUNDATIONAL MASTERY TRACKER",
+        "Pupils: Brooke (Diagnostic: 4/10) & Amelia (Diagnostic: 8/10)",
+        "Scoring Key: E (Effort 1-4) | P (Progress 1-4)",
+        "========================================================================",
+        ""
+      ];
+
+      [1, 2, 3].forEach(weekNum => {
+        const wMeta = WEEKS.find(w => w.weekNum === weekNum);
+        lines.push(wMeta.title.toUpperCase());
+        lines.push("------------------------------------------------------------------------");
+        LESSONS.filter(l => l.week === weekNum).forEach(lesson => {
+          const rec = appState.records[lesson.id];
+          lines.push(`${lesson.code} | ${lesson.warmupTag} -> ${lesson.mainTag}`);
+          lines.push(`  • Brooke: ${formatPupilSummaryCell(rec.brooke)}`);
+          lines.push(`  • Amelia: ${formatPupilSummaryCell(rec.amelia)}`);
+        });
+        lines.push("");
+      });
+
+      return lines.join("\n");
+    }
+
+    function copyReportToClipboard(andOpenDoc = false) {
+      const report = buildGoogleDocReportText();
+      const ta = document.createElement("textarea");
+      ta.value = report;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(
+          andOpenDoc
+            ? "Tracker copied! Opening Google Doc — paste with Ctrl+V / Cmd+V."
+            : "Tracker copied to clipboard!"
+        );
+      } catch (e) {
+        showToast("Clipboard copy blocked — please use Save JSON.");
+      }
+      document.body.removeChild(ta);
+
+      if (andOpenDoc) {
+        window.open(GOOGLE_DOC_URL, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    function openSummaryMatrixModal() {
+      const tbody = document.getElementById("matrixTableBody");
+      tbody.innerHTML = LESSONS.map((lesson, idx) => {
+        const rec = appState.records[lesson.id];
+        return `
+          <tr onclick="jumpFromMatrix(${idx})" class="hover:bg-[#f0fdf4] cursor-pointer transition">
+            <td class="py-2.5 px-3 font-extrabold text-[#14532d] whitespace-nowrap">${lesson.icon} ${lesson.code}</td>
+            <td class="py-2.5 px-3 text-slate-800">
+              <div class="font-bold text-xs text-amber-900">${lesson.warmupTag}</div>
+              <div class="font-semibold text-xs text-[#14532d]">${lesson.mainTag}</div>
+            </td>
+            <td class="py-2.5 px-3 text-slate-700">${formatPupilSummaryCell(rec.brooke)}</td>
+            <td class="py-2.5 px-3 text-slate-700">${formatPupilSummaryCell(rec.amelia)}</td>
+          </tr>
+        `;
+      }).join("");
+      document.getElementById("summaryMatrixModal").classList.remove("hidden");
+    }
+
+    function closeSummaryMatrixModal() {
+      document.getElementById("summaryMatrixModal").classList.add("hidden");
+    }
+
+    function jumpFromMatrix(lessonIdx) {
+      closeSummaryMatrixModal();
+      selectLesson(lessonIdx);
+    }
+
+    // ==================== JSON BACKUP ====================
+    function exportJsonBackup() {
+      const payload = {
+        school: "St Kieran's Primary School",
+        exportedAt: new Date().toISOString(),
+        records: appState.records
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `St_Kierans_P4_Brooke_Amelia_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("JSON backup saved!");
+    }
+
+    function importJsonBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && parsed.records) {
+            appState.records = { ...appState.records, ...parsed.records };
+            saveToStorage();
+            selectLesson(appState.activeLessonIndex, false);
+            showToast("JSON backup loaded!");
+          } else {
+            showToast("Invalid JSON file.");
+          }
+        } catch (err) {
+          showToast("Could not read JSON file.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById("toastBanner");
+      document.getElementById("toastMessage").textContent = msg;
+      banner.classList.remove("opacity-0");
+      setTimeout(() => banner.classList.add("opacity-0"), 3400);
+    }
+  </script>
+</body>
+</html>
