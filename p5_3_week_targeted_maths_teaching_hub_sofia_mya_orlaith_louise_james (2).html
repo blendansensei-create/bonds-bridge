@@ -1,0 +1,3032 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P5 3-Week Targeted Maths Teaching Hub — Sofia, Mya, Orlaith-Louise &amp; James</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f3f6f4;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-display {
+      font-family: 'Fredoka', 'Inter', sans-serif;
+    }
+    @keyframes popReveal {
+      from { opacity: 0; transform: translateY(6px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-reveal {
+      animation: popReveal 0.2s ease-out forwards;
+    }
+    .wb-grid {
+      background-size: 26px 26px;
+      background-image:
+        linear-gradient(to right, rgba(20, 83, 45, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 83, 45, 0.09) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#f3f6f4] text-slate-900">
+
+  <!-- TOP HEADER BAR -->
+  <header class="bg-[#14532d] text-white border-b-4 border-[#166534] sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-amber-300 text-slate-950 border-2 border-white flex flex-col items-center justify-center font-display font-bold leading-none shrink-0">
+          <span class="text-base">P5</span>
+          <span class="text-[9px] font-sans font-extrabold uppercase tracking-wider text-[#14532d]">3-WK</span>
+        </div>
+        <div>
+          <h1 class="font-display text-base sm:text-xl font-bold tracking-tight leading-tight">
+            P5 3-Week Targeted Maths Teaching Hub
+          </h1>
+          <div class="flex flex-wrap items-center gap-1.5 mt-1">
+            <span class="px-2 py-0.5 rounded-full bg-amber-300 text-slate-950 text-[11px] font-extrabold">Sofia · 15/20</span>
+            <span class="px-2 py-0.5 rounded-full bg-[#dcfce7] text-[#14532d] text-[11px] font-extrabold">Mya · 15/20</span>
+            <span class="px-2 py-0.5 rounded-full bg-sky-200 text-sky-950 text-[11px] font-extrabold">Orlaith-Louise · 10/20</span>
+            <span class="px-2 py-0.5 rounded-full bg-violet-200 text-violet-950 text-[11px] font-extrabold">James · Catch-Up</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Global Quick Actions -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onclick="openTrackerModal()"
+          class="px-3 py-2 rounded-xl bg-white hover:bg-[#dcfce7] text-[#14532d] border-2 border-[#bbf7d0] text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5"
+        >
+          <span>📊</span>
+          <span>12-Session Tracker</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="copyFullReport(true)"
+          class="px-3.5 py-2 rounded-xl bg-amber-300 hover:bg-amber-200 text-slate-950 text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5"
+        >
+          <span>📄</span>
+          <span>Copy All &amp; Open Google Doc</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="exportHubJson()"
+          class="px-2.5 py-2 rounded-xl bg-[#166534] hover:bg-[#15803d] border border-[#86efac]/40 text-[#dcfce7] text-xs font-extrabold transition"
+          title="Download a portable JSON backup of all session ratings, notes & plenary tallies"
+        >
+          💾 Save JSON
+        </button>
+
+        <label
+          class="px-2.5 py-2 rounded-xl bg-[#166534] hover:bg-[#15803d] border border-[#86efac]/40 text-[#dcfce7] text-xs font-extrabold transition cursor-pointer"
+          title="Restore saved ratings, notes & plenary tallies from a JSON backup file"
+        >
+          📂 Load JSON
+          <input type="file" accept=".json" onchange="importHubJson(event)" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <!-- WEEK & DAY SELECTOR BAR (4 DAYS A WEEK: MON–THU) -->
+  <nav class="bg-white border-b-2 border-[#bbf7d0]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 space-y-2.5">
+      <div id="weekTabsRow" class="grid grid-cols-1 md:grid-cols-3 gap-2"></div>
+      <div id="dayTabsRow" class="grid grid-cols-4 gap-2 sm:gap-3"></div>
+    </div>
+  </nav>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 space-y-5">
+
+    <!-- LESSON HEADER & STEM SENTENCE -->
+    <section class="bg-white rounded-3xl border-2 border-[#bbf7d0] p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <div id="lessonIconBox" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#f0fdf4] border-2 border-[#86efac] flex items-center justify-center text-2xl sm:text-3xl shrink-0">
+            📏
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="lessonCodeBadge" class="px-2.5 py-0.5 rounded-lg bg-[#14532d] text-white text-xs font-extrabold uppercase">W1 · Mon (L1)</span>
+              <span id="lessonStrandBadge" class="px-2.5 py-0.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-950 text-xs font-extrabold">Vocabulary: 'Difference' &amp; Bar Models</span>
+            </div>
+            <h2 id="lessonTitleText" class="font-display text-lg sm:text-2xl font-bold text-slate-900 mt-1">
+              Finding the 'Difference' Gap (Comparison Bar Models)
+            </h2>
+          </div>
+        </div>
+
+        <!-- 20-Minute Session Timer -->
+        <div class="flex items-center gap-2 bg-[#f4f7f4] border-2 border-[#bbf7d0] rounded-2xl px-3 py-2">
+          <span id="timerPhaseName" class="text-xs font-extrabold uppercase text-[#14532d]">Warm-Up</span>
+          <span id="timerClockText" class="font-mono text-base font-extrabold text-[#14532d] min-w-[50px] text-center">04:00</span>
+          <button type="button" id="timerStartBtn" onclick="toggleSessionTimer()" class="px-3 py-1 rounded-xl bg-[#14532d] hover:bg-[#166534] text-white text-xs font-extrabold">Start</button>
+          <button type="button" onclick="resetSessionTimer()" class="px-2 py-1 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold">↺</button>
+        </div>
+      </div>
+
+      <!-- Stem Sentence & Individual Coaching Strip -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5">
+        <div class="lg:col-span-4 bg-[#f0fdf4] border border-[#86efac] rounded-2xl p-3 flex flex-col justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#14532d]">🗣️ Key Stem Sentence</span>
+            <p id="stemSentenceDisplay" class="text-xs sm:text-sm font-extrabold text-slate-900 mt-0.5"></p>
+          </div>
+          <div id="vocabTagsRow" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2 text-xs">
+          <div class="p-2.5 rounded-2xl bg-amber-50 border border-amber-300">
+            <div class="font-extrabold text-amber-950">🌟 Sofia Focus</div>
+            <p id="sofiaTipText" class="text-slate-800 mt-0.5 leading-snug"></p>
+          </div>
+          <div class="p-2.5 rounded-2xl bg-[#f0fdf4] border border-[#86efac]">
+            <div class="font-extrabold text-[#14532d]">🦋 Mya Focus</div>
+            <p id="myaTipText" class="text-slate-800 mt-0.5 leading-snug"></p>
+          </div>
+          <div class="p-2.5 rounded-2xl bg-sky-50 border border-sky-300">
+            <div class="font-extrabold text-sky-950">🌈 Orlaith-Louise Focus</div>
+            <p id="orlaithTipText" class="text-slate-800 mt-0.5 leading-snug"></p>
+          </div>
+          <div class="p-2.5 rounded-2xl bg-violet-50 border border-violet-300">
+            <div class="font-extrabold text-violet-950">🚀 James Focus (Catch-Up)</div>
+            <p id="jamesTipText" class="text-slate-800 mt-0.5 leading-snug"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN INTERACTIVE TEACHING STAGE (8 COLS) + INTERACTIVE 100-SQUARE & WHITEBOARD TOOLS (4 COLS) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- LEFT / CENTER (8 COLS): VISUAL QUESTION STAGE + WHITEBOARD OVERLAY -->
+      <section class="lg:col-span-8 bg-white rounded-3xl border-2 border-[#bbf7d0] p-4 sm:p-5 flex flex-col space-y-3">
+        // Stage Top Bar: Example Switcher + Whiteboard Pen Overlay Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+          <div id="stageNavControlsRow" class="flex flex-wrap items-center gap-2">
+            <span id="exampleCounterBadge" class="px-3 py-1 rounded-xl bg-[#14532d] text-white font-display text-xs sm:text-sm font-bold">
+              Visual Example 1 of 5
+            </span>
+            <button
+              type="button"
+              onclick="stepVisualExample(-1)"
+              class="px-2.5 py-1 rounded-xl bg-[#f4f7f4] hover:bg-[#dcfce7] border border-[#86efac] text-[#14532d] text-xs font-extrabold"
+            >
+              ← Prev
+            </button>
+            <button
+              type="button"
+              onclick="stepVisualExample(1)"
+              class="px-3 py-1 rounded-xl bg-amber-300 hover:bg-amber-200 border border-amber-500 text-slate-950 text-xs font-extrabold"
+            >
+              Next Example →
+            </button>
+          </div>
+
+          <!-- Whiteboard Pen Overlay Controls -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              id="wbToggleBtn"
+              onclick="toggleWhiteboardPen()"
+              class="px-3 py-1.5 rounded-xl border-2 border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-extrabold transition"
+            >
+              ✏️ Whiteboard Pen: OFF
+            </button>
+
+            <div id="wbControlsRow" class="hidden flex-wrap items-center gap-1 bg-[#f4f7f4] border border-[#86efac] rounded-xl px-2 py-1">
+              <button type="button" id="wbPenModeBtn" onclick="setWbMode('pen')" class="px-2 py-0.5 rounded-lg text-xs font-extrabold bg-[#14532d] text-white">Pen</button>
+              <button type="button" id="wbMarkerModeBtn" onclick="setWbMode('marker')" class="px-2 py-0.5 rounded-lg text-xs font-extrabold bg-white text-slate-800 border border-slate-300">Marker</button>
+              <button type="button" id="wbEraserModeBtn" onclick="setWbMode('eraser')" class="px-2 py-0.5 rounded-lg text-xs font-extrabold bg-white text-slate-800 border border-slate-300">Eraser</button>
+              <button type="button" onclick="setWbColor('#dc2626')" class="w-4 h-4 rounded-full bg-red-600 ring-1 ring-slate-400" title="Red"></button>
+              <button type="button" onclick="setWbColor('#14532d')" class="w-4 h-4 rounded-full bg-[#14532d] ring-1 ring-slate-400" title="Green"></button>
+              <button type="button" onclick="setWbColor('#2563eb')" class="w-4 h-4 rounded-full bg-blue-600 ring-1 ring-slate-400" title="Blue"></button>
+              <button type="button" onclick="toggleWbGrid()" class="px-2 py-0.5 rounded-lg text-xs font-extrabold bg-white text-slate-800 border border-slate-300">Grid</button>
+              <button type="button" onclick="clearWbCanvas()" class="px-2 py-0.5 rounded-lg text-xs font-extrabold bg-rose-100 text-rose-800">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cream Visual Stage + Transparent Whiteboard Canvas -->
+        <div id="visualStageWrapper" class="relative rounded-3xl bg-[#fffdf7] border-2 border-[#86efac] min-h-[420px] p-4 sm:p-6 flex flex-col justify-between overflow-hidden select-none">
+          <div id="visualStageContent" class="relative z-10 flex-1 flex flex-col justify-between space-y-4"></div>
+
+          <canvas
+            id="wbOverlayCanvas"
+            class="hidden absolute inset-0 w-full h-full z-20 cursor-crosshair touch-none"
+          ></canvas>
+        </div>
+
+        <!-- Stage Bottom Reveal & Lesson Steps Strip -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex flex-wrap items-center gap-1.5" id="stepTimerChipsRow"></div>
+
+          <button
+            type="button"
+            id="revealBtn"
+            onclick="toggleStageReveal()"
+            class="px-5 py-2.5 rounded-2xl bg-[#14532d] hover:bg-[#166534] text-white text-xs sm:text-sm font-extrabold transition flex items-center gap-2"
+          >
+            <span id="revealBtnIcon">👁️</span>
+            <span id="revealBtnText">Reveal Answer &amp; Model</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN (4 COLS): INTERACTIVE PRESS-TO-HIGHLIGHT 100-SQUARE + SCRATCHPAD -->
+      <aside class="lg:col-span-4 space-y-4">
+        <!-- INTERACTIVE 100-SQUARE -->
+        <div class="bg-white rounded-3xl border-2 border-[#bbf7d0] p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-display text-base sm:text-lg font-bold text-[#14532d]">
+                🔢 Interactive 100-Square
+              </h3>
+              <p class="text-[11px] text-slate-600">
+                Press any numbers to highlight them for the girls!
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="clearHundredSquare()"
+              class="px-2.5 py-1 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-extrabold"
+            >
+              Clear All
+            </button>
+          </div>
+
+          <!-- Highlight Colour & Quick Pattern Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-1.5 bg-[#f4f7f4] p-2 rounded-2xl border border-[#bbf7d0]">
+            <div class="flex items-center gap-1">
+              <span class="text-[11px] font-extrabold text-slate-700 mr-1">Brush:</span>
+              <button type="button" id="hsColor-amber" onclick="setHsBrush('amber')" class="w-6 h-6 rounded-lg bg-amber-300 border-2 border-slate-900" title="Amber Highlight"></button>
+              <button type="button" id="hsColor-green" onclick="setHsBrush('green')" class="w-6 h-6 rounded-lg bg-[#14532d] border-2 border-transparent" title="Green Highlight"></button>
+              <button type="button" id="hsColor-blue" onclick="setHsBrush('blue')" class="w-6 h-6 rounded-lg bg-sky-400 border-2 border-transparent" title="Sky Blue Highlight"></button>
+              <button type="button" id="hsColor-rose" onclick="setHsBrush('rose')" class="w-6 h-6 rounded-lg bg-rose-400 border-2 border-transparent" title="Rose Highlight"></button>
+            </div>
+
+            <div class="flex items-center gap-1 text-[11px]">
+              <button type="button" onclick="presetHighlight('tens')" class="px-2 py-0.5 rounded-lg bg-white border border-slate-300 font-extrabold text-[#14532d] hover:bg-[#dcfce7]">10s</button>
+              <button type="button" onclick="presetHighlight('fives')" class="px-2 py-0.5 rounded-lg bg-white border border-slate-300 font-extrabold text-[#14532d] hover:bg-[#dcfce7]">5s</button>
+              <button type="button" onclick="presetHighlight('twos')" class="px-2 py-0.5 rounded-lg bg-white border border-slate-300 font-extrabold text-[#14532d] hover:bg-[#dcfce7]">2s</button>
+              <button type="button" onclick="toggleHideMode100()" id="hsHideToggleBtn" class="px-2 py-0.5 rounded-lg bg-white border border-slate-300 font-extrabold text-slate-800">? Hide</button>
+            </div>
+          </div>
+
+          <!-- 10x10 Pressable Grid -->
+          <div id="hundredSquareGrid" class="grid grid-cols-10 gap-1"></div>
+
+          <div id="hsSelectedSummary" class="text-[11px] font-bold text-slate-600 bg-[#f4f7f4] px-3 py-1.5 rounded-xl border border-slate-200 truncate">
+            Highlighted: None yet (tap tiles above)
+          </div>
+        </div>
+
+        <!-- DEDICATED MINI WHITEBOARD PAD (ALWAYS READY FOR QUICK JOTTINGS) -->
+        <div class="bg-white rounded-3xl border-2 border-[#bbf7d0] p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-display text-base font-bold text-[#14532d]">
+                🗒️ Quick Jotting Whiteboard
+              </h3>
+              <p class="text-[11px] text-slate-600">Draw number lines, bars, or clocks anytime</p>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="setMiniWbColor('#14532d')" class="w-4 h-4 rounded-full bg-[#14532d] ring-1 ring-slate-400"></button>
+              <button type="button" onclick="setMiniWbColor('#dc2626')" class="w-4 h-4 rounded-full bg-red-600 ring-1 ring-slate-400"></button>
+              <button type="button" onclick="setMiniWbColor('#2563eb')" class="w-4 h-4 rounded-full bg-blue-600 ring-1 ring-slate-400"></button>
+              <button type="button" onclick="clearMiniWb()" class="ml-1 px-2 py-0.5 rounded-lg bg-rose-100 text-rose-800 text-[11px] font-extrabold">Clear</button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-[#fffdf7] border-2 border-[#86efac] overflow-hidden">
+            <canvas id="miniWhiteboardCanvas" class="w-full h-36 block cursor-crosshair touch-none"></canvas>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- LIVE PUPIL PROGRESS TRACKER (SOFIA, MYA, ORLAITH-LOUISE & JAMES) -->
+    <section class="bg-white rounded-3xl border-2 border-[#bbf7d0] p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+        <div>
+          <h3 class="font-display text-lg font-bold text-slate-900">
+            Live Session Tracker · <span id="trackerLessonHeader" class="text-[#14532d]">W1 · Mon (L1)</span>
+          </h3>
+          <p class="text-xs text-slate-600">
+            Mark Present/Absent, tap Effort (E) &amp; Progress (P), and click observation tags (auto-saved on this page)
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="https://docs.google.com/document/d/1B_4Q4sFSm-QKootdu6-T8CvuKlG_lLxCYwmMMlPPxXQ/edit"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-3 py-2 rounded-xl bg-[#f0fdf4] hover:bg-[#dcfce7] border-2 border-[#86efac] text-[#14532d] text-xs font-extrabold transition"
+          >
+            Open Group Google Doc ↗
+          </a>
+          <button
+            type="button"
+            onclick="copyCurrentLessonReport(true)"
+            class="px-3.5 py-2 rounded-xl bg-[#14532d] hover:bg-[#166534] text-white text-xs font-extrabold transition flex items-center gap-1.5"
+          >
+            <span>📄</span>
+            <span>Save This Lesson to Google Doc</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="text-xs font-bold text-slate-600 bg-[#f4f7f4] px-3 py-2 rounded-xl border border-[#bbf7d0] flex flex-wrap justify-between gap-2">
+        <span><strong>E (Effort):</strong> 1 = Passive · 2 = Needs prompting · 3 = Good focus · 4 = Resilient</span>
+        <span><strong>P (Progress):</strong> 1 = Needs concrete · 2 = Guided · 3 = Mostly independent · 4 = Fluent &amp; explains</span>
+      </div>
+
+      <div id="pupilTrackerCardsRow" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+    </section>
+
+    <!-- DEDICATED PLENARY TOTAL REVIEW: RANDOM SPIRAL REFRESH GENERATOR -->
+    <section id="plenaryRandomSection" class="bg-white rounded-3xl border-2 border-[#14532d] p-4 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-amber-300 border-2 border-amber-500 text-slate-950 flex items-center justify-center text-2xl shrink-0">
+            🎲
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-[#14532d] text-white text-[11px] font-extrabold uppercase tracking-wider">
+                Plenary Total Review
+              </span>
+              <span id="plenaryTopicBadge" class="px-2.5 py-0.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-950 text-xs font-extrabold">
+                Bonds to 20
+              </span>
+            </div>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 mt-0.5">
+              Random Spiral Refresh Generator (Previous &amp; Current Skills)
+            </h3>
+          </div>
+        </div>
+
+        <!-- Fire Random Question & Reveal Controls -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="fireRandomPlenaryQuestion()"
+            class="px-4 py-2.5 rounded-2xl bg-amber-300 hover:bg-amber-200 border-2 border-amber-500 text-slate-950 text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5"
+          >
+            <span>🎲</span>
+            <span>Fire Random Question</span>
+          </button>
+
+          <button
+            type="button"
+            id="plenaryRevealBtn"
+            onclick="togglePlenaryReveal()"
+            class="px-4 py-2.5 rounded-2xl bg-[#14532d] hover:bg-[#166534] text-white text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5"
+          >
+            <span>👁️</span>
+            <span>Reveal Answer</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Topic Pool Filter Pills -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div id="plenaryPoolFilterRow" class="flex flex-wrap items-center gap-1.5"></div>
+        <span id="plenaryCounterLabel" class="text-xs font-bold text-slate-500">
+          Questions fired this session: 1
+        </span>
+      </div>
+
+      <!-- Plenary Visual Question Stage + Quick Individual Check -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <div class="lg:col-span-8 rounded-3xl bg-[#fffdf7] border-2 border-[#86efac] p-4 sm:p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-1.5">
+            <span id="plenarySubskillText" class="text-[11px] font-extrabold uppercase tracking-wider text-[#14532d]">
+              Previous Core Skill · Complement to 20
+            </span>
+            <h4 id="plenaryPromptText" class="font-display text-xl sm:text-2xl font-bold text-slate-900 leading-snug"></h4>
+          </div>
+
+          <div id="plenaryVisualBox" class="flex items-center justify-center py-2"></div>
+
+          <div id="plenaryAnswerBox"></div>
+        </div>
+
+        <!-- Quick Individual Plenary Response Pulse (Sofia, Mya, Orlaith-Louise & James) -->
+        <div class="lg:col-span-4 rounded-3xl bg-[#f4f7f4] border-2 border-[#bbf7d0] p-4 flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#14532d]">
+                ⚡ Quick Plenary Check
+              </span>
+              <span class="text-[11px] font-bold text-slate-500">Session tally</span>
+            </div>
+            <p class="text-[11px] text-slate-600 mt-0.5">
+              Tap ✓ or ✗ as you fire random questions at each child
+            </p>
+          </div>
+
+          <div id="plenaryPupilCheckRows" class="space-y-2"></div>
+
+          <button
+            type="button"
+            onclick="copyPlenarySummary()"
+            class="w-full py-2 px-3 rounded-xl bg-white hover:bg-[#dcfce7] border-2 border-[#86efac] text-[#14532d] text-xs font-extrabold transition"
+          >
+            📋 Copy Plenary Refresh Log
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 12-SESSION LOG MODAL -->
+  <div id="trackerModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-3xl border-4 border-[#14532d] max-w-6xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-[#14532d] text-white flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="font-display text-lg sm:text-xl font-bold">P5 3-Week (12-Session, Mon–Thu) Intervention Log — Sofia, Mya, Orlaith-Louise &amp; James</h3>
+          <p class="text-xs text-[#dcfce7]">Click any session row to jump directly to that lesson</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="copyFullReport(true)" class="px-3.5 py-1.5 rounded-xl bg-amber-300 text-slate-950 text-xs font-extrabold">📄 Copy All &amp; Open Google Doc</button>
+          <button type="button" onclick="closeTrackerModal()" class="px-3 py-1.5 rounded-xl bg-[#166534] border border-[#86efac]/40 text-white text-xs font-bold">Close ✕</button>
+        </div>
+      </div>
+      <div class="p-4 overflow-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-[#f0fdf4] border-b-2 border-[#86efac] text-[#14532d]">
+              <th class="py-2.5 px-3 font-extrabold">Session</th>
+              <th class="py-2.5 px-3 font-extrabold">Topic Focus</th>
+              <th class="py-2.5 px-3 font-extrabold">Sofia</th>
+              <th class="py-2.5 px-3 font-extrabold">Mya</th>
+              <th class="py-2.5 px-3 font-extrabold">Orlaith-Louise</th>
+              <th class="py-2.5 px-3 font-extrabold">James</th>
+            </tr>
+          </thead>
+          <tbody id="trackerModalBody" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div class="bg-[#14532d] text-white border-2 border-[#bbf7d0] px-4 py-3 rounded-2xl text-xs sm:text-sm font-extrabold flex items-center gap-2">
+      <span>✓</span>
+      <span id="toastText">Saved!</span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * P5 3-WEEK TARGETED MATHS TEACHING HUB (4 DAYS A WEEK: MON–THU · 12 SESSIONS)
+     * Built directly from December Check-Up results for:
+     *   - Sofia Cacace (15/20): Missed Q6 (3-digit HTO), Q13 (Difference), Q16 (1/2 & 1/4), Q17 (Clock), Q19 (£1 change)
+     *   - Mya Neeson-Henry (15/20): Missed Q13 (Difference), Q16 (1/2 & 1/4), Q17 (Clock), Q18 (1m=100cm), Q19 (£1 change)
+     *   - Orlaith-Louise Finlay (10/20): Missed Q4/Q5 (Bridging 10), Q6 (3-digit HTO), Q13 (Difference), Q14 (Remaining), Q16-Q19
+     * =========================================================================
+     */
+
+    const STORAGE_KEY = "p5_3week_targeted_hub_4day_v2";
+    const GROUP_GOOGLE_DOC_URL = "https://docs.google.com/document/d/1B_4Q4sFSm-QKootdu6-T8CvuKlG_lLxCYwmMMlPPxXQ/edit";
+
+    const WEEKS = [
+      {
+        num: 1,
+        title: "Week 1: 'Difference' Bar Models, Bridging 10 & 3-Digit HTO",
+        subtitle: "Mon–Thu (4 Sessions) · Comparison Bars (Q13), Bridging 10 (Q4–Q5), Remaining (Q14) & 3-Digit HTO (Q6)"
+      },
+      {
+        num: 2,
+        title: "Week 2: Halves & Quarters Sharing + Analogue Clocks",
+        subtitle: "Mon–Thu (4 Sessions) · 1/2 & 1/4 Bar/Set Splits (Q16) + O'Clock, Half Past, Quarter Past & Quarter To (Q17)"
+      },
+      {
+        num: 3,
+        title: "Week 3: £1 = 100p Change, 1 m = 100 cm & Mixed Mastery",
+        subtitle: "Mon–Thu (4 Sessions) · Complements to 100 in Money & Length (Q18–Q19) + Check-Up Re-Test"
+      }
+    ];
+
+    const LESSONS = [
+      // ==================== WEEK 1 (MON–THU) ====================
+      {
+        id: "W1L1",
+        week: 1,
+        day: "Mon",
+        code: "W1 · Mon (L1)",
+        icon: "📏",
+        strand: "Vocabulary: 'Difference' & Bar Models",
+        title: "Finding the 'Difference' Gap (Comparison Bar Models)",
+        stem: "The difference between [18] and [11] is the gap of [7] between the two bars.",
+        vocab: ["difference", "gap", "compare", "count on", "subtract"],
+        sofiaTip: "Link 'difference' to the missing-box equations Sofia already mastered in Q12.",
+        myaTip: "Draw the two bars side-by-side so Mya sees 'difference' = gap (not adding).",
+        orlaithTip: "Highlight both numbers on the 100-square and count the jumps between them.",
+        steps: [
+          { label: "Warm-Up", mins: 4, text: "Highlight two numbers on the 100-square (e.g., 11 and 18) and count the gap." },
+          { label: "Core Visual", mins: 8, text: "Compare two visual bars side-by-side to see why 'difference' means the gap." },
+          { label: "Practice", mins: 5, text: "Step through 5 comparison bar examples before clicking Reveal." },
+          { label: "Prove It", mins: 3, text: "Explain why the difference between 18 and 11 is 7, not 29." }
+        ],
+        examples: [
+          {
+            visualType: "diff_bars",
+            prompt: "What is the difference between 18 and 11?",
+            topLabel: "Top Bar", topVal: 18,
+            botLabel: "Bottom Bar", botVal: 11,
+            answer: "7",
+            explain: "From 11 up to 18 is a gap of 7 (18 − 11 = 7)."
+          },
+          {
+            visualType: "diff_bars",
+            prompt: "Find the difference between 15 and 9.",
+            topLabel: "Red Tower", topVal: 15,
+            botLabel: "Blue Tower", botVal: 9,
+            answer: "6",
+            explain: "From 9 to 10 is 1, and 10 to 15 is 5: 1 + 5 = 6."
+          },
+          {
+            visualType: "diff_bars",
+            prompt: "Sam has 20 stickers and Mia has 14 stickers. What is the difference?",
+            topLabel: "Sam", topVal: 20,
+            botLabel: "Mia", botVal: 14,
+            answer: "6",
+            explain: "14 + 6 = 20, so the difference is 6 stickers."
+          },
+          {
+            visualType: "diff_bars",
+            prompt: "What is the difference between 24 and 19?",
+            topLabel: "Bar A", topVal: 24,
+            botLabel: "Bar B", botVal: 19,
+            answer: "5",
+            explain: "19 + 1 = 20, and 20 + 4 = 24, so the gap is 5."
+          },
+          {
+            visualType: "diff_bars",
+            prompt: "What is the difference between 30 and 23?",
+            topLabel: "Ribbon A", topVal: 30,
+            botLabel: "Ribbon B", botVal: 23,
+            answer: "7",
+            explain: "23 + 7 = 30, so the difference is 7."
+          }
+        ]
+      },
+      {
+        id: "W1L2",
+        week: 1,
+        day: "Tue",
+        code: "W1 · Tue (L2)",
+        icon: "🌉",
+        strand: "Bridging Through 10 (Addition & Subtraction)",
+        title: "Bridging Over & Back Through 10 (Fixing Q4 & Q5)",
+        stem: "Split [6] into [5] + [1]: 15 − 5 = 10, then 10 − 1 = [9].",
+        vocab: ["bridge 10", "split", "jump to 10", "jump back", "ten-frame"],
+        sofiaTip: "Let Sofia model rapid mental splits so she can coach Orlaith-Louise.",
+        myaTip: "Connect bridging back through 10 to decade drops like 40 − 1 = 39.",
+        orlaithTip: "Priority focus! Always land on 10 first (15 − 5 = 10, then − 1 = 9).",
+        steps: [
+          { label: "Warm-Up", mins: 4, text: "Highlight 9, 15, and 10 on the 100-square; practise quick splits of 6 and 7." },
+          { label: "Core Visual", mins: 8, text: "Use the two-hop Bridge-10 visual track for 15 − 6 and 9 + 6." },
+          { label: "Practice", mins: 5, text: "Work through 5 bridging addition and subtraction examples." },
+          { label: "Prove It", mins: 3, text: "Orlaith-Louise demonstrates 15 − 6 by landing on 10 first." }
+        ],
+        examples: [
+          {
+            visualType: "bridge10",
+            prompt: "You have 15 stickers and give away 6. Jump back to 10 first!",
+            start: 15, op: "−", change: 6, partA: 5, partB: 1, mid: 10, end: 9,
+            answer: "9",
+            explain: "15 − 5 = 10, then 10 − 1 = 9."
+          },
+          {
+            visualType: "bridge10",
+            prompt: "9 apples in a bowl and 6 more are added. Bridge through 10!",
+            start: 9, op: "+", change: 6, partA: 1, partB: 5, mid: 10, end: 15,
+            answer: "15",
+            explain: "9 + 1 = 10, then 10 + 5 = 15."
+          },
+          {
+            visualType: "bridge10",
+            prompt: "Work out 14 − 6 by jumping back to 10 first.",
+            start: 14, op: "−", change: 6, partA: 4, partB: 2, mid: 10, end: 8,
+            answer: "8",
+            explain: "14 − 4 = 10, then 10 − 2 = 8."
+          },
+          {
+            visualType: "bridge10",
+            prompt: "Start at 8 and add 7. Bridge through 10!",
+            start: 8, op: "+", change: 7, partA: 2, partB: 5, mid: 10, end: 15,
+            answer: "15",
+            explain: "8 + 2 = 10, then 10 + 5 = 15."
+          },
+          {
+            visualType: "bridge10",
+            prompt: "Work out 13 − 5 by landing on 10 first.",
+            start: 13, op: "−", change: 5, partA: 3, partB: 2, mid: 10, end: 8,
+            answer: "8",
+            explain: "13 − 3 = 10, then 10 − 2 = 8."
+          }
+        ]
+      },
+      {
+        id: "W1L3",
+        week: 1,
+        day: "Wed",
+        code: "W1 · Wed (L3)",
+        icon: "🏛️",
+        strand: "3-Digit Place Value (Hundreds, Tens & Ones)",
+        title: "Hundreds, Tens & Ones Value (Fixing Q6: 248)",
+        stem: "In [248], the digit [4] sits in the Tens column, so its value is [40].",
+        vocab: ["hundreds", "tens", "ones", "digit", "value"],
+        sofiaTip: "Priority focus! Point to the Tens column in 248 so Sofia says '40', not '4'.",
+        myaTip: "Challenge Mya to partition 3-digit numbers in two ways (e.g., 200 + 40 + 8).",
+        orlaithTip: "Priority focus! Build H, T, O columns visually before naming each digit's value.",
+        steps: [
+          { label: "Warm-Up", mins: 4, text: "Highlight tens (10, 20, 30, 40...) on the 100-square to reinforce tens values." },
+          { label: "Core Visual", mins: 8, text: "Inspect the H | T | O place-value columns with visual blocks for 248." },
+          { label: "Practice", mins: 5, text: "Identify the true value of highlighted digits across 5 3-digit numbers." },
+          { label: "Prove It", mins: 3, text: "Sofia & Orlaith-Louise explain why the 4 in 248 is worth 40, not 4." }
+        ],
+        examples: [
+          {
+            visualType: "hto_blocks",
+            prompt: "In the number 248, what is the value of the highlighted digit 4?",
+            h: 2, t: 4, o: 8, highlightCol: "T",
+            answer: "40 (4 tens)",
+            explain: "4 is in the Tens column: 4 tens = 40."
+          },
+          {
+            visualType: "hto_blocks",
+            prompt: "In the number 352, what is the value of the highlighted digit 3?",
+            h: 3, t: 5, o: 2, highlightCol: "H",
+            answer: "300 (3 hundreds)",
+            explain: "3 is in the Hundreds column: 3 hundreds = 300."
+          },
+          {
+            visualType: "hto_blocks",
+            prompt: "In the number 164, what is the value of the highlighted digit 6?",
+            h: 1, t: 6, o: 4, highlightCol: "T",
+            answer: "60 (6 tens)",
+            explain: "6 is in the Tens column: 6 tens = 60."
+          },
+          {
+            visualType: "hto_blocks",
+            prompt: "In the number 409, what is the value of the highlighted digit 9?",
+            h: 4, t: 0, o: 9, highlightCol: "O",
+            answer: "9 (9 ones)",
+            explain: "9 is in the Ones column, so it stands for 9 ones = 9."
+          },
+          {
+            visualType: "hto_blocks",
+            prompt: "In the number 275, what is the value of the highlighted digit 7?",
+            h: 2, t: 7, o: 5, highlightCol: "T",
+            answer: "70 (7 tens)",
+            explain: "7 is in the Tens column: 7 tens = 70."
+          }
+        ]
+      },
+      {
+        id: "W1L4",
+        week: 1,
+        day: "Thu",
+        code: "W1 · Thu (L4)",
+        icon: "🧁",
+        strand: "2-Step 'Remaining' & Week 1 Check",
+        title: "2-Step 'Remaining' Stories (Q14) + Week 1 Mini-Check",
+        stem: "Start with [17] buns; [5] eaten leaves [12], and [2] more eaten leaves [10] remaining.",
+        vocab: ["remaining", "left over", "difference", "bridge 10", "tens"],
+        sofiaTip: "Circle both actions in the story, then re-test Q6 (248) and Q13 (Difference).",
+        myaTip: "Reinforce 'remaining' = what stays after removal, then re-check Q13.",
+        orlaithTip: "Priority focus! Use the 2-step tray visual so Orlaith-Louise doesn't stop after step 1.",
+        steps: [
+          { label: "Warm-Up", mins: 4, text: "Highlight 17 on the 100-square, hop back 5, then hop back 2 more." },
+          { label: "Core Visual", mins: 8, text: "Cross off items in two stages on the tray visual to find how many remain." },
+          { label: "Practice", mins: 5, text: "Solve two-step 'remaining' problems plus a Week 1 check-up item." },
+          { label: "Prove It", mins: 3, text: "Log Week 1 Thursday ratings and save this lesson to Google Docs." }
+        ],
+        examples: [
+          {
+            visualType: "remaining_tray",
+            prompt: "17 buns on a tray. 5 are eaten, then 2 more are eaten. How many remain?",
+            total: 17, step1: 5, step2: 2, left: 10, itemEmoji: "🧁",
+            answer: "10 buns remaining",
+            explain: "17 − 5 = 12, then 12 − 2 = 10 remaining."
+          },
+          {
+            visualType: "remaining_tray",
+            prompt: "16 strawberries in a bowl. 4 are eaten, then 3 more are eaten. How many remain?",
+            total: 16, step1: 4, step2: 3, left: 9, itemEmoji: "🍓",
+            answer: "9 strawberries remaining",
+            explain: "16 − 4 = 12, then 12 − 3 = 9 remaining."
+          },
+          {
+            visualType: "remaining_tray",
+            prompt: "20 pencils in a pot. 6 are taken, then 4 more are taken. How many remain?",
+            total: 20, step1: 6, step2: 4, left: 10, itemEmoji: "✏️",
+            answer: "10 pencils remaining",
+            explain: "20 − 6 = 14, then 14 − 4 = 10 remaining."
+          },
+          {
+            visualType: "diff_bars",
+            prompt: "Week 1 Re-Check: What is the difference between 18 and 11?",
+            topLabel: "18", topVal: 18, botLabel: "11", botVal: 11,
+            answer: "7",
+            explain: "The gap between 11 and 18 is 7."
+          },
+          {
+            visualType: "hto_blocks",
+            prompt: "Week 1 Re-Check: In 248, what is the value of the digit 4?",
+            h: 2, t: 4, o: 8, highlightCol: "T",
+            answer: "40",
+            explain: "4 is in the Tens column = 40."
+          }
+        ]
+      },
+
+      // ==================== WEEK 2 (MON–THU) ====================
+      {
+        id: "W2L5",
+        week: 2,
+        day: "Mon",
+        code: "W2 · Mon (L5)",
+        icon: "🍕",
+        strand: "Fractions: Halves (1/2) & Quarters (1/4)",
+        title: "Sharing Into 2 Equal Parts (Halves) & 4 Equal Parts (Quarters)",
+        stem: "To find 1/2, share into [2] equal groups. To find 1/4, share into [4] equal groups.",
+        vocab: ["half (1/2)", "quarter (1/4)", "equal parts", "share fairly", "smaller"],
+        sofiaTip: "Emphasise that 1/4 splits into 4 equal groups, so 1/4 is smaller than 1/2.",
+        myaTip: "Use 'half of a half' so Mya derives 1/4 of 12 quickly from 1/2 of 12 = 6.",
+        orlaithTip: "Deal visual counters into 2 boxes first (halves), then 4 boxes (quarters).",
+        steps: [
+          { label: "Warm-Up", mins: 4, text: "Highlight even numbers (2, 4, 6, 8, 10, 12) on the 100-square." },
+          { label: "Core Visual", mins: 8, text: "Compare 2-box Half sharing vs. 4-box Quarter sharing on 12 cubes." },
+          { label: "Practice", mins: 5, text: "Find 1/2 and 1/4 of 12, 8, 16, and 20 using the visual boxes." },
+          { label: "Prove It", mins: 3, text: "Explain why 1/4 of 12 (3) is smaller than 1/2 of 12 (6)." }
+        ],
+        examples: [
+          {
+            visualType: "fraction_boxes",
+            prompt: "Find 1/2 of 12 AND 1/4 of 12 using equal sharing boxes!",
+            whole: 12, halfVal: 6, quarterVal: 3, emoji: "🔵",
+            answer: "1/2 of 12 = 6   |   1/4 of 12 = 3",
+            explain: "12 split into 2 equal groups gives 6; split into 4 equal groups gives 3."
+          },
+          {
+            visualType: "fraction_boxes",
+            prompt: "Find 1/2 of 8 AND 1/4 of 8.",
+            whole: 8, halfVal: 4, quarterVal: 2, emoji: "🍓",
+            answer: "1/2 of 8 = 4   |   1/4 of 8 = 2",
+            explain: "Half of 8 is 4; half of 4 is 2 (one quarter)."
+          },
+          {
+            visualType: "fraction_boxes",
+            prompt: "Find 1/2 of 16 AND 1/4 of 16.",
+            whole: 16, halfVal: 8, quarterVal: 4, emoji: "⭐",
+            answer: "1/2 of 16 = 8   |   1/4 of 16 = 4",
+            explain: "Half of 16 is 8; half of 8 is 4 (one quarter)."
+          },
+          {
+            visualType: "fraction_boxes",
+            prompt: "Find 1/2 of 20 AND 1/4 of 20.",
+            whole: 20, halfVal: 10, quarterVal: 5, emoji: "🟡",
+            answer: "1/2 of 20 = 10   |   1/4 of 20 = 5",
+            explain: "Half of 20 is 10; half of 10 is 5 (one quarter)."
+          }
+        ]
+      },
+      {
+        id: "W2L6",
+        week: 2,
+        day: "Tue",
+        code: "W2 · Tue (L6)",
+        icon: "🍰",
+        strand: "Fractions: Sets & Word Stories (1/2 & 1/4)",
+        title: "Fraction Word Stories & Comparing 1/2 vs 1/4",
+        stem: "The bottom number (denominator) tells us how many equal parts the whole is cut into.",
+        vocab: ["denominator", "numerator", "equal", "one half", "one quarter"],
+        sofiaTip: "Compare the box sizes visually so 1/2 > 1/4 is unmistakable.",
+        myaTip: "Ask Mya how many quarters make one whole (4/4) and one half (2/4).",
+        orlaithTip: "Count the equal boxes in each visual before naming the fraction.",
+        steps: [
+          { label: "Warm-Up", mins: 4, text: "Highlight 4, 8, 12, 16, 20 on the 100-square (numbers that split cleanly into quarters)." },
+          { label: "Core Visual", mins: 8, text: "Solve fraction word stories using 2-box and 4-box sharing models." },
+          { label: "Practice", mins: 5, text: "Work through 4 fraction-of-a-set stories." },
+          { label: "Prove It", mins: 3, text: "Convince me why 1/4 of 12 cupcakes is 3 cupcakes." }
+        ],
+        examples: [
+          {
+            visualType: "fraction_boxes",
+            prompt: "There are 12 cupcakes. 1/4 are chocolate. How many chocolate cupcakes?",
+            whole: 12, halfVal: 6, quarterVal: 3, emoji: "🧁",
+            answer: "3 cupcakes (1/4 of 12 = 3)",
+            explain: "Share 12 into 4 equal boxes: 3 cupcakes in each box."
+          },
+          {
+            visualType: "fraction_boxes",
+            prompt: "20 sweets in a bag. You eat 1/4 of them. How many sweets did you eat?",
+            whole: 20, halfVal: 10, quarterVal: 5, emoji: "🍬",
+            answer: "5 sweets (1/4 of 20 = 5)",
+            explain: "Half of 20 is 10; half of 10 is 5."
+          },
+          {
+            visualType: "fraction_boxes",
+            prompt: "8 apples on a tree. 1/2 fall down. How many fell down?",
+            whole: 8, halfVal: 4, quarterVal: 2, emoji: "🍎",
+            answer: "4 apples (1/2 of 8 = 4)",
+            explain: "Share 8 into 2 equal boxes: 4 apples in each box."
+          },
+          {
+            visualType: "fraction_boxes",
+            prompt: "16 children in P5. 1/4 go to the library. How many go to the library?",
+            whole: 16, halfVal: 8, quarterVal: 4, emoji: "📚",
+            answer: "4 children (1/4 of 16 = 4)",
+            explain: "Half of 16 is 8; half of 8 is 4."
+          }
+        ]
+      },
+      {
+        id: "W2L7",
+        week: 2,
+        day: "Wed",
+        code: "W2 · Wed (L7)",
+        icon: "🕒",
+        strand: "Telling the Time: O'Clock, Half Past & Quarter Past",
+        title: "Reading Analogue Clocks: Minute Hand on 12, 6 & 3 (Fixing Q17)",
+        stem: "Minute hand on 12 = o'clock; on 6 = half past; on 3 = quarter past.",
+        vocab: ["hour hand", "minute hand", "o'clock", "half past", "quarter past"],
+        sofiaTip: "Look at the LONG minute hand first: pointing to 3 means 'quarter past' (15 mins).",
+        myaTip: "Notice how the short hour hand moves slightly past the hour number at quarter past.",
+        orlaithTip: "Use the colour-coded clock hands (short red = hour, long green = minutes).",
+        steps: [
+          { label: "Warm-Up", mins: 4, text: "Highlight 15, 30, 45, 60 on the 100-square (minutes around a clock)." },
+          { label: "Core Visual", mins: 8, text: "Read the interactive analogue clock face for o'clock, half past, and quarter past." },
+          { label: "Practice", mins: 5, text: "Read 5 clock times aloud before clicking Reveal." },
+          { label: "Prove It", mins: 3, text: "Explain the difference between 3 o'clock and quarter past 3." }
+        ],
+        examples: [
+          {
+            visualType: "clock_face",
+            prompt: "Short hour hand is just past 3; long minute hand points to 3. What time is it?",
+            hour: 3, minute: 15,
+            answer: "Quarter past 3 (3:15)",
+            explain: "Long minute hand on 3 = 15 minutes (quarter past) the hour 3."
+          },
+          {
+            visualType: "clock_face",
+            prompt: "Short hour hand is between 7 and 8; long minute hand points to 6. What time is it?",
+            hour: 7, minute: 30,
+            answer: "Half past 7 (7:30)",
+            explain: "Long minute hand on 6 = 30 minutes (half past) 7."
+          },
+          {
+            visualType: "clock_face",
+            prompt: "Short hour hand is just past 9; long minute hand points to 3. What time is it?",
+            hour: 9, minute: 15,
+            answer: "Quarter past 9 (9:15)",
+            explain: "Long minute hand on 3 = quarter past 9."
+          },
+          {
+            visualType: "clock_face",
+            prompt: "Short hour hand points to 5; long minute hand points straight up to 12. What time is it?",
+            hour: 5, minute: 0,
+            answer: "5 o'clock (5:00)",
+            explain: "Long minute hand on 12 = exact o'clock."
+          },
+          {
+            visualType: "clock_face",
+            prompt: "Short hour hand is just past 11; long minute hand points to 3. What time is it?",
+            hour: 11, minute: 15,
+            answer: "Quarter past 11 (11:15)",
+            explain: "Long minute hand on 3 = quarter past 11."
+          }
+        ]
+      },
+      {
+        id: "W2L8",
+        week: 2,
+        day: "Thu",
+        code: "W2 · Thu (L8)",
+        icon: "⏰",
+        strand: "Quarter To Clocks + Week 2 Check",
+        title: "Quarter Past vs. Quarter To + Week 2 Mini-Check (Q16 & Q17)",
+        stem: "Minute hand on 3 = quarter past (:15); minute hand on 9 = quarter to (:45).",
+        vocab: ["quarter past", "quarter to", "half", "quarter", "next hour"],
+        sofiaTip: "Re-test Q16 (1/2 & 1/4 of 12) and Q17 (Quarter past 3) aloud.",
+        myaTip: "Match analogue hands to digital :15, :30, and :45.",
+        orlaithTip: "Check which hour the short hand is approaching for 'quarter to'.",
+        steps: [
+          { label: "Warm-Up", mins: 4, text: "Highlight 15 and 45 on the 100-square; check 15 + 45 = 60 minutes." },
+          { label: "Core Visual", mins: 8, text: "Compare quarter past (:15) and quarter to (:45) on the clock face." },
+          { label: "Practice", mins: 5, text: "Complete Week 2 re-check items for fractions (Q16) and clocks (Q17)." },
+          { label: "Prove It", mins: 3, text: "Log Week 2 Thursday ratings and save this lesson to Google Docs." }
+        ],
+        examples: [
+          {
+            visualType: "clock_face",
+            prompt: "Minute hand points to 9; hour hand is nearly at 4. What time is it?",
+            hour: 3, minute: 45,
+            answer: "Quarter to 4 (3:45)",
+            explain: "15 minutes left until 4 o'clock = quarter to 4."
+          },
+          {
+            visualType: "clock_face",
+            prompt: "Minute hand points to 9; hour hand is nearly at 10. What time is it?",
+            hour: 9, minute: 45,
+            answer: "Quarter to 10 (9:45)",
+            explain: "Minute hand on 9 = quarter to the next hour (10)."
+          },
+          {
+            visualType: "fraction_boxes",
+            prompt: "Week 2 Re-Check: What is 1/2 of 12, and what is 1/4 of 12?",
+            whole: 12, halfVal: 6, quarterVal: 3, emoji: "🔵",
+            answer: "1/2 of 12 = 6   |   1/4 of 12 = 3",
+            explain: "Half of 12 is 6; quarter of 12 is 3."
+          },
+          {
+            visualType: "clock_face",
+            prompt: "Week 2 Re-Check: Hour hand just past 3, minute hand on 3. What time is it?",
+            hour: 3, minute: 15,
+            answer: "Quarter past 3 (3:15)",
+            explain: "Minute hand on 3 = quarter past 3."
+          }
+        ]
+      },
+
+      // ==================== WEEK 3 (MON–THU) ====================
+      {
+        id: "W3L9",
+        week: 3,
+        day: "Mon",
+        code: "W3 · Mon (L9)",
+        icon: "💷",
+        strand: "Money: £1 = 100p & Complements to 100 (Fixing Q19)",
+        title: "Change From £1.00: Bridge to Next Ten, Then 100p!",
+        stem: "£1 = 100p. From [65p], + [5p] reaches 70p, then + [30p] reaches 100p ([35p] change).",
+        vocab: ["pound (£1)", "100 pence", "change", "next ten", "complement to 100"],
+        sofiaTip: "Avoid the '110 trap' (65 + 45 = 110): hop to 70p first (+5p), then count tens to 100p (+30p).",
+        myaTip: "Priority focus! Use the 100-square: press 65, hop to 70 (+5), hop down to 100 (+30).",
+        orlaithTip: "Priority focus! Anchor on £1 = 100p before hopping up from the price.",
+        steps: [
+          { label: "Warm-Up", mins: 4, text: "Press 65 on the 100-square, highlight 70, then highlight 80, 90, 100!" },
+          { label: "Core Visual", mins: 8, text: "Use the 2-hop £1 = 100p Change Track for £1.00 − 65p." },
+          { label: "Practice", mins: 5, text: "Calculate change from £1.00 for 65p, 45p, 72p, 38p, and 85p." },
+          { label: "Prove It", mins: 3, text: "Explain why £1.00 − 65p is 35p (and NOT 45p!)." }
+        ],
+        examples: [
+          {
+            visualType: "hundred_hop",
+            prompt: "A snack costs 65p. You pay with a £1 coin (100p). How much change?",
+            unit: "p", wholeLabel: "£1.00 = 100p", spent: 65, nextTen: 70, hop1: 5, hop2: 30, totalGap: 35,
+            answer: "35p change",
+            explain: "65p + 5p = 70p, then 70p + 30p = 100p. 5p + 30p = 35p!"
+          },
+          {
+            visualType: "hundred_hop",
+            prompt: "A pencil costs 45p. You pay with £1.00 (100p). How much change?",
+            unit: "p", wholeLabel: "£1.00 = 100p", spent: 45, nextTen: 50, hop1: 5, hop2: 50, totalGap: 55,
+            answer: "55p change",
+            explain: "45p + 5p = 50p, then + 50p = 100p → 55p change."
+          },
+          {
+            visualType: "hundred_hop",
+            prompt: "An apple costs 72p. You pay with £1.00 (100p). How much change?",
+            unit: "p", wholeLabel: "£1.00 = 100p", spent: 72, nextTen: 80, hop1: 8, hop2: 20, totalGap: 28,
+            answer: "28p change",
+            explain: "72p + 8p = 80p, then + 20p = 100p → 28p change."
+          },
+          {
+            visualType: "hundred_hop",
+            prompt: "A sticker costs 38p. You pay with £1.00 (100p). How much change?",
+            unit: "p", wholeLabel: "£1.00 = 100p", spent: 38, nextTen: 40, hop1: 2, hop2: 60, totalGap: 62,
+            answer: "62p change",
+            explain: "38p + 2p = 40p, then + 60p = 100p → 62p change."
+          },
+          {
+            visualType: "hundred_hop",
+            prompt: "A juice costs 85p. You pay with £1.00 (100p). How much change?",
+            unit: "p", wholeLabel: "£1.00 = 100p", spent: 85, nextTen: 90, hop1: 5, hop2: 10, totalGap: 15,
+            answer: "15p change",
+            explain: "85p + 5p = 90p, then + 10p = 100p → 15p change."
+          }
+        ]
+      },
+      {
+        id: "W3L10",
+        week: 3,
+        day: "Tue",
+        code: "W3 · Tue (L10)",
+        icon: "📐",
+        strand: "Measurement: 1 Metre = 100 Centimetres (Fixing Q18)",
+        title: "Ribbon Cuts From 1 Metre (100 cm − 35 cm = 65 cm)",
+        stem: "1 metre = 100 cm. From [35 cm], + [5 cm] reaches 40 cm, then + [60 cm] reaches 100 cm ([65 cm]).",
+        vocab: ["1 metre (m)", "100 centimetres (cm)", "cut off", "remaining length", "100-square"],
+        sofiaTip: "Sofia got Q18 right—have her explain the 1 m = 100 cm conversion to Mya and Orlaith-Louise.",
+        myaTip: "Priority focus! Show Mya that 1 m = 100 cm uses the exact same 2-hop complement to 100 as £1 = 100p.",
+        orlaithTip: "Priority focus! Highlight 35 on the 100-square, hop to 40 (+5), then down to 100 (+60).",
+        steps: [
+          { label: "Warm-Up", mins: 4, text: "Highlight 35, 40, and 100 on the 100-square to see the 65 cm gap." },
+          { label: "Core Visual", mins: 8, text: "Use the 1 m = 100 cm Ribbon Cut Track for 100 cm − 35 cm." },
+          { label: "Practice", mins: 5, text: "Solve 4 metre-stick cut-off problems." },
+          { label: "Prove It", mins: 3, text: "Explain how £1 = 100p and 1 m = 100 cm use the exact same maths." }
+        ],
+        examples: [
+          {
+            visualType: "hundred_hop",
+            prompt: "A ribbon is 1 metre (100 cm) long. You cut off 35 cm. How much ribbon is left?",
+            unit: "cm", wholeLabel: "1 metre = 100 cm", spent: 35, nextTen: 40, hop1: 5, hop2: 60, totalGap: 65,
+            answer: "65 cm left",
+            explain: "35 cm + 5 cm = 40 cm, then + 60 cm = 100 cm → 65 cm left!"
+          },
+          {
+            visualType: "hundred_hop",
+            prompt: "A string is 1 metre (100 cm) long. You cut off 25 cm. How much is left?",
+            unit: "cm", wholeLabel: "1 metre = 100 cm", spent: 25, nextTen: 30, hop1: 5, hop2: 70, totalGap: 75,
+            answer: "75 cm left",
+            explain: "25 + 5 = 30, then 30 + 70 = 100 → 75 cm left."
+          },
+          {
+            visualType: "hundred_hop",
+            prompt: "A plank is 1 metre (100 cm) long. You saw off 54 cm. How much is left?",
+            unit: "cm", wholeLabel: "1 metre = 100 cm", spent: 54, nextTen: 60, hop1: 6, hop2: 40, totalGap: 46,
+            answer: "46 cm left",
+            explain: "54 + 6 = 60, then 60 + 40 = 100 → 46 cm left."
+          },
+          {
+            visualType: "hundred_hop",
+            prompt: "A scarf is 1 metre (100 cm) long. 80 cm is striped. How many cm are plain?",
+            unit: "cm", wholeLabel: "1 metre = 100 cm", spent: 80, nextTen: 80, hop1: 0, hop2: 20, totalGap: 20,
+            answer: "20 cm plain",
+            explain: "80 cm + 20 cm = 100 cm (1 metre)."
+          }
+        ]
+      },
+      {
+        id: "W3L11",
+        week: 3,
+        day: "Wed",
+        code: "W3 · Wed (L11)",
+        icon: "🧩",
+        strand: "Mixed Check-Up Clinic (All Weak Areas Combined)",
+        title: "Mixed Clinic: Difference, 1/4, Clocks, 248 & £1 Change",
+        stem: "We check the question words first: difference, quarter, clock hands, HTO, or 100p/100cm!",
+        vocab: ["difference", "quarter", "quarter past", "tens", "change from £1"],
+        sofiaTip: "Mix Q6, Q13, Q16, Q17, and Q19 in random order so Sofia chooses the right strategy.",
+        myaTip: "Mix Q13, Q16, Q17, Q18, and Q19 so Mya switches smoothly between topics.",
+        orlaithTip: "Mix Q4, Q6, Q13, Q16, and Q19 with visual scaffolds ready.",
+        steps: [
+          { label: "Warm-Up", mins: 4, text: "Quick-fire 100-square highlights across all 3 weeks." },
+          { label: "Core Visual", mins: 8, text: "Work through 5 mixed visual cards mirroring every check-up gap." },
+          { label: "Practice", mins: 5, text: "Each girl explains how she knew which strategy to use." },
+          { label: "Prove It", mins: 3, text: "Pick one favourite strategy to teach the rest of the group." }
+        ],
+        examples: [
+          {
+            visualType: "hundred_hop",
+            prompt: "Clinic Q1: A snack costs 65p. You pay with £1.00. How much change?",
+            unit: "p", wholeLabel: "£1.00 = 100p", spent: 65, nextTen: 70, hop1: 5, hop2: 30, totalGap: 35,
+            answer: "35p",
+            explain: "65p + 5p = 70p, + 30p = 100p → 35p."
+          },
+          {
+            visualType: "fraction_boxes",
+            prompt: "Clinic Q2: What is 1/2 of 12, and what is 1/4 of 12?",
+            whole: 12, halfVal: 6, quarterVal: 3, emoji: "🔵",
+            answer: "1/2 = 6  |  1/4 = 3",
+            explain: "2 equal boxes = 6 each; 4 equal boxes = 3 each."
+          },
+          {
+            visualType: "clock_face",
+            prompt: "Clinic Q3: Hour hand just past 3, minute hand on 3. What time is it?",
+            hour: 3, minute: 15,
+            answer: "Quarter past 3 (3:15)",
+            explain: "Minute hand on 3 = quarter past 3."
+          },
+          {
+            visualType: "diff_bars",
+            prompt: "Clinic Q4: What is the difference between 18 and 11?",
+            topLabel: "18", topVal: 18, botLabel: "11", botVal: 11,
+            answer: "7",
+            explain: "18 − 11 = 7."
+          },
+          {
+            visualType: "hto_blocks",
+            prompt: "Clinic Q5: In 248, what is the value of the digit 4?",
+            h: 2, t: 4, o: 8, highlightCol: "T",
+            answer: "40",
+            explain: "4 is in the Tens column = 40."
+          }
+        ]
+      },
+      {
+        id: "W3L12",
+        week: 3,
+        day: "Thu",
+        code: "W3 · Thu (L12)",
+        icon: "🌟",
+        strand: "Final 3-Week Celebration & Check-Up Re-Test",
+        title: "Grand Celebration & December Check-Up Mastery Showcase",
+        stem: "We mastered Difference, Bridging 10, 3-Digit HTO, Halves & Quarters, Clocks, and £1 / 1 m!",
+        vocab: ["mastery", "fluent", "strategy", "explain", "celebrate"],
+        sofiaTip: "Celebrate Sofia's jump from 15/20 and log her final ratings.",
+        myaTip: "Celebrate Mya's jump from 15/20 and log her final ratings.",
+        orlaithTip: "Celebrate Orlaith-Louise's jump from 10/20 and log her final ratings.",
+        steps: [
+          { label: "Warm-Up", mins: 4, text: "Highlight favourite number patterns on the 100-square." },
+          { label: "Core Visual", mins: 8, text: "Final mastery showcase across all 5 core visual models." },
+          { label: "Practice", mins: 5, text: "Each girl solves and explains two showcase problems aloud." },
+          { label: "Prove It", mins: 3, text: "Save final 12-session progress report to your Google Doc." }
+        ],
+        examples: [
+          {
+            visualType: "hundred_hop",
+            prompt: "Final Showcase 1: 1 metre (100 cm) ribbon, 35 cm cut off. How much left?",
+            unit: "cm", wholeLabel: "1 metre = 100 cm", spent: 35, nextTen: 40, hop1: 5, hop2: 60, totalGap: 65,
+            answer: "65 cm",
+            explain: "35 + 5 = 40, + 60 = 100 → 65 cm."
+          },
+          {
+            visualType: "hundred_hop",
+            prompt: "Final Showcase 2: 65p snack paid with £1.00. How much change?",
+            unit: "p", wholeLabel: "£1.00 = 100p", spent: 65, nextTen: 70, hop1: 5, hop2: 30, totalGap: 35,
+            answer: "35p",
+            explain: "65p + 35p = 100p (£1.00)."
+          },
+          {
+            visualType: "fraction_boxes",
+            prompt: "Final Showcase 3: Find 1/2 of 12 and 1/4 of 12.",
+            whole: 12, halfVal: 6, quarterVal: 3, emoji: "⭐",
+            answer: "1/2 = 6  |  1/4 = 3",
+            explain: "Half = 6; Quarter = 3."
+          },
+          {
+            visualType: "clock_face",
+            prompt: "Final Showcase 4: Short hand just past 3, long hand on 3. What time is it?",
+            hour: 3, minute: 15,
+            answer: "Quarter past 3 (3:15)",
+            explain: "Quarter past 3!"
+          }
+        ]
+      }
+    ];
+
+    const PUPIL_META = [
+      {
+        key: "sofia",
+        name: "Sofia Cacace",
+        baseline: "15/20",
+        badgeCls: "bg-amber-300 text-slate-950",
+        headerCls: "bg-amber-50 border-amber-200",
+        chips: [
+          "Identified 4 in 248 as 40 (4 tens)",
+          "Used bar model gap to find Difference",
+          "Shared into 2 & 4 boxes for 1/2 and 1/4",
+          "Read minute hand on 3 as Quarter Past",
+          "Hopped to next ten for £1 change (35p)"
+        ]
+      },
+      {
+        key: "mya",
+        name: "Mya Neeson-Henry",
+        baseline: "15/20",
+        badgeCls: "bg-[#14532d] text-white",
+        headerCls: "bg-[#f0fdf4] border-[#86efac]",
+        chips: [
+          "Explained Difference bar gap clearly",
+          "Derived 1/4 as half of 1/2 quickly",
+          "Read analogue clocks accurately",
+          "Converted 1 m = 100 cm & £1 = 100p",
+          "Avoided 110 trap on complements to 100"
+        ]
+      },
+      {
+        key: "orlaith",
+        name: "Orlaith-Louise Finlay",
+        baseline: "10/20",
+        badgeCls: "bg-sky-700 text-white",
+        headerCls: "bg-sky-50 border-sky-200",
+        chips: [
+          "Bridged through 10 (15 − 5 = 10, − 1 = 9)",
+          "Named 4 in 248 as 40 using HTO columns",
+          "Completed both steps on Remaining stories",
+          "Shared cubes into 4 equal boxes for 1/4",
+          "Used 100-square hops for £1 / 1 m problems"
+        ]
+      },
+      {
+        key: "james",
+        name: "James",
+        baseline: "Catch-Up",
+        badgeCls: "bg-violet-700 text-white",
+        headerCls: "bg-violet-50 border-violet-200",
+        chips: [
+          "Returned from absence — quick visual recap given",
+          "Used 100-square / visual model confidently",
+          "Bridged through 10 with guided support",
+          "Identified 1/2 & 1/4 equal sharing boxes",
+          "Completed £1 = 100p / 1 m = 100 cm two-hop track"
+        ]
+      }
+    ];
+
+    // ==================== STATE ====================
+    let state = {
+      activeLessonIdx: 0,
+      exampleIdx: 0,
+      revealed: false,
+      records: {},
+      // 100-Square interactive highlights: { [1..100]: 'amber' | 'green' | 'blue' | 'rose' }
+      hsHighlights: {},
+      hsActiveBrush: "amber",
+      hsHideMode: false,
+      hsHiddenNums: [],
+      // Timer
+      timerStepIdx: 0,
+      timerSeconds: 240,
+      timerRunning: false,
+      timerInterval: null,
+      // Whiteboard Overlay on Main Stage
+      wbEnabled: false,
+      wbMode: "pen", // "pen" | "marker" | "eraser"
+      wbColor: "#dc2626",
+      wbGrid: false,
+      wbDrawing: false,
+      // Mini Whiteboard Jotting Pad
+      miniWbColor: "#14532d",
+      miniWbDrawing: false
+    };
+
+    const PLENARY_POOLS = [
+      { id: "all", label: "All Spiral Topics (Mix)" },
+      { id: "prev_core", label: "Bonds to 20 & Place Value" },
+      { id: "vocab_bridge", label: "Difference, Remaining & Bridging" },
+      { id: "ftm", label: "Fractions, Clocks & £1 / 1 m" }
+    ];
+
+    const PLENARY_BANK = [
+      // Previous Core Skills (Bonds to 20, Decade Boundaries, Non-Standard Partitioning, Odd/Even, Equal Groups)
+      {
+        id: "pl_1",
+        pool: "prev_core",
+        topic: "Bonds to 20",
+        subskill: "Previous Core Skill · Complement to 20",
+        prompt: "You have 14 counters. How many more make 20?",
+        equation: "14 + [ ? ] = 20",
+        hint: "4 + 6 = 10, so 14 + 6 = 20!",
+        answer: "6",
+        explain: "14 needs 6 more to reach 20."
+      },
+      {
+        id: "pl_2",
+        pool: "prev_core",
+        topic: "Bonds to 20",
+        subskill: "Previous Core Skill · Reversed Equals",
+        prompt: "What number goes in the box so both sides equal 20?",
+        equation: "20 = 13 + [ ? ]",
+        hint: "Start at 13 and hop up to 20.",
+        answer: "7",
+        explain: "13 + 7 = 20."
+      },
+      {
+        id: "pl_3",
+        pool: "prev_core",
+        topic: "Decade Boundaries",
+        subskill: "Previous Core Skill · 1 Less Across a Ten",
+        prompt: "Count back 1 from 40. What number comes right before 40?",
+        equation: "40 − 1 = [ ? ]",
+        hint: "Drop into the 30s decade (check the 100-square!).",
+        answer: "39",
+        explain: "1 less than 40 is 39."
+      },
+      {
+        id: "pl_4",
+        pool: "prev_core",
+        topic: "Decade Boundaries",
+        subskill: "Previous Core Skill · 1 Less Across a Ten",
+        prompt: "What number is 1 less than 60?",
+        equation: "60 − 1 = [ ? ]",
+        hint: "1 step before 60 lands in the 50s.",
+        answer: "59",
+        explain: "60 − 1 = 59."
+      },
+      {
+        id: "pl_5",
+        pool: "prev_core",
+        topic: "Flexible Partitioning",
+        subskill: "Previous Core Skill · Non-Standard Partitioning",
+        prompt: "64 can be split into 50 and how many more?",
+        equation: "64 = 50 + [ ? ]",
+        hint: "Trade 1 ten into 10 ones: 50 + 10 + 4.",
+        answer: "14",
+        explain: "50 + 14 = 64."
+      },
+      {
+        id: "pl_6",
+        pool: "prev_core",
+        topic: "10 More / 10 Less",
+        subskill: "Previous Core Skill · Mental +10 / +20",
+        prompt: "What is 10 more than 43? (Bonus: What is 36 + 20?)",
+        equation: "43 + 10 = [ ? ]   |   36 + 20 = [ ? ]",
+        hint: "Only the tens digit goes up!",
+        answer: "53   |   56",
+        explain: "43 + 10 = 53, and 36 + 20 = 56."
+      },
+      {
+        id: "pl_7",
+        pool: "prev_core",
+        topic: "Tens & Ones",
+        subskill: "Previous Core Skill · Building Numbers",
+        prompt: "Make the number that has 5 tens and 2 ones.",
+        equation: "5 tens + 2 ones = [ ? ]",
+        hint: "5 tens = 50, plus 2 ones.",
+        answer: "52",
+        explain: "50 + 2 = 52 (not 25!)."
+      },
+      {
+        id: "pl_8",
+        pool: "prev_core",
+        topic: "Odd & Even",
+        subskill: "Previous Core Skill · Pairs Check",
+        prompt: "Is 8 an odd or even number? How do you know?",
+        equation: "8  →  Odd or Even?",
+        hint: "Can 8 be shared into 2 equal groups with none left over?",
+        answer: "Even",
+        explain: "8 splits into two equal groups of 4 (4 pairs), so 8 is even."
+      },
+      {
+        id: "pl_9",
+        pool: "prev_core",
+        topic: "Equal Groups",
+        subskill: "Previous Core Skill · Skip-Counting in 5s",
+        prompt: "4 bags each have 5 apples. Skip-count in 5s—how many altogether?",
+        equation: "4 × 5 = [ ? ]",
+        hint: "5, 10, 15, 20!",
+        answer: "20",
+        explain: "4 groups of 5 = 20 apples."
+      },
+
+      // Bridging, Difference, Remaining & 3-Digit HTO
+      {
+        id: "pl_10",
+        pool: "vocab_bridge",
+        topic: "Vocabulary: 'Difference'",
+        subskill: "Target Refresh · Comparison Gap",
+        prompt: "What is the difference between 18 and 11?",
+        equation: "Difference between 18 and 11 = [ ? ]",
+        hint: "Find the gap from 11 up to 18.",
+        answer: "7",
+        explain: "18 − 11 = 7."
+      },
+      {
+        id: "pl_11",
+        pool: "vocab_bridge",
+        topic: "Bridging Through 10",
+        subskill: "Target Refresh · Jump Back to 10 First",
+        prompt: "Work out 15 − 6 by jumping back to 10 first.",
+        equation: "15 − 6 = [ ? ]",
+        hint: "15 − 5 = 10, then 10 − 1 = ?",
+        answer: "9",
+        explain: "15 − 5 = 10, then 10 − 1 = 9."
+      },
+      {
+        id: "pl_12",
+        pool: "vocab_bridge",
+        topic: "Bridging Through 10",
+        subskill: "Target Refresh · Bridge Over 10",
+        prompt: "Start at 9 and add 6. Bridge through 10!",
+        equation: "9 + 6 = [ ? ]",
+        hint: "9 + 1 = 10, then add 5 more.",
+        answer: "15",
+        explain: "9 + 1 = 10, 10 + 5 = 15."
+      },
+      {
+        id: "pl_13",
+        pool: "vocab_bridge",
+        topic: "3-Digit Place Value",
+        subskill: "Target Refresh · Hundreds, Tens & Ones",
+        prompt: "In the number 248, what is the value of the digit 4?",
+        equation: "248  →  4 = [ ? ]",
+        hint: "Check which column (H | T | O) the 4 sits in.",
+        answer: "40 (4 tens)",
+        explain: "4 sits in the Tens column, so its value is 40."
+      },
+      {
+        id: "pl_14",
+        pool: "vocab_bridge",
+        topic: "2-Step 'Remaining'",
+        subskill: "Target Refresh · Two-Step Subtraction",
+        prompt: "17 buns on a tray. 5 are eaten and 2 more are eaten. How many remain?",
+        equation: "17 − 5 − 2 = [ ? ]",
+        hint: "17 − 5 = 12, then take away 2 more.",
+        answer: "10",
+        explain: "17 − 5 = 12, then 12 − 2 = 10 buns remaining."
+      },
+
+      // Fractions, Clocks, £1 = 100p & 1 m = 100 cm
+      {
+        id: "pl_15",
+        pool: "ftm",
+        topic: "Halves & Quarters",
+        subskill: "Target Refresh · Equal Sharing Boxes",
+        prompt: "What is 1/2 of 12, and what is 1/4 of 12?",
+        equation: "1/2 of 12 = [ ? ]   |   1/4 of 12 = [ ? ]",
+        hint: "Half of 12 is 6; a quarter is half of 6!",
+        answer: "1/2 = 6   |   1/4 = 3",
+        explain: "12 split into 2 equal groups = 6; split into 4 equal groups = 3."
+      },
+      {
+        id: "pl_16",
+        pool: "ftm",
+        topic: "Telling the Time",
+        subskill: "Target Refresh · Analogue Clock Hands",
+        prompt: "Short hour hand is just past 3; long minute hand points to 3. What time is it?",
+        equation: "Hour hand past 3 · Minute hand on 3 = [ ? ]",
+        hint: "Minute hand on 3 = 15 minutes past the hour.",
+        answer: "Quarter past 3 (3:15)",
+        explain: "Minute hand pointing to 3 means quarter past 3."
+      },
+      {
+        id: "pl_17",
+        pool: "ftm",
+        topic: "Money (£1 = 100p)",
+        subskill: "Target Refresh · Change From £1.00",
+        prompt: "A snack costs 65p. You pay with £1.00 (100p). How much change?",
+        equation: "£1.00 − 65p = [ ? ]p",
+        hint: "65p + 5p = 70p, then + 30p = 100p!",
+        answer: "35p",
+        explain: "65p + 35p = 100p (£1.00)."
+      },
+      {
+        id: "pl_18",
+        pool: "ftm",
+        topic: "Length (1 m = 100 cm)",
+        subskill: "Target Refresh · Ribbon Cut From 1 Metre",
+        prompt: "A ribbon is 1 metre (100 cm) long. You cut off 35 cm. How much is left?",
+        equation: "100 cm − 35 cm = [ ? ] cm",
+        hint: "35 + 5 = 40, then 40 + 60 = 100!",
+        answer: "65 cm",
+        explain: "100 cm − 35 cm = 65 cm left."
+      }
+    ];
+
+    let plenaryState = {
+      activePool: "all",
+      currentQuestion: PLENARY_BANK[0],
+      revealed: false,
+      firedCount: 1,
+      recentIds: ["pl_1"],
+      scores: {
+        sofia: { correct: 0, total: 0, last: null },
+        mya: { correct: 0, total: 0, last: null },
+        orlaith: { correct: 0, total: 0, last: null },
+        james: { correct: 0, total: 0, last: null }
+      }
+    };
+
+    function setPlenaryPool(poolId) {
+      plenaryState.activePool = poolId;
+      fireRandomPlenaryQuestion();
+    }
+
+    function fireRandomPlenaryQuestion() {
+      const candidates = plenaryState.activePool === "all"
+        ? PLENARY_BANK
+        : PLENARY_BANK.filter(q => q.pool === plenaryState.activePool);
+
+      const unvisited = candidates.filter(q => !plenaryState.recentIds.includes(q.id));
+      const pickFrom = unvisited.length > 0 ? unvisited : candidates;
+      const chosen = pickFrom[Math.floor(Math.random() * pickFrom.length)] || PLENARY_BANK[0];
+
+      plenaryState.currentQuestion = chosen;
+      plenaryState.revealed = false;
+      plenaryState.firedCount += 1;
+      plenaryState.recentIds.push(chosen.id);
+      if (plenaryState.recentIds.length > Math.max(4, candidates.length - 1)) {
+        plenaryState.recentIds.shift();
+      }
+      ["sofia", "mya", "orlaith", "james"].forEach(k => {
+        plenaryState.scores[k].last = null;
+      });
+      saveRecords();
+      renderPlenarySection();
+    }
+
+    function togglePlenaryReveal() {
+      plenaryState.revealed = !plenaryState.revealed;
+      renderPlenarySection();
+    }
+
+    function markPlenaryPupil(pupilKey, isCorrect) {
+      const s = plenaryState.scores[pupilKey];
+      if (s.last === null) {
+        s.total += 1;
+        if (isCorrect) s.correct += 1;
+      } else if (s.last === "correct" && !isCorrect) {
+        s.correct = Math.max(0, s.correct - 1);
+      } else if (s.last === "incorrect" && isCorrect) {
+        s.correct += 1;
+      }
+      s.last = isCorrect ? "correct" : "incorrect";
+      saveRecords();
+      renderPlenarySection();
+    }
+
+    function renderPlenarySection() {
+      const q = plenaryState.currentQuestion;
+      document.getElementById("plenaryTopicBadge").textContent = q.topic;
+      document.getElementById("plenarySubskillText").textContent = q.subskill;
+      document.getElementById("plenaryPromptText").textContent = q.prompt;
+      document.getElementById("plenaryCounterLabel").textContent = `Questions fired this session: ${plenaryState.firedCount}`;
+
+      document.getElementById("plenaryPoolFilterRow").innerHTML = PLENARY_POOLS.map(p => {
+        const active = p.id === plenaryState.activePool;
+        return `
+          <button
+            type="button"
+            onclick="setPlenaryPool('${p.id}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 transition ${
+              active
+                ? "bg-[#14532d] border-[#14532d] text-white"
+                : "bg-[#f4f7f4] hover:bg-[#f0fdf4] border-[#bbf7d0] text-slate-800"
+            }"
+          >
+            ${p.label}
+          </button>
+        `;
+      }).join("");
+
+      const shownEquation = plenaryState.revealed
+        ? q.equation.replace("[ ? ]", `[ ${q.answer} ]`)
+        : q.equation;
+
+      document.getElementById("plenaryVisualBox").innerHTML = `
+        <div class="w-full max-w-lg bg-white border-4 border-[#14532d] rounded-3xl p-4 text-center space-y-2">
+          <div class="font-display text-2xl sm:text-4xl font-bold text-slate-900">
+            ${shownEquation}
+          </div>
+          <div class="text-xs font-bold text-amber-900 bg-amber-50 border border-amber-300 rounded-xl px-3 py-1 inline-block">
+            💡 Scaffold Cue: ${q.hint}
+          </div>
+        </div>
+      `;
+
+      const revBtn = document.getElementById("plenaryRevealBtn");
+      if (plenaryState.revealed) {
+        revBtn.className = "px-4 py-2.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-900 text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5";
+        revBtn.innerHTML = "<span>🙈</span><span>Hide Answer</span>";
+        document.getElementById("plenaryAnswerBox").innerHTML = `
+          <div class="p-3.5 rounded-2xl bg-[#dcfce7] border-2 border-[#14532d] flex flex-wrap items-center justify-between gap-2 animate-reveal">
+            <div>
+              <span class="font-display text-lg sm:text-xl font-bold text-[#14532d]">Answer: ${q.answer}</span>
+              <p class="text-xs font-semibold text-slate-800">${q.explain}</p>
+            </div>
+            <button
+              type="button"
+              onclick="fireRandomPlenaryQuestion()"
+              class="px-3.5 py-1.5 rounded-xl bg-amber-300 hover:bg-amber-200 border border-amber-500 text-slate-950 text-xs font-extrabold"
+            >
+              Next Random 🎲
+            </button>
+          </div>
+        `;
+      } else {
+        revBtn.className = "px-4 py-2.5 rounded-2xl bg-[#14532d] hover:bg-[#166534] text-white text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5";
+        revBtn.innerHTML = "<span>👁️</span><span>Reveal Answer</span>";
+        document.getElementById("plenaryAnswerBox").innerHTML = `
+          <div class="p-3 rounded-2xl bg-slate-100 border-2 border-dashed border-slate-400 flex items-center justify-between gap-2">
+            <span class="font-display text-base font-bold text-slate-500">Answer: ? (Hidden)</span>
+            <span class="text-xs font-semibold text-slate-600">Fire at each child before revealing!</span>
+          </div>
+        `;
+      }
+
+      document.getElementById("plenaryPupilCheckRows").innerHTML = PUPIL_META.map(p => {
+        const sc = plenaryState.scores[p.key];
+        const corActive = sc.last === "correct"
+          ? "bg-[#14532d] text-white border-[#14532d]"
+          : "bg-white hover:bg-[#f0fdf4] text-[#14532d] border-[#86efac]";
+        const incActive = sc.last === "incorrect"
+          ? "bg-rose-600 text-white border-rose-600"
+          : "bg-white hover:bg-rose-50 text-rose-700 border-rose-300";
+
+        return `
+          <div class="p-2.5 rounded-2xl bg-white border border-[#bbf7d0] flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold text-slate-900">${p.name}</div>
+              <div class="text-[11px] font-bold text-[#14532d]">Plenary: ${sc.correct}/${sc.total}</div>
+            </div>
+            <div class="flex items-center gap-1">
+              <button
+                type="button"
+                onclick="markPlenaryPupil('${p.key}', true)"
+                class="px-2.5 py-1 rounded-xl border-2 text-xs font-extrabold transition ${corActive}"
+                title="Mark correct"
+              >
+                ✓
+              </button>
+              <button
+                type="button"
+                onclick="markPlenaryPupil('${p.key}', false)"
+                class="px-2.5 py-1 rounded-xl border-2 text-xs font-extrabold transition ${incActive}"
+                title="Mark needs refresh"
+              >
+                ✗
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function copyPlenarySummary() {
+      const lines = [
+        `P5 PLENARY RANDOM SPIRAL REFRESH LOG (${new Date().toLocaleDateString("en-GB")})`,
+        `Questions Fired: ${plenaryState.firedCount}`,
+        "-------------------------------------------------------------------------"
+      ];
+      PUPIL_META.forEach(p => {
+        const sc = plenaryState.scores[p.key];
+        lines.push(`• ${p.name}: ${sc.correct}/${sc.total} correct`);
+      });
+      copyTextAndOpenDoc(lines.join("\n"), "Plenary refresh tally copied to clipboard!", false);
+    }
+
+    function initRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.records) state.records = parsed.records;
+          if (typeof parsed.activeLessonIdx === "number" && parsed.activeLessonIdx < LESSONS.length) {
+            state.activeLessonIdx = parsed.activeLessonIdx;
+          }
+          if (parsed && parsed.plenary) {
+            if (typeof parsed.plenary.firedCount === "number") plenaryState.firedCount = parsed.plenary.firedCount;
+            if (parsed.plenary.activePool) plenaryState.activePool = parsed.plenary.activePool;
+            if (parsed.plenary.scores) {
+              ["sofia", "mya", "orlaith", "james"].forEach(k => {
+                if (parsed.plenary.scores[k]) {
+                  plenaryState.scores[k] = {
+                    correct: Number(parsed.plenary.scores[k].correct) || 0,
+                    total: Number(parsed.plenary.scores[k].total) || 0,
+                    last: parsed.plenary.scores[k].last || null
+                  };
+                }
+              });
+            }
+          }
+        }
+      } catch (e) {}
+
+      LESSONS.forEach(l => {
+        if (!state.records[l.id]) {
+          state.records[l.id] = {
+            sofia: { status: "Present", effort: null, progress: null, note: "" },
+            mya: { status: "Present", effort: null, progress: null, note: "" },
+            orlaith: { status: "Present", effort: null, progress: null, note: "" },
+            james: { status: "Present", effort: null, progress: null, note: "" }
+          };
+        } else {
+          ["sofia", "mya", "orlaith", "james"].forEach(k => {
+            if (!state.records[l.id][k]) {
+              state.records[l.id][k] = { status: "Present", effort: null, progress: null, note: "" };
+            }
+            if (!state.records[l.id][k].status) {
+              state.records[l.id][k].status = "Present";
+            }
+          });
+        }
+      });
+    }
+
+    function saveRecords() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          activeLessonIdx: state.activeLessonIdx,
+          records: state.records,
+          plenary: {
+            activePool: plenaryState.activePool,
+            firedCount: plenaryState.firedCount,
+            scores: plenaryState.scores
+          }
+        }));
+      } catch (e) {}
+    }
+
+    function exportHubJson() {
+      const payload = {
+        hub: "P5 3-Week Targeted Maths Teaching Hub",
+        pupils: ["Sofia Cacace", "Mya Neeson-Henry", "Orlaith-Louise Finlay", "James"],
+        exportedAt: new Date().toISOString(),
+        activeLessonIdx: state.activeLessonIdx,
+        records: state.records,
+        plenary: {
+          activePool: plenaryState.activePool,
+          firedCount: plenaryState.firedCount,
+          scores: plenaryState.scores
+        }
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `P5_Maths_Hub_Sofia_Mya_Orlaith_James_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("JSON backup file downloaded!");
+    }
+
+    function importHubJson(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && parsed.records) {
+            state.records = { ...state.records, ...parsed.records };
+            if (typeof parsed.activeLessonIdx === "number" && parsed.activeLessonIdx < LESSONS.length) {
+              state.activeLessonIdx = parsed.activeLessonIdx;
+            }
+            if (parsed.plenary) {
+              if (typeof parsed.plenary.firedCount === "number") plenaryState.firedCount = parsed.plenary.firedCount;
+              if (parsed.plenary.activePool) plenaryState.activePool = parsed.plenary.activePool;
+              if (parsed.plenary.scores) {
+                ["sofia", "mya", "orlaith", "james"].forEach(k => {
+                  if (parsed.plenary.scores[k]) {
+                    plenaryState.scores[k] = {
+                      correct: Number(parsed.plenary.scores[k].correct) || 0,
+                      total: Number(parsed.plenary.scores[k].total) || 0,
+                      last: parsed.plenary.scores[k].last || null
+                    };
+                  }
+                });
+              }
+            }
+            initRecords();
+            saveRecords();
+            renderAll();
+            renderPlenarySection();
+            showToast("Progress & plenary scores restored from JSON!");
+          } else {
+            showToast("Invalid JSON backup file.");
+          }
+        } catch (err) {
+          showToast("Could not read JSON file.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    // ==================== NAVIGATION & LESSON RENDERING ====================
+    function selectLesson(idx) {
+      state.activeLessonIdx = idx;
+      state.exampleIdx = 0;
+      state.revealed = false;
+      selectTimerStep(0, false);
+      renderAll();
+      saveRecords();
+    }
+
+    function selectWeek(weekNum) {
+      const idx = LESSONS.findIndex(l => l.week === weekNum);
+      if (idx !== -1) selectLesson(idx);
+    }
+
+    function stepVisualExample(delta) {
+      const lesson = LESSONS[state.activeLessonIdx];
+      const total = lesson.examples.length;
+      state.exampleIdx = (state.exampleIdx + delta + total) % total;
+      state.revealed = false;
+      renderVisualStage();
+    }
+
+    function toggleStageReveal() {
+      state.revealed = !state.revealed;
+      renderVisualStage();
+    }
+
+    function renderAll() {
+      renderWeekTabs();
+      renderDayTabs();
+      renderLessonInfo();
+      renderStepTimerChips();
+      renderVisualStage();
+      renderHundredSquare();
+      renderPupilTrackerCards();
+    }
+
+    function isLessonLogged(lessonId) {
+      const r = state.records[lessonId];
+      if (!r) return false;
+      return ["sofia", "mya", "orlaith", "james"].some(
+        k => r[k].effort || r[k].progress || r[k].note.trim() || r[k].status === "Absent"
+      );
+    }
+
+    function renderWeekTabs() {
+      const curWeek = LESSONS[state.activeLessonIdx].week;
+      document.getElementById("weekTabsRow").innerHTML = WEEKS.map(w => {
+        const active = w.num === curWeek;
+        const wLessons = LESSONS.filter(l => l.week === w.num);
+        const done = wLessons.filter(l => isLessonLogged(l.id)).length;
+        return `
+          <button
+            type="button"
+            onclick="selectWeek(${w.num})"
+            class="text-left p-3 rounded-2xl border-2 transition flex flex-col justify-between ${
+              active
+                ? "bg-[#14532d] border-[#14532d] text-white"
+                : "bg-[#f4f7f4] hover:bg-[#f0fdf4] border-[#bbf7d0] text-slate-900"
+            }"
+          >
+            <div class="flex items-center justify-between gap-2 w-full">
+              <span class="text-xs sm:text-sm font-extrabold leading-tight">${w.title}</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold shrink-0 ${
+                active ? "bg-amber-300 text-slate-950" : "bg-white border border-[#86efac] text-[#14532d]"
+              }">${done}/4</span>
+            </div>
+            <span class="text-[11px] mt-1 ${active ? "text-[#dcfce7]" : "text-slate-600"}">${w.subtitle}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderDayTabs() {
+      const curLesson = LESSONS[state.activeLessonIdx];
+      const wLessons = LESSONS.filter(l => l.week === curLesson.week);
+      document.getElementById("dayTabsRow").innerHTML = wLessons.map(l => {
+        const gIdx = LESSONS.findIndex(x => x.id === l.id);
+        const active = gIdx === state.activeLessonIdx;
+        const logged = isLessonLogged(l.id);
+        return `
+          <button
+            type="button"
+            onclick="selectLesson(${gIdx})"
+            class="py-2 px-2 rounded-2xl border-2 text-center transition flex flex-col items-center justify-center ${
+              active
+                ? "border-[#14532d] bg-[#f0fdf4] text-[#14532d]"
+                : "border-slate-200 bg-white hover:bg-[#f4f7f4] text-slate-700"
+            }"
+          >
+            <div class="flex items-center gap-1">
+              <span class="text-base">${l.icon}</span>
+              <span class="text-xs sm:text-sm font-extrabold">${l.day}</span>
+              <span class="w-2 h-2 rounded-full ${logged ? "bg-[#166534]" : "bg-slate-300"}"></span>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-500">Lesson ${l.id.split("L")[1]}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderLessonInfo() {
+      const l = LESSONS[state.activeLessonIdx];
+      document.getElementById("lessonIconBox").textContent = l.icon;
+      document.getElementById("lessonCodeBadge").textContent = l.code;
+      document.getElementById("lessonStrandBadge").textContent = l.strand;
+      document.getElementById("lessonTitleText").textContent = l.title;
+      document.getElementById("stemSentenceDisplay").textContent = `"${l.stem}"`;
+      document.getElementById("sofiaTipText").textContent = l.sofiaTip;
+      document.getElementById("myaTipText").textContent = l.myaTip;
+      document.getElementById("orlaithTipText").textContent = l.orlaithTip;
+      document.getElementById("jamesTipText").textContent =
+        l.jamesTip || "If returning after an absence, anchor first with the visual model & 100-square before independent questions.";
+      document.getElementById("trackerLessonHeader").textContent = `${l.code} — ${l.title}`;
+
+      document.getElementById("vocabTagsRow").innerHTML = l.vocab.map(v => `
+        <span class="px-2 py-0.5 rounded-lg bg-white border border-[#86efac] text-[11px] font-extrabold text-[#14532d]">${v}</span>
+      `).join("");
+    }
+
+    function renderStepTimerChips() {
+      const l = LESSONS[state.activeLessonIdx];
+      document.getElementById("stepTimerChipsRow").innerHTML = l.steps.map((s, idx) => {
+        const active = idx === state.timerStepIdx;
+        return `
+          <button
+            type="button"
+            onclick="selectTimerStep(${idx}, true)"
+            title="${s.text}"
+            class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition ${
+              active
+                ? "bg-[#14532d] border-[#14532d] text-white"
+                : "bg-[#f4f7f4] hover:bg-[#dcfce7] border-[#bbf7d0] text-slate-800"
+            }"
+          >
+            ${idx + 1}. ${s.label} (${s.mins}m)
+          </button>
+        `;
+      }).join("");
+    }
+
+    // ==================== VISUAL QUESTION STAGE RENDERERS ====================
+    function getPhaseExamplePool(lesson, stepIdx) {
+      const all = lesson.examples || [];
+      if (all.length <= 2) return all;
+      // Split examples cleanly so Core Visual uses the first 2 guided models
+      // and Independent Practice uses the remaining fresh problems (never repeating Core Visual!)
+      if (stepIdx === 1) return all.slice(0, 2);
+      if (stepIdx === 2) return all.slice(2);
+      return all;
+    }
+
+    function renderVisualTypeMarkup(ex) {
+      if (ex.visualType === "diff_bars") return renderDiffBarsVisual(ex);
+      if (ex.visualType === "bridge10") return renderBridge10Visual(ex);
+      if (ex.visualType === "hto_blocks") return renderHtoBlocksVisual(ex);
+      if (ex.visualType === "remaining_tray") return renderRemainingTrayVisual(ex);
+      if (ex.visualType === "fraction_boxes") return renderFractionBoxesVisual(ex);
+      if (ex.visualType === "clock_face") return renderClockFaceVisual(ex);
+      if (ex.visualType === "hundred_hop") return renderHundredHopVisual(ex);
+      return "";
+    }
+
+    function renderVisualStage() {
+      const l = LESSONS[state.activeLessonIdx];
+      const stepIdx = state.timerStepIdx;
+      const step = l.steps[stepIdx];
+      const pool = getPhaseExamplePool(l, stepIdx);
+      const total = pool.length || 1;
+      const ex = pool[state.exampleIdx % total];
+
+      const navRow = document.getElementById("stageNavControlsRow");
+      const revealBtn = document.getElementById("revealBtn");
+      const revealIcon = document.getElementById("revealBtnIcon");
+      const revealText = document.getElementById("revealBtnText");
+
+      // Phase-specific top navigation bar
+      if (stepIdx === 0) {
+        navRow.innerHTML = `
+          <span class="px-3 py-1 rounded-xl bg-amber-300 border border-amber-500 text-slate-950 font-display text-xs sm:text-sm font-bold">
+            ⚡ Phase 1 · Warm-Up (4m)
+          </span>
+          <button
+            type="button"
+            onclick="selectTimerStep(1, false)"
+            class="px-3 py-1 rounded-xl bg-[#14532d] hover:bg-[#166534] text-white text-xs font-extrabold"
+          >
+            Go to 2. Core Visual →
+          </button>
+        `;
+      } else if (stepIdx === 1) {
+        navRow.innerHTML = `
+          <span class="px-3 py-1 rounded-xl bg-[#14532d] text-white font-display text-xs sm:text-sm font-bold">
+            🎯 Phase 2 · Guided Model ${(state.exampleIdx % total) + 1} of ${total}
+          </span>
+          <button
+            type="button"
+            onclick="stepVisualExample(-1)"
+            class="px-2.5 py-1 rounded-xl bg-[#f4f7f4] hover:bg-[#dcfce7] border border-[#86efac] text-[#14532d] text-xs font-extrabold"
+          >
+            ← Prev
+          </button>
+          <button
+            type="button"
+            onclick="stepVisualExample(1)"
+            class="px-3 py-1 rounded-xl bg-amber-300 hover:bg-amber-200 border border-amber-500 text-slate-950 text-xs font-extrabold"
+          >
+            Next Model →
+          </button>
+        `;
+      } else if (stepIdx === 2) {
+        navRow.innerHTML = `
+          <span class="px-3 py-1 rounded-xl bg-sky-700 text-white font-display text-xs sm:text-sm font-bold">
+            ✍️ Phase 3 · Practice Problem ${(state.exampleIdx % total) + 1} of ${total}
+          </span>
+          <button
+            type="button"
+            onclick="stepVisualExample(-1)"
+            class="px-2.5 py-1 rounded-xl bg-[#f4f7f4] hover:bg-[#dcfce7] border border-[#86efac] text-[#14532d] text-xs font-extrabold"
+          >
+            ← Prev
+          </button>
+          <button
+            type="button"
+            onclick="stepVisualExample(1)"
+            class="px-3 py-1 rounded-xl bg-amber-300 hover:bg-amber-200 border border-amber-500 text-slate-950 text-xs font-extrabold"
+          >
+            Next Practice →
+          </button>
+        `;
+      } else {
+        navRow.innerHTML = `
+          <span class="px-3 py-1 rounded-xl bg-violet-700 text-white font-display text-xs sm:text-sm font-bold">
+            🏅 Phase 4 · Prove It &amp; Spot the Trap (3m)
+          </span>
+          <button
+            type="button"
+            onclick="selectTimerStep(0, false)"
+            class="px-3 py-1 rounded-xl bg-[#f4f7f4] hover:bg-[#dcfce7] border border-[#86efac] text-[#14532d] text-xs font-extrabold"
+          >
+            ↺ Back to Warm-Up
+          </button>
+        `;
+      }
+
+      if (state.revealed) {
+        revealBtn.className = "px-5 py-2.5 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-900 text-xs sm:text-sm font-extrabold transition flex items-center gap-2";
+        revealIcon.textContent = "🙈";
+        revealText.textContent = stepIdx === 0 ? "Hide Warm-Up Cue" : stepIdx === 3 ? "Hide Proof" : "Hide Answer";
+      } else {
+        revealBtn.className = "px-5 py-2.5 rounded-2xl bg-[#14532d] hover:bg-[#166534] text-white text-xs sm:text-sm font-extrabold transition flex items-center gap-2";
+        revealIcon.textContent = "👁️";
+        revealText.textContent = stepIdx === 0 ? "Show 100-Square Cue" : stepIdx === 3 ? "Reveal Proof & Fix" : "Reveal Answer & Model";
+      }
+
+      // 1. WARM-UP STAGE (Dedicated 100-Square & Quick Anchor Task)
+      if (stepIdx === 0) {
+        const numsInText = (step.text.match(/\b([1-9][0-9]?|100)\b/g) || []).map(Number);
+        document.getElementById("visualStageContent").innerHTML = `
+          <div class="space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-200 text-amber-950 text-xs font-extrabold uppercase tracking-wider">
+              ⚡ Step 1 of 4 · 100-Square &amp; Oral Warm-Up (4 Mins)
+            </span>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
+              ${step.text}
+            </h3>
+          </div>
+
+          <div class="flex-1 flex flex-col items-center justify-center py-3 space-y-4">
+            <div class="w-full max-w-xl p-5 rounded-3xl bg-amber-50 border-2 border-amber-400 text-center space-y-3">
+              <div class="text-3xl">🔢 👉</div>
+              <p class="text-sm sm:text-base font-extrabold text-slate-900">
+                Use the Interactive 100-Square on the right with Sofia, Mya, Orlaith-Louise &amp; James!
+              </p>
+              <div class="flex flex-wrap items-center justify-center gap-2">
+                ${numsInText.length ? `
+                  <button
+                    type="button"
+                    onclick="highlightWarmupNumbers([${numsInText.join(",")}])"
+                    class="px-4 py-2 rounded-2xl bg-[#14532d] hover:bg-[#166534] text-white text-xs sm:text-sm font-extrabold transition"
+                  >
+                    ✨ Auto-Highlight (${numsInText.join(", ")}) on 100-Square
+                  </button>
+                ` : ""}
+                <button
+                  type="button"
+                  onclick="selectTimerStep(1, false)"
+                  class="px-4 py-2 rounded-2xl bg-amber-300 hover:bg-amber-200 border border-amber-500 text-slate-950 text-xs sm:text-sm font-extrabold transition"
+                >
+                  Ready for 2. Core Visual →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          ${state.revealed ? `
+            <div class="p-4 rounded-2xl bg-[#dcfce7] border-2 border-[#14532d] animate-reveal space-y-1">
+              <div class="font-display text-lg font-bold text-[#14532d]">🗣️ Warm-Up Stem Sentence Anchor</div>
+              <p class="text-xs sm:text-sm font-bold text-slate-900">"${l.stem}"</p>
+            </div>
+          ` : `
+            <div class="p-3.5 rounded-2xl bg-slate-100 border-2 border-dashed border-slate-400 flex items-center justify-between gap-2">
+              <span class="font-display text-base font-bold text-slate-600">Warm-Up Active (4m)</span>
+              <span class="text-xs font-semibold text-slate-600">Tap "2. Core Visual (8m)" below when ready to move on!</span>
+            </div>
+          `}
+        `;
+        if (state.wbEnabled) setTimeout(() => resizeWbCanvas(true), 20);
+        return;
+      }
+
+      // 4. PROVE IT STAGE (Dedicated Reasoning & Spot-the-Trap Visual Challenge)
+      if (stepIdx === 3) {
+        const proveEx = l.examples[l.examples.length - 1];
+        document.getElementById("visualStageContent").innerHTML = `
+          <div class="space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-violet-200 text-violet-950 text-xs font-extrabold uppercase tracking-wider">
+              🏅 Step 4 of 4 · Prove It &amp; Convince Me Challenge (3 Mins)
+            </span>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
+              ${step.text}
+            </h3>
+          </div>
+
+          <div class="flex-1 flex flex-col items-center justify-center py-2 space-y-3">
+            ${renderVisualTypeMarkup(proveEx)}
+
+            <div class="w-full max-w-xl p-3 rounded-2xl bg-violet-50 border-2 border-violet-300 flex flex-wrap items-center justify-center gap-2 text-xs font-extrabold">
+              <span class="px-2.5 py-1 rounded-full bg-amber-200 text-amber-950">Sofia: Explain why</span>
+              <span class="px-2.5 py-1 rounded-full bg-[#dcfce7] text-[#14532d]">Mya: Prove it</span>
+              <span class="px-2.5 py-1 rounded-full bg-sky-200 text-sky-950">Orlaith-Louise: Show steps</span>
+              <span class="px-2.5 py-1 rounded-full bg-violet-200 text-violet-950">James: Recap stem</span>
+            </div>
+          </div>
+
+          ${state.revealed ? `
+            <div class="p-4 rounded-2xl bg-[#dcfce7] border-2 border-[#14532d] animate-reveal space-y-1">
+              <div class="font-display text-lg font-bold text-[#14532d]">✓ Model Proof: ${proveEx.answer}</div>
+              <p class="text-xs sm:text-sm font-semibold text-slate-900">${proveEx.explain} ("${l.stem}")</p>
+            </div>
+          ` : `
+            <div class="p-3.5 rounded-2xl bg-slate-100 border-2 border-dashed border-slate-400 flex items-center justify-between gap-2">
+              <span class="font-display text-base font-bold text-slate-500">Model Proof: ? (Hidden)</span>
+              <span class="text-xs font-semibold text-slate-600">Have each child convince the group before clicking Reveal!</span>
+            </div>
+          `}
+        `;
+        if (state.wbEnabled) setTimeout(() => resizeWbCanvas(true), 20);
+        return;
+      }
+
+      // 2. CORE VISUAL (8m — Guided Models 1–2) & 3. PRACTICE (5m — Fresh Problems 3–5)
+      const modelHtml = renderVisualTypeMarkup(ex);
+
+      const phaseBadgeHtml = stepIdx === 1
+        ? `<span class="inline-block px-3 py-1 rounded-full bg-[#dcfce7] text-[#14532d] text-xs font-extrabold uppercase tracking-wider">🎯 Step 2 of 4 · Guided Core Visual (8 Mins)</span>`
+        : `<span class="inline-block px-3 py-1 rounded-full bg-sky-200 text-sky-950 text-xs font-extrabold uppercase tracking-wider">✍️ Step 3 of 4 · Fresh Practice Problem (5 Mins)</span>`;
+
+      const answerBanner = state.revealed
+        ? `
+          <div class="p-4 rounded-2xl bg-[#dcfce7] border-2 border-[#14532d] flex flex-wrap items-center justify-between gap-2 animate-reveal">
+            <div>
+              <div class="font-display text-xl sm:text-2xl font-bold text-[#14532d]">Answer: ${ex.answer}</div>
+              <div class="text-xs sm:text-sm font-semibold text-slate-900 mt-0.5">${ex.explain}</div>
+            </div>
+            <button
+              type="button"
+              onclick="stepVisualExample(1)"
+              class="px-3.5 py-1.5 rounded-xl bg-amber-300 hover:bg-amber-200 border border-amber-500 text-slate-950 text-xs font-extrabold"
+            >
+              Next Example →
+            </button>
+          </div>
+        `
+        : `
+          <div class="p-3.5 rounded-2xl bg-slate-100 border-2 border-dashed border-slate-400 flex items-center justify-between gap-2">
+            <span class="font-display text-base sm:text-lg font-bold text-slate-500">Answer: ? (Hidden)</span>
+            <span class="text-xs font-semibold text-slate-600">${stepIdx === 1 ? "Model together on the visual & 100-square, then click Reveal!" : "Let Sofia, Mya, Orlaith-Louise & James solve before revealing!"}</span>
+          </div>
+        `;
+
+      document.getElementById("visualStageContent").innerHTML = `
+        <div class="space-y-1.5">
+          ${phaseBadgeHtml}
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900 leading-snug">${ex.prompt}</h3>
+        </div>
+        <div class="flex-1 flex items-center justify-center py-2">${modelHtml}</div>
+        ${answerBanner}
+      `;
+
+      if (state.wbEnabled) {
+        setTimeout(() => resizeWbCanvas(true), 20);
+      }
+    }
+
+    function highlightWarmupNumbers(nums) {
+      state.hsHighlights = {};
+      const palette = ["amber", "green", "blue", "rose"];
+      nums.forEach((n, idx) => {
+        if (n >= 1 && n <= 100) {
+          state.hsHighlights[n] = palette[idx % palette.length];
+        }
+      });
+      renderHundredSquare();
+      showToast(`Highlighted ${nums.join(", ")} on the 100-square!`);
+    }
+
+    // 1. Comparison Difference Bars Visual
+    function renderDiffBarsVisual(ex) {
+      const topPct = 100;
+      const botPct = Math.round((ex.botVal / ex.topVal) * 100);
+      const gapPct = Math.max(12, topPct - botPct);
+
+      return `
+        <div class="w-full max-w-xl bg-white p-4 sm:p-5 rounded-3xl border-2 border-[#bbf7d0] space-y-3">
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-extrabold text-[#14532d]">
+              <span>${ex.topLabel}</span>
+              <span>${ex.topVal}</span>
+            </div>
+            <div class="w-full h-11 rounded-2xl bg-[#14532d] text-white font-display text-xl font-bold flex items-center justify-center">
+              ${ex.topVal}
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-extrabold text-slate-700">
+              <span>${ex.botLabel} (${ex.botVal})</span>
+              <span class="text-amber-900">Difference (Gap) = ${state.revealed ? ex.answer : "?"}</span>
+            </div>
+            <div class="w-full flex items-center gap-1.5">
+              <div style="width: ${botPct}%" class="h-11 rounded-2xl bg-sky-600 text-white font-display text-xl font-bold flex items-center justify-center">
+                ${ex.botVal}
+              </div>
+              <div style="width: ${gapPct}%" class="h-11 rounded-2xl border-2 border-dashed flex items-center justify-center font-display text-lg font-bold ${
+                state.revealed ? "bg-amber-300 border-amber-500 text-slate-950" : "bg-amber-50 border-amber-400 text-amber-900"
+              }">
+                ${state.revealed ? `+${ex.answer}` : "? gap"}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // 2. Bridging Through 10 Two-Hop Track
+    function renderBridge10Visual(ex) {
+      return `
+        <div class="w-full max-w-xl bg-white p-4 sm:p-5 rounded-3xl border-2 border-[#bbf7d0] space-y-4 text-center">
+          <div class="font-display text-2xl sm:text-3xl font-bold text-slate-900">
+            ${ex.start} ${ex.op} ${ex.change} = [ ${state.revealed ? `<span class="text-[#14532d]">${ex.end}</span>` : "?"} ]
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+            <div class="px-4 py-3 rounded-2xl bg-[#14532d] text-white font-display text-2xl font-bold">
+              Start: ${ex.start}
+            </div>
+
+            <div class="flex flex-col items-center">
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950 text-xs font-extrabold mb-1">
+                Hop 1 (${ex.op}${ex.partA})
+              </span>
+              <span class="text-xl font-extrabold text-[#14532d]">➔</span>
+            </div>
+
+            <div class="px-4 py-3 rounded-2xl bg-amber-300 border-2 border-amber-500 text-slate-950 font-display text-2xl font-bold">
+              Land on 10!
+            </div>
+
+            <div class="flex flex-col items-center">
+              <span class="px-2.5 py-0.5 rounded-full bg-sky-200 text-sky-950 text-xs font-extrabold mb-1">
+                Hop 2 (${ex.op}${ex.partB})
+              </span>
+              <span class="text-xl font-extrabold text-[#14532d]">➔</span>
+            </div>
+
+            <div class="px-5 py-3 rounded-2xl border-2 font-display text-2xl font-bold ${
+              state.revealed ? "bg-[#dcfce7] border-[#14532d] text-[#14532d]" : "bg-slate-100 border-dashed border-slate-400 text-slate-500"
+            }">
+              ${state.revealed ? ex.end : "?"}
+            </div>
+          </div>
+
+          <div class="text-xs font-bold text-slate-600">
+            Split ${ex.change} into <strong>${ex.partA}</strong> (to reach 10) and <strong>${ex.partB}</strong> (remaining hop).
+          </div>
+        </div>
+      `;
+    }
+
+    // 3. 3-Digit Hundreds, Tens & Ones Columns Visual
+    function renderHtoBlocksVisual(ex) {
+      const cols = [
+        { key: "H", label: "Hundreds (100s)", digit: ex.h, valueText: `${ex.h * 100}`, icon: "🟩" },
+        { key: "T", label: "Tens (10s)", digit: ex.t, valueText: `${ex.t * 10}`, icon: "🟧" },
+        { key: "O", label: "Ones (1s)", digit: ex.o, valueText: `${ex.o}`, icon: "🟦" }
+      ];
+
+      return `
+        <div class="w-full max-w-xl grid grid-cols-3 gap-3">
+          ${cols.map(c => {
+            const isTarget = c.key === ex.highlightCol;
+            return `
+              <div class="p-3.5 rounded-3xl border-4 text-center flex flex-col justify-between space-y-2 ${
+                isTarget ? "bg-amber-50 border-amber-400" : "bg-white border-slate-200"
+              }">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider ${isTarget ? "text-amber-950" : "text-slate-500"}">
+                  ${c.label}
+                </span>
+                <div class="font-display text-4xl sm:text-5xl font-bold ${isTarget ? "text-[#14532d]" : "text-slate-800"}">
+                  ${c.digit}
+                </div>
+                <div class="flex flex-wrap justify-center gap-1 min-h-[28px] text-lg">
+                  ${Array.from({ length: c.digit }).map(() => `<span>${c.icon}</span>`).join("") || `<span class="text-xs text-slate-400">0</span>`}
+                </div>
+                <div class="py-1 px-2 rounded-xl text-xs font-extrabold ${
+                  isTarget
+                    ? state.revealed ? "bg-[#14532d] text-white" : "bg-amber-300 text-slate-950"
+                    : "bg-slate-100 text-slate-600"
+                }">
+                  ${isTarget ? (state.revealed ? `Value = ${c.valueText}` : "Value = ?") : `Value = ${c.valueText}`}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    // 4. Two-Step Remaining Tray Visual
+    function renderRemainingTrayVisual(ex) {
+      const items = Array.from({ length: ex.total }, (_, idx) => {
+        const isStep1 = idx >= ex.left + ex.step2;
+        const isStep2 = idx >= ex.left && idx < ex.left + ex.step2;
+        return `
+          <div class="w-10 h-10 rounded-xl border-2 flex items-center justify-center text-xl ${
+            isStep1
+              ? "bg-rose-100 border-rose-300 opacity-40 line-through"
+              : isStep2
+                ? "bg-amber-100 border-amber-300 opacity-50"
+                : "bg-[#f0fdf4] border-[#86efac]"
+          }">
+            ${ex.itemEmoji}
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="w-full max-w-xl bg-white p-4 rounded-3xl border-2 border-[#bbf7d0] space-y-3 text-center">
+          <div class="flex flex-wrap justify-center gap-2 text-xs font-extrabold">
+            <span class="px-2.5 py-1 rounded-xl bg-slate-100 text-slate-800">Start: ${ex.total}</span>
+            <span class="px-2.5 py-1 rounded-xl bg-rose-100 text-rose-800">Step 1: −${ex.step1}</span>
+            <span class="px-2.5 py-1 rounded-xl bg-amber-100 text-amber-900">Step 2: −${ex.step2}</span>
+          </div>
+          <div class="flex flex-wrap justify-center gap-1.5">${items}</div>
+          <div class="font-display text-2xl font-bold text-slate-900">
+            ${ex.total} − ${ex.step1} − ${ex.step2} = [ ${state.revealed ? `<span class="text-[#14532d]">${ex.left}</span>` : "?"} ]
+          </div>
+        </div>
+      `;
+    }
+
+    // 5. Halves & Quarters Equal Sharing Boxes Visual
+    function renderFractionBoxesVisual(ex) {
+      const renderBoxes = (numBoxes, perBox, label, accentCls) => `
+        <div class="p-3 rounded-2xl bg-white border-2 border-[#bbf7d0] space-y-2">
+          <div class="flex items-center justify-between text-xs font-extrabold">
+            <span class="text-[#14532d]">${label}</span>
+            <span class="px-2 py-0.5 rounded-lg ${accentCls}">
+              1 box = ${state.revealed ? perBox : "?"}
+            </span>
+          </div>
+          <div class="grid grid-cols-${numBoxes} gap-2">
+            ${Array.from({ length: numBoxes }, (_, bIdx) => `
+              <div class="p-2 rounded-xl border-2 ${bIdx === 0 ? "bg-amber-50 border-amber-400" : "bg-[#f4f7f4] border-slate-300"} flex flex-wrap justify-center gap-1 min-h-[44px]">
+                ${Array.from({ length: perBox }).map(() => `<span class="text-base">${ex.emoji}</span>`).join("")}
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+
+      return `
+        <div class="w-full max-w-xl space-y-3">
+          ${renderBoxes(2, ex.halfVal, `Half (1/2 of ${ex.whole}) → 2 equal groups`, "bg-amber-200 text-amber-950")}
+          ${renderBoxes(4, ex.quarterVal, `Quarter (1/4 of ${ex.whole}) → 4 equal groups`, "bg-[#dcfce7] text-[#14532d]")}
+        </div>
+      `;
+    }
+
+    // 6. Analogue Clock Face SVG Visual
+    function renderClockFaceVisual(ex) {
+      const minAngle = ex.minute * 6;
+      const hourAngle = ((ex.hour % 12) + ex.minute / 60) * 30;
+
+      const numbersSvg = Array.from({ length: 12 }, (_, idx) => {
+        const n = idx + 1;
+        const ang = (n * 30 - 90) * (Math.PI / 180);
+        const x = 110 + 82 * Math.cos(ang);
+        const y = 110 + 82 * Math.sin(ang) + 5;
+        const isKey = n === 12 || n === 3 || n === 6 || n === 9;
+        return `<text x="${x}" y="${y}" text-anchor="middle" font-size="${isKey ? "16" : "13"}" font-weight="800" fill="${isKey ? "#14532d" : "#475569"}">${n}</text>`;
+      }).join("");
+
+      return `
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-6 bg-white p-4 sm:p-5 rounded-3xl border-2 border-[#bbf7d0]">
+          <svg width="220" height="220" viewBox="0 0 220 220" class="shrink-0">
+            <circle cx="110" cy="110" r="102" fill="#fffdf7" stroke="#14532d" stroke-width="6" />
+            <circle cx="110" cy="110" r="92" fill="none" stroke="#bbf7d0" stroke-width="2" stroke-dasharray="4 4" />
+            ${numbersSvg}
+            <!-- Short Red Hour Hand -->
+            <line x1="110" y1="110" x2="110" y2="58" stroke="#dc2626" stroke-width="7" stroke-linecap="round" transform="rotate(${hourAngle} 110 110)" />
+            <!-- Long Green Minute Hand -->
+            <line x1="110" y1="110" x2="110" y2="34" stroke="#14532d" stroke-width="4.5" stroke-linecap="round" transform="rotate(${minAngle} 110 110)" />
+            <circle cx="110" cy="110" r="7" fill="#f59e0b" stroke="#0f172a" stroke-width="2" />
+          </svg>
+
+          <div class="space-y-2 text-xs sm:text-sm max-w-xs">
+            <div class="px-3 py-2 rounded-2xl bg-rose-50 border border-rose-300 font-extrabold text-rose-900">
+              🔴 Short Red Hand = Hour hand
+            </div>
+            <div class="px-3 py-2 rounded-2xl bg-[#f0fdf4] border border-[#86efac] font-extrabold text-[#14532d]">
+              🟢 Long Green Hand = Minute hand
+            </div>
+            <p class="text-xs text-slate-600 font-medium">
+              Check where the long green hand points: <strong>12</strong> = o'clock, <strong>3</strong> = quarter past, <strong>6</strong> = half past, <strong>9</strong> = quarter to.
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    // 7. Complements to 100 (£1 = 100p / 1 m = 100 cm) Two-Hop Track
+    function renderHundredHopVisual(ex) {
+      return `
+        <div class="w-full max-w-xl bg-white p-4 sm:p-5 rounded-3xl border-2 border-[#bbf7d0] space-y-4 text-center">
+          <span class="px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-950 text-xs font-extrabold">
+            Anchor Fact: ${ex.wholeLabel}
+          </span>
+
+          <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 pt-1">
+            <div class="px-4 py-3 rounded-2xl bg-sky-700 text-white font-display text-xl sm:text-2xl font-bold">
+              ${ex.spent}${ex.unit}
+            </div>
+
+            <div class="flex flex-col items-center">
+              <span class="px-2 py-0.5 rounded-lg bg-amber-200 text-amber-950 text-xs font-extrabold mb-1">
+                +${state.revealed ? ex.hop1 : "?"}${ex.unit}
+              </span>
+              <span class="text-lg font-extrabold text-[#14532d]">➔</span>
+            </div>
+
+            <div class="px-4 py-3 rounded-2xl bg-amber-100 border-2 border-amber-400 text-amber-950 font-display text-xl sm:text-2xl font-bold">
+              ${ex.nextTen}${ex.unit}
+            </div>
+
+            <div class="flex flex-col items-center">
+              <span class="px-2 py-0.5 rounded-lg bg-[#dcfce7] text-[#14532d] text-xs font-extrabold mb-1">
+                +${state.revealed ? ex.hop2 : "?"}${ex.unit}
+              </span>
+              <span class="text-lg font-extrabold text-[#14532d]">➔</span>
+            </div>
+
+            <div class="px-4 py-3 rounded-2xl bg-[#14532d] text-white font-display text-xl sm:text-2xl font-bold">
+              100${ex.unit}
+            </div>
+          </div>
+
+          <div class="font-display text-xl sm:text-2xl font-bold text-slate-900">
+            Total Gap = ${state.revealed ? `<span class="text-[#14532d]">${ex.hop1}${ex.unit} + ${ex.hop2}${ex.unit} = ${ex.totalGap}${ex.unit}</span>` : "? (Hop to next ten first!)"}
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== INTERACTIVE PRESS-TO-HIGHLIGHT 100-SQUARE ====================
+    function setHsBrush(colorKey) {
+      state.hsActiveBrush = colorKey;
+      ["amber", "green", "blue", "rose"].forEach(k => {
+        const btn = document.getElementById(`hsColor-${k}`);
+        if (!btn) return;
+        btn.classList.toggle("border-slate-900", k === colorKey);
+        btn.classList.toggle("border-transparent", k !== colorKey);
+      });
+    }
+
+    function toggleHideMode100() {
+      state.hsHideMode = !state.hsHideMode;
+      const btn = document.getElementById("hsHideToggleBtn");
+      btn.className = state.hsHideMode
+        ? "px-2 py-0.5 rounded-lg bg-slate-900 text-amber-300 border border-slate-900 font-extrabold"
+        : "px-2 py-0.5 rounded-lg bg-white border border-slate-300 font-extrabold text-slate-800";
+    }
+
+    function onPressHundredCell(num) {
+      if (state.hsHideMode) {
+        const idx = state.hsHiddenNums.indexOf(num);
+        if (idx === -1) state.hsHiddenNums.push(num);
+        else state.hsHiddenNums.splice(idx, 1);
+      } else {
+        if (state.hsHighlights[num] === state.hsActiveBrush) {
+          delete state.hsHighlights[num];
+        } else {
+          state.hsHighlights[num] = state.hsActiveBrush;
+        }
+      }
+      renderHundredSquare();
+    }
+
+    function presetHighlight(pattern) {
+      state.hsHighlights = {};
+      for (let n = 1; n <= 100; n++) {
+        if (pattern === "tens" && n % 10 === 0) state.hsHighlights[n] = "green";
+        if (pattern === "fives" && n % 5 === 0) state.hsHighlights[n] = "amber";
+        if (pattern === "twos" && n % 2 === 0) state.hsHighlights[n] = "blue";
+      }
+      renderHundredSquare();
+    }
+
+    function clearHundredSquare() {
+      state.hsHighlights = {};
+      state.hsHiddenNums = [];
+      renderHundredSquare();
+    }
+
+    function renderHundredSquare() {
+      const grid = document.getElementById("hundredSquareGrid");
+      const brushMap = {
+        amber: "bg-amber-300 border-amber-500 text-slate-950 font-extrabold",
+        green: "bg-[#14532d] border-[#14532d] text-white font-extrabold",
+        blue: "bg-sky-400 border-sky-600 text-slate-950 font-extrabold",
+        rose: "bg-rose-400 border-rose-600 text-white font-extrabold"
+      };
+
+      grid.innerHTML = Array.from({ length: 100 }, (_, i) => {
+        const n = i + 1;
+        const isHidden = state.hsHiddenNums.includes(n);
+        const hl = state.hsHighlights[n];
+        let cls = "bg-white hover:bg-[#f0fdf4] border-slate-200 text-slate-800 font-semibold";
+        if (isHidden) {
+          cls = "bg-slate-800 border-slate-900 text-amber-300 font-extrabold";
+        } else if (hl && brushMap[hl]) {
+          cls = brushMap[hl];
+        }
+        return `
+          <button
+            type="button"
+            onclick="onPressHundredCell(${n})"
+            class="h-7 sm:h-8 rounded-lg border text-[11px] sm:text-xs flex items-center justify-center transition ${cls}"
+          >
+            ${isHidden ? "?" : n}
+          </button>
+        `;
+      }).join("");
+
+      const selectedNums = Object.keys(state.hsHighlights).map(Number).sort((a, b) => a - b);
+      document.getElementById("hsSelectedSummary").textContent = selectedNums.length
+        ? `Highlighted (${selectedNums.length}): ${selectedNums.slice(0, 14).join(", ")}${selectedNums.length > 14 ? "..." : ""}`
+        : "Highlighted: None yet (tap tiles above)";
+    }
+
+    // ==================== SESSION TIMER ====================
+    function selectTimerStep(idx, autoStart) {
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      const l = LESSONS[state.activeLessonIdx];
+      const step = l.steps[idx];
+      state.timerStepIdx = idx;
+      state.timerSeconds = step.mins * 60;
+      state.timerRunning = false;
+      state.revealed = false;
+      state.exampleIdx = 0;
+      document.getElementById("timerPhaseName").textContent = step.label;
+      updateTimerDisplay();
+      renderStepTimerChips();
+      renderVisualStage();
+      if (autoStart) toggleSessionTimer();
+      else document.getElementById("timerStartBtn").textContent = "Start";
+    }
+
+    function toggleSessionTimer() {
+      if (state.timerRunning) {
+        clearInterval(state.timerInterval);
+        state.timerRunning = false;
+        document.getElementById("timerStartBtn").textContent = "Resume";
+      } else {
+        state.timerRunning = true;
+        document.getElementById("timerStartBtn").textContent = "Pause";
+        state.timerInterval = setInterval(() => {
+          if (state.timerSeconds > 0) {
+            state.timerSeconds--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(state.timerInterval);
+            state.timerRunning = false;
+            document.getElementById("timerStartBtn").textContent = "Done";
+            showToast("Session phase complete!");
+          }
+        }, 1000);
+      }
+    }
+
+    function resetSessionTimer() {
+      selectTimerStep(state.timerStepIdx, false);
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(state.timerSeconds / 60);
+      const s = state.timerSeconds % 60;
+      document.getElementById("timerClockText").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    // ==================== WHITEBOARD PEN OVERLAY + MINI WHITEBOARD ====================
+    function toggleWhiteboardPen() {
+      state.wbEnabled = !state.wbEnabled;
+      const canvas = document.getElementById("wbOverlayCanvas");
+      const row = document.getElementById("wbControlsRow");
+      const btn = document.getElementById("wbToggleBtn");
+      if (state.wbEnabled) {
+        canvas.classList.remove("hidden");
+        row.classList.remove("hidden");
+        row.classList.add("flex");
+        btn.textContent = "✏️ Whiteboard Pen: ON";
+        btn.className = "px-3 py-1.5 rounded-xl border-2 border-amber-500 bg-amber-100 text-amber-950 text-xs font-extrabold transition";
+        resizeWbCanvas(true);
+      } else {
+        canvas.classList.add("hidden");
+        row.classList.add("hidden");
+        row.classList.remove("flex");
+        btn.textContent = "✏️ Whiteboard Pen: OFF";
+        btn.className = "px-3 py-1.5 rounded-xl border-2 border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-extrabold transition";
+      }
+    }
+
+    function setWbMode(m) {
+      state.wbMode = m;
+      ["pen", "marker", "eraser"].forEach(k => {
+        const b = document.getElementById(`wb${k.charAt(0).toUpperCase() + k.slice(1)}ModeBtn`);
+        if (b) {
+          b.className = k === m
+            ? "px-2 py-0.5 rounded-lg text-xs font-extrabold bg-[#14532d] text-white"
+            : "px-2 py-0.5 rounded-lg text-xs font-extrabold bg-white text-slate-800 border border-slate-300";
+        }
+      });
+    }
+
+    function setWbColor(hex) {
+      state.wbColor = hex;
+      if (state.wbMode === "eraser") setWbMode("pen");
+    }
+
+    function toggleWbGrid() {
+      state.wbGrid = !state.wbGrid;
+      document.getElementById("visualStageWrapper").classList.toggle("wb-grid", state.wbGrid);
+    }
+
+    function clearWbCanvas() {
+      const c = document.getElementById("wbOverlayCanvas");
+      c.getContext("2d").clearRect(0, 0, c.width, c.height);
+    }
+
+    function resizeWbCanvas(preserve) {
+      const wrap = document.getElementById("visualStageWrapper");
+      const c = document.getElementById("wbOverlayCanvas");
+      if (!wrap || !c) return;
+      const w = wrap.clientWidth;
+      const h = wrap.clientHeight;
+      if (!w || !h) return;
+      let tmp = null;
+      if (preserve && c.width > 0 && c.height > 0) {
+        tmp = document.createElement("canvas");
+        tmp.width = c.width;
+        tmp.height = c.height;
+        tmp.getContext("2d").drawImage(c, 0, 0);
+      }
+      c.width = w;
+      c.height = h;
+      if (tmp) c.getContext("2d").drawImage(tmp, 0, 0, w, h);
+    }
+
+    function setMiniWbColor(hex) {
+      state.miniWbColor = hex;
+    }
+
+    function clearMiniWb() {
+      const c = document.getElementById("miniWhiteboardCanvas");
+      c.getContext("2d").clearRect(0, 0, c.width, c.height);
+    }
+
+    function initCanvasDrawers() {
+      // Main stage overlay canvas
+      const c = document.getElementById("wbOverlayCanvas");
+      const ctx = c.getContext("2d");
+      const getPos = (el, e) => {
+        const r = el.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: cx - r.left, y: cy - r.top };
+      };
+
+      c.addEventListener("mousedown", e => {
+        if (!state.wbEnabled) return;
+        state.wbDrawing = true;
+        const p = getPos(c, e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      });
+      c.addEventListener("mousemove", e => {
+        if (!state.wbDrawing || !state.wbEnabled) return;
+        const p = getPos(c, e);
+        ctx.save();
+        if (state.wbMode === "eraser") {
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.lineWidth = 24;
+        } else if (state.wbMode === "marker") {
+          ctx.globalCompositeOperation = "multiply";
+          ctx.globalAlpha = 0.28;
+          ctx.strokeStyle = state.wbColor;
+          ctx.lineWidth = 18;
+        } else {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.strokeStyle = state.wbColor;
+          ctx.lineWidth = 4;
+        }
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        ctx.restore();
+      });
+      window.addEventListener("mouseup", () => { state.wbDrawing = false; state.miniWbDrawing = false; });
+      c.addEventListener("touchstart", e => {
+        if (!state.wbEnabled) return;
+        e.preventDefault();
+        state.wbDrawing = true;
+        const p = getPos(c, e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      }, { passive: false });
+      c.addEventListener("touchmove", e => {
+        if (!state.wbDrawing || !state.wbEnabled) return;
+        e.preventDefault();
+        const p = getPos(c, e);
+        ctx.save();
+        if (state.wbMode === "eraser") {
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.lineWidth = 24;
+        } else {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.strokeStyle = state.wbColor;
+          ctx.lineWidth = 4;
+        }
+        ctx.lineCap = "round";
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        ctx.restore();
+      }, { passive: false });
+      c.addEventListener("touchend", () => { state.wbDrawing = false; });
+
+      // Dedicated Mini Whiteboard Pad
+      const mc = document.getElementById("miniWhiteboardCanvas");
+      const mctx = mc.getContext("2d");
+      const sizeMini = () => {
+        if (!mc.parentElement) return;
+        mc.width = mc.parentElement.clientWidth || 300;
+        mc.height = 144;
+      };
+      sizeMini();
+      window.addEventListener("resize", () => {
+        sizeMini();
+        if (state.wbEnabled) resizeWbCanvas(true);
+      });
+
+      mc.addEventListener("mousedown", e => {
+        state.miniWbDrawing = true;
+        const p = getPos(mc, e);
+        mctx.beginPath();
+        mctx.moveTo(p.x, p.y);
+      });
+      mc.addEventListener("mousemove", e => {
+        if (!state.miniWbDrawing) return;
+        const p = getPos(mc, e);
+        mctx.strokeStyle = state.miniWbColor;
+        mctx.lineWidth = 3.5;
+        mctx.lineCap = "round";
+        mctx.lineTo(p.x, p.y);
+        mctx.stroke();
+      });
+      mc.addEventListener("touchstart", e => {
+        e.preventDefault();
+        state.miniWbDrawing = true;
+        const p = getPos(mc, e);
+        mctx.beginPath();
+        mctx.moveTo(p.x, p.y);
+      }, { passive: false });
+      mc.addEventListener("touchmove", e => {
+        if (!state.miniWbDrawing) return;
+        e.preventDefault();
+        const p = getPos(mc, e);
+        mctx.strokeStyle = state.miniWbColor;
+        mctx.lineWidth = 3.5;
+        mctx.lineCap = "round";
+        mctx.lineTo(p.x, p.y);
+        mctx.stroke();
+      }, { passive: false });
+      mc.addEventListener("touchend", () => { state.miniWbDrawing = false; });
+    }
+
+    // ==================== LIVE PUPIL TRACKER ====================
+    function renderPupilTrackerCards() {
+      const l = LESSONS[state.activeLessonIdx];
+      const rec = state.records[l.id];
+
+      document.getElementById("pupilTrackerCardsRow").innerHTML = PUPIL_META.map(p => {
+        const d = rec[p.key];
+        const isAbsent = d.status === "Absent";
+        return `
+          <div class="rounded-3xl border-2 border-[#bbf7d0] overflow-hidden flex flex-col bg-white">
+            <div class="px-3.5 py-2.5 ${p.headerCls} border-b flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="font-extrabold text-sm text-slate-900">${p.name}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${p.badgeCls}">${p.baseline}</span>
+              </div>
+
+              <!-- Present / Absent Toggle -->
+              <div class="inline-flex rounded-xl bg-white p-0.5 border border-slate-300">
+                <button
+                  type="button"
+                  onclick="setPupilAttendance('${p.key}', 'Present')"
+                  class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition ${
+                    !isAbsent ? "bg-[#14532d] text-white" : "text-slate-600 hover:bg-slate-100"
+                  }"
+                >
+                  Present
+                </button>
+                <button
+                  type="button"
+                  onclick="setPupilAttendance('${p.key}', 'Absent')"
+                  class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition ${
+                    isAbsent ? "bg-rose-600 text-white" : "text-slate-600 hover:bg-slate-100"
+                  }"
+                >
+                  Absent
+                </button>
+              </div>
+            </div>
+
+            <div class="p-3.5 space-y-3 ${isAbsent ? "opacity-55" : ""}">
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <span class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">Effort (E)</span>
+                  <div class="grid grid-cols-4 gap-1">
+                    ${[1, 2, 3, 4].map(v => `
+                      <button type="button" onclick="setRating('${p.key}','effort',${v})" class="py-1.5 rounded-xl text-xs font-extrabold border-2 ${d.effort === v ? "bg-[#14532d] border-[#14532d] text-white" : "bg-white border-slate-200 text-slate-700"}">${v}</button>
+                    `).join("")}
+                  </div>
+                </div>
+                <div>
+                  <span class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">Progress (P)</span>
+                  <div class="grid grid-cols-4 gap-1">
+                    ${[1, 2, 3, 4].map(v => `
+                      <button type="button" onclick="setRating('${p.key}','progress',${v})" class="py-1.5 rounded-xl text-xs font-extrabold border-2 ${d.progress === v ? "bg-[#14532d] border-[#14532d] text-white" : "bg-white border-slate-200 text-slate-700"}">${v}</button>
+                    `).join("")}
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-1">
+                ${p.chips.map(ch => `
+                  <button type="button" onclick="appendChip('${p.key}','${ch.replace(/'/g, "\\'")}')" class="px-2 py-1 rounded-lg bg-[#f4f7f4] hover:bg-[#dcfce7] border border-[#bbf7d0] text-[11px] font-semibold text-slate-800 text-left">
+                    + ${ch}
+                  </button>
+                `).join("")}
+              </div>
+
+              <textarea
+                rows="2"
+                oninput="updateNote('${p.key}', this.value)"
+                placeholder="Notes for ${p.name.split(" ")[0]}..."
+                class="w-full rounded-xl border-2 border-slate-200 focus:border-[#14532d] focus:outline-none p-2 text-xs text-slate-800"
+              >${d.note}</textarea>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setPupilAttendance(pKey, statusVal) {
+      const id = LESSONS[state.activeLessonIdx].id;
+      state.records[id][pKey].status = statusVal;
+      if (statusVal === "Absent" && !state.records[id][pKey].note.trim()) {
+        state.records[id][pKey].note = "Absent today.";
+      }
+      saveRecords();
+      renderPupilTrackerCards();
+      renderWeekTabs();
+      renderDayTabs();
+    }
+
+    function setRating(pKey, field, val) {
+      const id = LESSONS[state.activeLessonIdx].id;
+      state.records[id][pKey][field] = state.records[id][pKey][field] === val ? null : val;
+      saveRecords();
+      renderPupilTrackerCards();
+      renderWeekTabs();
+      renderDayTabs();
+    }
+
+    function appendChip(pKey, text) {
+      const id = LESSONS[state.activeLessonIdx].id;
+      const cur = state.records[id][pKey].note.trim();
+      state.records[id][pKey].note = cur ? `${cur} ${text}.` : `${text}.`;
+      saveRecords();
+      renderPupilTrackerCards();
+      renderWeekTabs();
+      renderDayTabs();
+    }
+
+    function updateNote(pKey, val) {
+      const id = LESSONS[state.activeLessonIdx].id;
+      state.records[id][pKey].note = val;
+      saveRecords();
+      renderWeekTabs();
+      renderDayTabs();
+    }
+
+    // ==================== TRACKER MODAL & REPORT EXPORT ====================
+    function formatCell(d) {
+      if (d.status === "Absent") {
+        return `ABSENT${d.note.trim() ? ` · ${d.note.trim()}` : ""}`;
+      }
+      if (!d.effort && !d.progress && !d.note.trim()) return "—";
+      return `Present | E:${d.effort || "_"} P:${d.progress || "_"}${d.note.trim() ? ` · ${d.note.trim()}` : ""}`;
+    }
+
+    function openTrackerModal() {
+      document.getElementById("trackerModalBody").innerHTML = LESSONS.map((l, idx) => {
+        const r = state.records[l.id];
+        return `
+          <tr onclick="closeTrackerModal(); selectLesson(${idx});" class="hover:bg-[#f0fdf4] cursor-pointer">
+            <td class="py-2 px-3 font-extrabold text-[#14532d] whitespace-nowrap">${l.icon} ${l.code}</td>
+            <td class="py-2 px-3 font-semibold text-slate-800">${l.title}</td>
+            <td class="py-2 px-3 text-slate-700">${formatCell(r.sofia)}</td>
+            <td class="py-2 px-3 text-slate-700">${formatCell(r.mya)}</td>
+            <td class="py-2 px-3 text-slate-700">${formatCell(r.orlaith)}</td>
+            <td class="py-2 px-3 text-slate-700">${formatCell(r.james)}</td>
+          </tr>
+        `;
+      }).join("");
+      document.getElementById("trackerModal").classList.remove("hidden");
+    }
+
+    function closeTrackerModal() {
+      document.getElementById("trackerModal").classList.add("hidden");
+    }
+
+    function copyTextAndOpenDoc(text, successMsg, openDoc = false) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {
+        showToast("Unable to copy automatically.");
+      }
+      document.body.removeChild(ta);
+
+      if (openDoc) {
+        window.open(GROUP_GOOGLE_DOC_URL, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    function copyCurrentLessonReport(openDoc = true) {
+      const l = LESSONS[state.activeLessonIdx];
+      const r = state.records[l.id];
+      const lines = [
+        `P5 TARGETED MATHS SESSION RECORD — ${l.code}`,
+        `Focus: ${l.title} (${l.strand})`,
+        `Date Logged: ${new Date().toLocaleDateString("en-GB")}`,
+        "-------------------------------------------------------------------------",
+        `• Sofia Cacace: ${formatCell(r.sofia)}`,
+        `• Mya Neeson-Henry: ${formatCell(r.mya)}`,
+        `• Orlaith-Louise Finlay: ${formatCell(r.orlaith)}`,
+        `• James: ${formatCell(r.james)}`,
+        ""
+      ];
+      copyTextAndOpenDoc(
+        lines.join("\n"),
+        `${l.code} copied! Opening Google Doc — paste with Ctrl+V / Cmd+V.`,
+        openDoc
+      );
+    }
+
+    function copyFullReport(openDoc = true) {
+      const lines = [
+        "P5 3-WEEK (12-SESSION, MON–THU) TARGETED MATHS INTERVENTION REPORT",
+        "Pupils: Sofia Cacace, Mya Neeson-Henry, Orlaith-Louise Finlay & James",
+        "=========================================================================",
+        ""
+      ];
+      LESSONS.forEach(l => {
+        const r = state.records[l.id];
+        lines.push(`${l.code} — ${l.title}`);
+        lines.push(`  • Sofia Cacace: ${formatCell(r.sofia)}`);
+        lines.push(`  • Mya Neeson-Henry: ${formatCell(r.mya)}`);
+        lines.push(`  • Orlaith-Louise Finlay: ${formatCell(r.orlaith)}`);
+        lines.push(`  • James: ${formatCell(r.james)}`);
+      });
+
+      copyTextAndOpenDoc(
+        lines.join("\n"),
+        "Full 12-session report copied! Opening Google Doc — paste with Ctrl+V / Cmd+V.",
+        openDoc
+      );
+    }
+
+    function showToast(msg) {
+      const b = document.getElementById("toastBanner");
+      document.getElementById("toastText").textContent = msg;
+      b.classList.remove("opacity-0");
+      setTimeout(() => b.classList.add("opacity-0"), 2800);
+    }
+
+    // ==================== BOOT ====================
+    window.addEventListener("DOMContentLoaded", () => {
+      initRecords();
+      renderAll();
+      renderPlenarySection();
+      initCanvasDrawers();
+    });
+  </script>
+</body>
+</html>
