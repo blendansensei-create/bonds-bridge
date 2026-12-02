@@ -1,0 +1,1731 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P5 December Maths Check-Up — Interactive 20-Question Class Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Clean, flat, high-contrast classroom palette for Northern Ireland Primary 5 */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f3f6f4;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-display {
+      font-family: 'Fredoka', 'Inter', sans-serif;
+    }
+
+    /* Flat subtle animation for answer reveal */
+    @keyframes slideReveal {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-reveal {
+      animation: slideReveal 0.18s ease-out forwards;
+    }
+
+    /* Custom scrollbar for jump pills on narrow viewports */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#f3f6f4] text-slate-900">
+
+  <!-- TOP HEADER BAR -->
+  <header class="bg-[#14532d] text-white border-b-4 border-[#166534] sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-amber-300 text-slate-950 border-2 border-white flex flex-col items-center justify-center font-display font-bold leading-none shrink-0">
+          <span class="text-base">P5</span>
+          <span class="text-[9px] font-sans font-extrabold uppercase tracking-wider text-[#14532d]">DEC</span>
+        </div>
+        <div>
+          <h1 class="font-display text-base sm:text-xl font-bold tracking-tight leading-tight">
+            P5 December Maths Check-Up — Interactive 20-Question Class Hub
+          </h1>
+          <p class="text-xs text-[#dcfce7] font-medium">
+            Northern Ireland P5 Check-Up · Bonds to 20 &amp; Bridging Priority + Core Foundations (Light Times Tables)
+          </p>
+        </div>
+      </div>
+
+      <!-- Top Action Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onclick="openIndividualGridModal()"
+          class="px-3 py-2 rounded-xl bg-white hover:bg-[#dcfce7] text-[#14532d] border-2 border-[#bbf7d0] text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5"
+        >
+          <span>📊</span>
+          <span>20-Q Pupil Grid</span>
+        </button>
+
+        <button
+          type="button"
+          id="focusMapToggleBtn"
+          onclick="toggleFocusSummary()"
+          class="px-3 py-2 rounded-xl bg-[#166534] hover:bg-[#15803d] border border-[#86efac]/40 text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5"
+        >
+          <span>🗺️</span>
+          <span>December Focus Map</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="copyCheckUpNotes()"
+          class="px-3.5 py-2 rounded-xl bg-amber-300 hover:bg-amber-200 text-slate-950 text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5"
+        >
+          <span>📋</span>
+          <span>Copy Class Check Notes</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="resetAllTallies()"
+          class="px-3 py-2 rounded-xl bg-[#166534] hover:bg-[#15803d] border border-[#86efac]/30 text-[#dcfce7] text-xs font-bold transition"
+          title="Reset all 20 question tallies & individual marks"
+        >
+          Reset Tallies
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- COLLAPSIBLE DECEMBER FOCUS SUMMARY BANNER -->
+  <section id="focusSummaryBanner" class="bg-white border-b-2 border-[#bbf7d0]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3.5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+        <div class="lg:col-span-5 bg-amber-50 border-2 border-amber-400 rounded-2xl p-3">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-950">
+              ⭐ Core Priority: Bonds to 20 &amp; Bridging (Q1–Q5)
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-amber-300 text-slate-950 text-[11px] font-extrabold">
+              5 Questions
+            </span>
+          </div>
+          <p class="text-xs text-slate-800 leading-snug">
+            Fluency with bonds to 20 and bridging through 10 unlocks mental addition, subtraction, and missing-part equations without slow finger-counting.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+          <div class="p-2.5 rounded-2xl bg-[#f0fdf4] border border-[#86efac]">
+            <div class="font-extrabold text-[#14532d]">Place Value &amp; Boundaries</div>
+            <div class="text-slate-700 mt-0.5">2/3-digit HTO, non-standard splits, +10/−10 &amp; decade jumps (Q6–Q10)</div>
+          </div>
+          <div class="p-2.5 rounded-2xl bg-[#f0fdf4] border border-[#86efac]">
+            <div class="font-extrabold text-[#14532d]">Inverse &amp; Vocabulary</div>
+            <div class="text-slate-700 mt-0.5">Missing boxes [ ? ], difference, remaining, odd/even (Q11–Q15)</div>
+          </div>
+          <div class="p-2.5 rounded-2xl bg-[#f0fdf4] border border-[#86efac]">
+            <div class="font-extrabold text-[#14532d]">Fractions, Time &amp; Measures</div>
+            <div class="text-slate-700 mt-0.5">Halves/quarters, clocks, cm/m, g/kg, £ and p (Q16–Q19)</div>
+          </div>
+          <div class="p-2.5 rounded-2xl bg-slate-100 border border-slate-300">
+            <div class="font-extrabold text-slate-800">Times Tables (Light)</div>
+            <div class="text-slate-600 mt-0.5">Only 1 light grouping/fact check (Q20) so bonds &amp; place value lead</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRAND FILTER & Q1–Q20 JUMP BAR -->
+  <nav class="bg-white border-b-2 border-[#dcfce7]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 space-y-2.5">
+      <!-- Strand Filter Pills -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5" id="strandFilterContainer"></div>
+        <div id="filteredCountBadge" class="text-xs font-extrabold text-[#14532d]">
+          Showing 20 of 20 Questions
+        </div>
+      </div>
+
+      <!-- Q1–Q20 Quick Jump Pills -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="questionJumpContainer"></div>
+    </div>
+  </nav>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <!-- LEFT / MAIN STAGE (8 COLS): QUESTION CARD + NO-SPOILER REVEAL + PEN OVERLAY -->
+    <section class="lg:col-span-8 bg-white rounded-3xl border-2 border-[#bbf7d0] p-4 sm:p-6 flex flex-col space-y-4">
+      <!-- Stage Top Controls: Question Badge + Pen Overlay Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="qNumberBadge" class="px-3 py-1 rounded-xl bg-[#14532d] text-white font-display text-sm font-bold">
+            Question 1 of 20
+          </span>
+          <span id="qStrandBadge" class="px-3 py-1 rounded-xl bg-amber-100 border border-amber-300 text-amber-950 text-xs font-extrabold">
+            Bonds to 20 &amp; Bridging (Core Focus)
+          </span>
+        </div>
+
+        <!-- Pen Overlay Toolbar -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            id="penToggleBtn"
+            onclick="togglePenOverlay()"
+            class="px-3 py-1.5 rounded-xl border-2 border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-extrabold transition flex items-center gap-1.5"
+          >
+            <span>✏️ Pen Overlay: OFF</span>
+          </button>
+
+          <div id="penToolsGroup" class="hidden flex-wrap items-center gap-1 bg-[#f4f7f4] border border-[#86efac] rounded-xl px-2 py-1">
+            <button
+              type="button"
+              id="penModeBtn"
+              onclick="setPenTool('pen')"
+              class="px-2 py-0.5 rounded-lg text-xs font-extrabold bg-[#14532d] text-white"
+            >
+              Pen
+            </button>
+            <button
+              type="button"
+              id="eraserModeBtn"
+              onclick="setPenTool('eraser')"
+              class="px-2 py-0.5 rounded-lg text-xs font-extrabold bg-white text-slate-800 border border-slate-300"
+            >
+              Eraser
+            </button>
+            <button
+              type="button"
+              onclick="setPenInk('#dc2626')"
+              class="w-4 h-4 rounded-full bg-red-600 ring-1 ring-slate-400"
+              title="Red ink"
+            ></button>
+            <button
+              type="button"
+              onclick="setPenInk('#14532d')"
+              class="w-4 h-4 rounded-full bg-[#14532d] ring-1 ring-slate-400"
+              title="Green ink"
+            ></button>
+            <button
+              type="button"
+              onclick="setPenInk('#2563eb')"
+              class="w-4 h-4 rounded-full bg-blue-600 ring-1 ring-slate-400"
+              title="Blue ink"
+            ></button>
+            <button
+              type="button"
+              onclick="clearPenCanvas()"
+              class="px-2 py-0.5 rounded-lg text-xs font-extrabold bg-rose-100 hover:bg-rose-200 text-rose-800"
+            >
+              Clear Ink
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Stage Box (Cream #fffdf7 with Pen Overlay Canvas) -->
+      <div id="questionStageBox" class="relative rounded-3xl bg-[#fffdf7] border-2 border-[#86efac] p-4 sm:p-6 min-h-[380px] flex flex-col justify-between overflow-hidden">
+        <div class="relative z-10 space-y-4">
+          <!-- Question Prompt -->
+          <div class="space-y-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#14532d]" id="qSkillLabel">
+              Skill Focus
+            </div>
+            <h2 id="qPromptText" class="font-display text-2xl sm:text-3xl font-bold text-slate-900 leading-snug"></h2>
+            <div id="qEquationBox" class="hidden inline-block px-5 py-2.5 rounded-2xl bg-white border-4 border-[#14532d] font-display text-2xl sm:text-4xl font-bold text-slate-900"></div>
+          </div>
+
+          <!-- Teacher Concrete / Visual Cue Box -->
+          <div class="p-3.5 rounded-2xl bg-[#f0fdf4] border border-[#86efac] space-y-1">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#14532d]">
+              🖐️ Teacher Visual / Concrete Cue
+            </div>
+            <p id="qTeacherCueText" class="text-xs sm:text-sm font-medium text-slate-800 leading-relaxed"></p>
+          </div>
+
+          <!-- Strict No-Spoiler Reveal Zone -->
+          <div id="concealedAnswerCard" class="p-4 rounded-2xl bg-slate-100 border-2 border-dashed border-slate-400 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="px-3 py-1 rounded-xl bg-white border border-slate-300 font-display text-lg font-bold text-slate-500">
+                Answer: ? (Hidden)
+              </span>
+              <span class="text-xs sm:text-sm font-semibold text-slate-600">
+                Strategy &amp; misconception stay hidden until you click Reveal.
+              </span>
+            </div>
+          </div>
+
+          <div id="revealedAnswerCard" class="hidden p-4 rounded-2xl bg-[#dcfce7] border-2 border-[#14532d] space-y-2.5 animate-reveal">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span id="revealedAnswerValue" class="font-display text-xl sm:text-2xl font-bold text-[#14532d]"></span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#14532d] text-white text-xs font-extrabold">
+                Revealed
+              </span>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-900">
+              <strong class="font-extrabold text-[#14532d]">Worked Strategy:</strong>
+              <span id="revealedStrategyText"></span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-950">
+            <strong class="font-extrabold">Watch-Out Misconception:</strong>
+            <span id="revealedMisconceptionText"></span>
+          </div>
+        </div>
+
+        <!-- DEDICATED INDIVIDUAL PUPIL CHECK (CORRECT / INCORRECT / UNMARKED) FOR ACTIVE QUESTION -->
+        <div class="pt-3 border-t-2 border-[#bbf7d0] space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#14532d]">
+                👤 Individual Pupil Check (<span id="indCheckQLabel">Q1</span>)
+              </span>
+              <span class="text-[11px] font-semibold text-slate-500">
+                Tap ✓ or ✗ as each child answers
+              </span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="toggleRosterEditor()"
+                class="px-2.5 py-1 rounded-xl bg-[#f0fdf4] hover:bg-[#dcfce7] border border-[#86efac] text-[#14532d] text-xs font-extrabold transition"
+              >
+                + Manage Pupils
+              </button>
+              <button
+                type="button"
+                onclick="openIndividualGridModal()"
+                class="px-2.5 py-1 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-400 text-amber-950 text-xs font-extrabold transition"
+              >
+                Open 20-Q Grid ↗
+              </button>
+            </div>
+          </div>
+
+          <!-- Inline Add / Manage Pupil Bar -->
+          <div id="rosterManagerBar" class="hidden p-3 rounded-2xl bg-[#f4f7f4] border-2 border-[#86efac] space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <input
+                id="newPupilNameInput"
+                type="text"
+                onkeydown="if(event.key==='Enter'){addPupilToRoster();}"
+                placeholder="Add pupil name (e.g., Leo)..."
+                class="flex-1 min-w-[180px] rounded-xl border-2 border-slate-300 focus:border-[#14532d] focus:outline-none px-3 py-1.5 text-xs sm:text-sm bg-white"
+              />
+              <button
+                type="button"
+                onclick="addPupilToRoster()"
+                class="px-3.5 py-1.5 rounded-xl bg-[#14532d] hover:bg-[#166534] text-white text-xs font-extrabold transition"
+              >
+                Add Pupil
+              </button>
+              <button
+                type="button"
+                onclick="restoreDefaultGroupRoster()"
+                class="px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-bold transition"
+              >
+                Reset to Sofia · Mya · Orlaith-Louise
+              </button>
+            </div>
+            <div id="rosterChipsList" class="flex flex-wrap items-center gap-1.5 text-xs"></div>
+          </div>
+
+          <!-- Individual Pupil Rows for Current Question -->
+          <div id="individualQuestionStrip" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- Transparent Drawing Canvas Overlay -->
+        <canvas
+          id="penOverlayCanvas"
+          class="hidden absolute inset-0 w-full h-full z-20 cursor-crosshair touch-none"
+        ></canvas>
+      </div>
+
+      <!-- Previous / Reveal / Next Footer -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <button
+          type="button"
+          id="prevQuestionBtn"
+          onclick="stepFilteredQuestion(-1)"
+          class="px-4 py-2.5 rounded-2xl bg-white hover:bg-[#f4f7f4] border-2 border-slate-300 text-slate-800 text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5"
+        >
+          <span>← Previous</span>
+        </button>
+
+        <button
+          type="button"
+          id="revealAnswerBtn"
+          onclick="toggleAnswerReveal()"
+          class="px-5 py-2.5 rounded-2xl bg-[#14532d] hover:bg-[#166534] text-white text-xs sm:text-sm font-extrabold transition flex items-center gap-2"
+        >
+          <span id="revealBtnIcon">👁️</span>
+          <span id="revealBtnLabel">Reveal Answer &amp; Strategy</span>
+        </button>
+
+        <button
+          type="button"
+          id="nextQuestionBtn"
+          onclick="stepFilteredQuestion(1)"
+          class="px-4 py-2.5 rounded-2xl bg-amber-300 hover:bg-amber-200 border-2 border-amber-500 text-slate-950 text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5"
+        >
+          <span>Next →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN (4 COLS): LIVE CLASS / GROUP PULSE TRACKER -->
+    <aside class="lg:col-span-4 bg-white rounded-3xl border-2 border-[#bbf7d0] p-4 sm:p-5 space-y-4">
+      <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-3">
+        <div>
+          <h3 class="font-display text-lg font-bold text-slate-900">
+            Live Class Pulse
+          </h3>
+          <p class="text-xs text-slate-600">
+            Quick, private check—no public call-outs.
+          </p>
+        </div>
+
+        <!-- Context Toggle: Whole Class vs Sofia, Mya & Orlaith-Louise -->
+        <div class="inline-flex rounded-xl bg-[#f4f7f4] p-0.5 border border-[#86efac]">
+          <button
+            type="button"
+            id="modeClassBtn"
+            onclick="setTrackerContext('class')"
+            class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[#14532d] text-white transition"
+          >
+            Class Tally
+          </button>
+          <button
+            type="button"
+            id="modeGroupBtn"
+            onclick="setTrackerContext('group')"
+            class="px-2.5 py-1 rounded-lg text-xs font-extrabold text-slate-700 hover:bg-white transition"
+          >
+            Sofia · Mya · Orlaith
+          </button>
+        </div>
+      </div>
+
+      <!-- WHOLE CLASS / GROUP PULSE MODE -->
+      <div id="classPulsePanel" class="space-y-4">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-[#14532d]">
+          Tap to Tally Responses on <span id="pulseQLabel">Q1</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2.5">
+          <button
+            type="button"
+            onclick="adjustClassTally('gotIt', 1)"
+            class="p-3 rounded-2xl bg-[#f0fdf4] hover:bg-[#dcfce7] border-2 border-[#86efac] flex items-center justify-between transition"
+          >
+            <span class="text-xs sm:text-sm font-extrabold text-[#14532d]">✓ Got It (Fluent / Accurate)</span>
+            <span id="tallyGotItCount" class="px-3 py-1 rounded-xl bg-[#14532d] text-white font-display text-lg font-bold">0</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="adjustClassTally('scaffold', 1)"
+            class="p-3 rounded-2xl bg-sky-50 hover:bg-sky-100 border-2 border-sky-300 flex items-center justify-between transition"
+          >
+            <span class="text-xs sm:text-sm font-extrabold text-sky-950">🖐️ Needed Scaffold / Prompt</span>
+            <span id="tallyScaffoldCount" class="px-3 py-1 rounded-xl bg-sky-700 text-white font-display text-lg font-bold">0</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="adjustClassTally('trap', 1)"
+            class="p-3 rounded-2xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-400 flex items-center justify-between transition"
+          >
+            <span class="text-xs sm:text-sm font-extrabold text-amber-950">⚠️ Trap / Misconception</span>
+            <span id="tallyTrapCount" class="px-3 py-1 rounded-xl bg-amber-400 text-slate-950 font-display text-lg font-bold">0</span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-slate-500 pt-1">
+          <span id="pulseSummaryLine">0 responses logged for Q1</span>
+          <button
+            type="button"
+            onclick="clearCurrentQuestionTally()"
+            class="font-bold text-rose-700 hover:underline"
+          >
+            Clear Q Tally
+          </button>
+        </div>
+      </div>
+
+      <!-- SOFIA, MYA & ORLAITH-LOUISE QUICK PRESET MODE -->
+      <div id="groupPulsePanel" class="hidden space-y-3">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-[#14532d]">
+          Small-Group Check (<span id="groupQLabel">Q1</span>) — Cycle Status
+        </div>
+        <div id="groupPupilRowsContainer" class="space-y-2"></div>
+      </div>
+
+      <!-- Per-Question Quick Observation Note -->
+      <div class="pt-2 border-t border-slate-200 space-y-1.5">
+        <label for="questionNoteInput" class="block text-xs font-extrabold uppercase tracking-wider text-slate-600">
+          Quick Note for <span id="noteQLabel">Q1</span>
+        </label>
+        <input
+          id="questionNoteInput"
+          type="text"
+          oninput="saveCurrentQuestionNote(this.value)"
+          placeholder="e.g., Bridge through 10 needed ten-frame..."
+          class="w-full rounded-2xl border-2 border-slate-200 focus:border-[#14532d] focus:outline-none px-3 py-2 text-xs sm:text-sm text-slate-800"
+        />
+      </div>
+
+      <!-- Copy Class Check Notes Action -->
+      <button
+        type="button"
+        onclick="copyCheckUpNotes()"
+        class="w-full py-2.5 px-4 rounded-2xl bg-[#14532d] hover:bg-[#166534] text-white text-xs sm:text-sm font-extrabold transition flex items-center justify-center gap-2"
+      >
+        <span>📋</span>
+        <span>Copy Class Check Notes</span>
+      </button>
+    </aside>
+  </main>
+
+  <!-- 20-QUESTION INDIVIDUAL MATRIX & TOPIC BREAKDOWN MODAL -->
+  <div id="individualGridModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-3xl border-4 border-[#14532d] max-w-6xl w-full max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-[#14532d] text-white flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 class="font-display text-lg sm:text-xl font-bold">
+            20-Question Individual Pupil Grid &amp; Topic Breakdown
+          </h3>
+          <p class="text-xs text-[#dcfce7]">
+            Click any cell to cycle ✓ Correct → ✗ Incorrect → — Unmarked · Click a question header (Q1–Q20) to jump to it
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="copyCheckUpNotes()"
+            class="px-3 py-1.5 rounded-xl bg-amber-300 hover:bg-amber-200 text-slate-950 text-xs font-extrabold transition"
+          >
+            📋 Copy Report
+          </button>
+          <button
+            type="button"
+            onclick="closeIndividualGridModal()"
+            class="px-3 py-1.5 rounded-xl bg-[#166534] hover:bg-[#15803d] border border-[#86efac]/40 text-white text-xs font-bold transition"
+          >
+            Close ✕
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-auto space-y-5 flex-1">
+        <!-- Pupil Score & Topic Breakdown Cards -->
+        <div id="modalPupilBreakdownCards" class="grid grid-cols-1 md:grid-cols-3 gap-3.5"></div>
+
+        <!-- 20-Question Matrix Table -->
+        <div class="overflow-x-auto rounded-2xl border-2 border-[#bbf7d0]">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-[#f0fdf4] border-b-2 border-[#86efac] text-[#14532d]">
+                <th class="py-2.5 px-3 font-extrabold sticky left-0 bg-[#f0fdf4] z-10 min-w-[155px]">Pupil</th>
+                <th class="py-2.5 px-2.5 font-extrabold text-center min-w-[82px]">Score</th>
+                <th class="py-2.5 px-2 font-extrabold text-center min-w-[130px]">Missed Qs</th>
+                <th id="matrixQuestionHeadersContainer" class="contents"></th>
+              </tr>
+            </thead>
+            <tbody id="individualMatrixBody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST BANNER -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div class="bg-[#14532d] text-white border-2 border-[#bbf7d0] px-4 py-3 rounded-2xl text-xs sm:text-sm font-extrabold flex items-center gap-2">
+      <span>✓</span>
+      <span id="toastMessage">Copied!</span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * P5 DECEMBER MATHS CHECK-UP — INTERACTIVE 20-QUESTION CLASS HUB
+     * Northern Ireland Primary 5 (December Check-Up)
+     * Core priority: Bonds to 20 & Bridging (Q1–Q5)
+     * Broad P5 foundations: Place Value & Boundaries (Q6–Q10),
+     * Inverse & Vocabulary (Q11–Q15), Fractions, Time & Measures (Q16–Q19),
+     * and 1 light Times Tables check (Q20).
+     * =========================================================================
+     */
+
+    const STRANDS = [
+      { id: "all", label: "All 20" },
+      { id: "bonds20", label: "Bonds to 20 (Core Focus)" },
+      { id: "place_value", label: "Place Value & Boundaries" },
+      { id: "inverse_vocab", label: "Inverse & Vocabulary" },
+      { id: "ftm_tables", label: "Fractions, Time & Measures" }
+    ];
+
+    const QUESTIONS = [
+      // ==================== BONDS TO 20 & BRIDGING (CORE PRIORITY: Q1–Q5) ====================
+      {
+        num: 1,
+        strand: "bonds20",
+        strandLabel: "Bonds to 20 & Bridging (Core Focus)",
+        skill: "Number Bonds to 20 (Complement to 20)",
+        prompt: "You have 14 counters. How many more counters do you need to make 20 altogether?",
+        equation: "14 + [ ? ] = 20",
+        cue: "Show a 20-frame (two full 10-frames) with 14 counters filled: 10 in the top frame and 4 in the bottom frame.",
+        answer: "6",
+        strategy: "From 14, it takes 6 more to reach 10 in the second frame (4 + 6 = 10), making 20 altogether.",
+        misconception: "Counting on past 20 or guessing 10 because the question mentions '10' in the ten-frame."
+      },
+      {
+        num: 2,
+        strand: "bonds20",
+        strandLabel: "Bonds to 20 & Bridging (Core Focus)",
+        skill: "Bonds to 20 (Reversed Equals)",
+        prompt: "What number goes in the box so both sides of the equals sign equal 20?",
+        equation: "20 = 13 + [ ? ]",
+        cue: "Remind pupils that '=' means 'the same value on both sides'—start with 13 and hop to 20.",
+        answer: "7",
+        strategy: "13 + 7 = 20 (3 makes 16... wait: 13 + 7 = 20; 3 + 7 = 10, plus the 10 gives 20).",
+        misconception: "Treating '=' as 'put the total next' and writing 33 (adding 20 + 13) or 10."
+      },
+      {
+        num: 3,
+        strand: "bonds20",
+        strandLabel: "Bonds to 20 & Bridging (Core Focus)",
+        skill: "Bridging Through 10 (Addition)",
+        prompt: "Start at 8 and add 7. How can you hop through 10 to find the total?",
+        equation: "8 + 7 = [ ? ]",
+        cue: "Use two 10-frames: put 8 counters on the first frame, then split the 7 into 2 + 5 to fill 10 first.",
+        answer: "15",
+        strategy: "8 + 2 = 10 to fill the first ten, then add the remaining 5 from 7: 10 + 5 = 15.",
+        misconception: "Counting up one-by-one from 1 or 8 on fingers and losing track of the 7 hops."
+      },
+      {
+        num: 4,
+        strand: "bonds20",
+        strandLabel: "Bonds to 20 & Bridging (Core Focus)",
+        skill: "Bridging Back Through 10 (Subtraction)",
+        prompt: "You have 15 stickers and give away 6. Jump back to 10 first—where do you land?",
+        equation: "15 − 6 = [ ? ]",
+        cue: "Draw a number line from 8 to 16 with 10 marked clearly: hop back 5 to 10, then back 1 more.",
+        answer: "9",
+        strategy: "Split 6 into 5 + 1: 15 − 5 = 10, then 10 − 1 = 9.",
+        misconception: "Adding 15 + 6 = 21 or hopping forward instead of subtracting."
+      },
+      {
+        num: 5,
+        strand: "bonds20",
+        strandLabel: "Bonds to 20 & Bridging (Core Focus)",
+        skill: "Bridging Through 10 to Reach Teens",
+        prompt: "9 apples are in a bowl and 6 more are added. How many apples altogether?",
+        equation: "9 + 6 = [ ? ]",
+        cue: "Show 9 in a ten-frame: just 1 space needed to make 10, leaving 5 from the 6.",
+        answer: "15",
+        strategy: "9 + 1 = 10, and 10 + 5 = 15.",
+        misconception: "Writing 16 (adding 1 too many) or 6."
+      },
+
+      // ==================== PLACE VALUE & BOUNDARIES (Q6–Q10) ====================
+      {
+        num: 6,
+        strand: "place_value",
+        strandLabel: "Place Value & Boundaries",
+        skill: "3-Digit Place Value (Hundreds, Tens & Ones)",
+        prompt: "In the number 248, what is the value of the digit 4?",
+        equation: "248  →  4 = [ ? ]",
+        cue: "Display Place Value headings: Hundreds | Tens | Ones. Ask which column the 4 sits in.",
+        answer: "40 (4 tens)",
+        strategy: "The 4 is in the tens column, so it stands for 4 tens = 40, not 4.",
+        misconception: "Saying '4' (naming the digit rather than its place value) or '400'."
+      },
+      {
+        num: 7,
+        strand: "place_value",
+        strandLabel: "Place Value & Boundaries",
+        skill: "Building Numbers From Tens & Ones",
+        prompt: "Make the number that has 5 tens and 2 ones.",
+        equation: "5 tens + 2 ones = [ ? ]",
+        cue: "Use 5 ten-rods (or bundles of 10) and 2 single ones cubes—avoid reversed order confusion.",
+        answer: "52",
+        strategy: "5 tens = 50 and 2 ones = 2; 50 + 2 = 52.",
+        misconception: "Reversing digits to write 25 or adding 5 + 2 = 7."
+      },
+      {
+        num: 8,
+        strand: "place_value",
+        strandLabel: "Place Value & Boundaries",
+        skill: "Non-Standard Partitioning",
+        prompt: "64 can be split into 50 and how many more?",
+        equation: "64 = 50 + [ ? ]",
+        cue: "Show 64 as 6 tens and 4 ones, then trade 1 ten into 10 ones so only 5 tens remain.",
+        answer: "14",
+        strategy: "64 is 5 tens (50) plus 1 ten and 4 ones (14): 50 + 14 = 64.",
+        misconception: "Writing 4 (forgetting the 10 traded from the tens column) or 114."
+      },
+      {
+        num: 9,
+        strand: "place_value",
+        strandLabel: "Place Value & Boundaries",
+        skill: "10 More / 10 Less Within 100",
+        prompt: "What number is 10 more than 43?",
+        equation: "43 + 10 = [ ? ]",
+        cue: "Use a tens/ones mat: add one extra ten-rod to 43 and check what changes.",
+        answer: "53",
+        strategy: "Adding 10 increases the tens digit from 4 to 5 while the ones digit (3) stays the same: 53.",
+        misconception: "Changing the ones digit (e.g., 44 or 50) or adding 100."
+      },
+      {
+        num: 10,
+        strand: "place_value",
+        strandLabel: "Place Value & Boundaries",
+        skill: "Decade Boundaries (1 Less Across a Ten)",
+        prompt: "Count back 1 from 40. What number comes right before 40?",
+        equation: "40 − 1 = [ ? ]",
+        cue: "Show 4 ten-bundles (40): open up 1 bundle of 10 and take 1 away—how many full tens are left?",
+        answer: "39",
+        strategy: "1 less than 40 drops down into the 30s decade: 3 tens and 9 ones = 39.",
+        misconception: "Saying 41 (counting up instead of back) or 30 / 34 (losing track of the 9 ones)."
+      },
+
+      // ==================== INVERSE & VOCABULARY (Q11–Q15) ====================
+      {
+        num: 11,
+        strand: "inverse_vocab",
+        strandLabel: "Inverse & Vocabulary",
+        skill: "Mental Addition & Subtraction (Within 100)",
+        prompt: "Work out 36 + 20 in your head.",
+        equation: "36 + 20 = [ ? ]",
+        cue: "Start at 36 and add two jumps of 10 (46, 56).",
+        answer: "56",
+        strategy: "30 + 20 = 50, plus 6 ones = 56.",
+        misconception: "Adding 20 to the ones digit (38) or forgetting the 6 ones (50)."
+      },
+      {
+        num: 12,
+        strand: "inverse_vocab",
+        strandLabel: "Inverse & Vocabulary",
+        skill: "Inverse & Missing-Box Equations",
+        prompt: "Find the missing number in the box.",
+        equation: "12 + [ ? ] = 19",
+        cue: "Ask: 'How many hops from 12 up to 19?' or '19 take away 12'.",
+        answer: "7",
+        strategy: "Count on from 12 to 19 (7 steps) or use the inverse 19 − 12 = 7.",
+        misconception: "Adding 12 + 19 = 31 because of the '+' sign in the sentence."
+      },
+      {
+        num: 13,
+        strand: "inverse_vocab",
+        strandLabel: "Inverse & Vocabulary",
+        skill: "Maths Vocabulary: 'Difference'",
+        prompt: "What is the difference between 18 and 11?",
+        equation: "Difference between 18 and 11 = [ ? ]",
+        cue: "Draw two bars of length 18 and 11—'difference' means the gap between them.",
+        answer: "7",
+        strategy: "The gap from 11 up to 18 is 7 (18 − 11 = 7).",
+        misconception: "Not knowing what 'difference' means or adding 18 + 11 = 29."
+      },
+      {
+        num: 14,
+        strand: "inverse_vocab",
+        strandLabel: "Inverse & Vocabulary",
+        skill: "Maths Vocabulary: 'Remaining' (2-Step Context)",
+        prompt: "There are 17 buns on a tray. 5 are eaten and 2 more are eaten. How many remain?",
+        equation: "17 − 5 − 2 = [ ? ]",
+        cue: "Circle the key words 'eaten' and 'remain' on the board with the Pen Overlay.",
+        answer: "10",
+        strategy: "First 17 − 5 = 12, then 12 − 2 = 10 remaining (or 5 + 2 = 7 eaten, 17 − 7 = 10).",
+        misconception: "Only doing the first subtraction (12) or adding the eaten buns onto 17."
+      },
+      {
+        num: 15,
+        strand: "inverse_vocab",
+        strandLabel: "Inverse & Vocabulary",
+        skill: "Odd & Even Numbers",
+        prompt: "Is 8 an odd or even number? How can you tell?",
+        equation: "8  →  Odd or Even?",
+        cue: "Show 8 counters arranged in pairs (2, 4, 6, 8) to check if any are left over unpaired.",
+        answer: "Even",
+        strategy: "8 can be shared into two equal groups of 4 or paired up with none left over, and it ends in 8.",
+        misconception: "Calling an even number 'odd' or confusing 'difference' with 'odd/even'."
+      },
+
+      // ==================== FRACTIONS, TIME & MEASURES + 1 LIGHT TABLES CHECK (Q16–Q20) ====================
+      {
+        num: 16,
+        strand: "ftm_tables",
+        strandLabel: "Fractions, Time & Measures",
+        skill: "Simple Fractions: Halves & Quarters",
+        prompt: "What is 1/2 of 12, and what is 1/4 of 12?",
+        equation: "1/2 of 12 = [ ? ]   |   1/4 of 12 = [ ? ]",
+        cue: "Split 12 cubes into 2 equal groups first (half), then split each half into 2 again (quarters).",
+        answer: "1/2 of 12 is 6;  1/4 of 12 is 3",
+        strategy: "Half of 12 is 6; a quarter is half of a half, so half of 6 is 3.",
+        misconception: "Writing 1/2 of 12 is 2 or thinking a quarter is bigger than a half."
+      },
+      {
+        num: 17,
+        strand: "ftm_tables",
+        strandLabel: "Fractions, Time & Measures",
+        skill: "Reading Clocks (O'Clock, Half Past, Quarter Past)",
+        prompt: "The short hour hand is just past 3 and the long minute hand points to 3. What time is it?",
+        equation: "Hour hand past 3 · Minute hand on 3 = [ ? ]",
+        cue: "Sketch a quick clock face with the Pen Overlay showing hands at 3 and 3.",
+        answer: "Quarter past 3 (3:15)",
+        strategy: "When the minute hand is at 3 (15 minutes past the hour), it is quarter past 3.",
+        misconception: "Saying '3 o'clock' or 'half past 3' (reading the minute hand as 30 instead of 15)."
+      },
+      {
+        num: 18,
+        strand: "ftm_tables",
+        strandLabel: "Fractions, Time & Measures",
+        skill: "Measurement: Length & Mass (cm/m, g/kg)",
+        prompt: "A ribbon is 1 metre long. You cut off 35 cm. How many cm of ribbon are left?",
+        equation: "100 cm − 35 cm = [ ? ] cm",
+        cue: "Remind pupils: 1 metre = 100 centimetres (bond to 100 helper: 35 + 5 = 40, plus 60 = 100).",
+        answer: "65 cm",
+        strategy: "1 m = 100 cm. From 35 cm to 100 cm: 35 + 5 = 40, then + 60 = 100, so 5 + 60 = 65 cm.",
+        misconception: "Forgetting 1 m = 100 cm or subtracting 35 from 10 instead of 100."
+      },
+      {
+        num: 19,
+        strand: "ftm_tables",
+        strandLabel: "Fractions, Time & Measures",
+        skill: "Money in £ and p (Change & Totals)",
+        prompt: "A snack costs 65p. You pay with a £1 coin. How much change do you get?",
+        equation: "£1.00 − 65p = [ ? ]p",
+        cue: "Remind pupils that £1 = 100p—count on from 65p up to 100p.",
+        answer: "35p",
+        strategy: "£1.00 = 100p. Count on from 65p: 65p + 5p = 70p, then + 30p = 100p (35p change).",
+        misconception: "Thinking £1 is 10p or doing 65 − 10 = 55p."
+      },
+      {
+        num: 20,
+        strand: "ftm_tables",
+        strandLabel: "Times Tables (Light Check)",
+        skill: "Light Times Tables / Equal Groups Check (2s, 5s, 10s)",
+        prompt: "4 bags each have 5 apples. How many apples altogether?",
+        equation: "4 × 5 = [ ? ]",
+        cue: "Light check—skip-count in 5s ('5, 10, 15, 20') across 4 bags rather than heavy times-table drill.",
+        answer: "20",
+        strategy: "4 groups of 5: skip-count 5, 10, 15, 20 = 20 apples.",
+        misconception: "Adding 4 + 5 = 9 instead of 4 groups of 5."
+      }
+    ];
+
+    const GROUP_PUPILS = ["Sofia", "Mya", "Orlaith-Louise"];
+    const DEFAULT_ROSTER = ["Sofia Cacace", "Mya Neeson-Henry", "Orlaith-Louise Finlay"];
+    const CHECKUP_STORAGE_KEY = "ni_p5_december_checkup_v2";
+    const GROUP_STATUSES = [
+      { id: "none", label: "—", cls: "bg-slate-100 text-slate-500 border-slate-300" },
+      { id: "got_it", label: "✓ Got It", cls: "bg-[#dcfce7] text-[#14532d] border-[#14532d]" },
+      { id: "scaffold", label: "🖐️ Scaffold", cls: "bg-sky-100 text-sky-900 border-sky-400" },
+      { id: "trap", label: "⚠️ Trap", cls: "bg-amber-200 text-amber-950 border-amber-500" }
+    ];
+
+    // ==================== STATE ====================
+    let state = {
+      activeStrand: "all",
+      currentQuestionNum: 1,
+      revealed: false,
+      focusSummaryOpen: true,
+      trackerContext: "class", // "class" | "group"
+      roster: [...DEFAULT_ROSTER],
+      individualMarks: {}, // { [pupilName]: { [qNum]: 'correct' | 'incorrect' | null } }
+      individualNotes: {}, // { [pupilName]: { [qNum]: string } }
+      openIndividualNoteKey: null,
+      rosterEditorOpen: false,
+      tallies: {}, // { [qNum]: { gotIt: 0, scaffold: 0, trap: 0 } }
+      groupStatuses: {}, // { [qNum]: { Sofia: 'none', Mya: 'none', 'Orlaith-Louise': 'none' } }
+      notes: {}, // { [qNum]: string }
+      penEnabled: false,
+      penTool: "pen", // "pen" | "eraser"
+      penInk: "#dc2626",
+      penDrawing: false
+    };
+
+    function ensurePupilInMaps(pupilName) {
+      if (!state.individualMarks[pupilName]) {
+        state.individualMarks[pupilName] = {};
+      }
+      if (!state.individualNotes[pupilName]) {
+        state.individualNotes[pupilName] = {};
+      }
+      QUESTIONS.forEach(q => {
+        if (state.individualMarks[pupilName][q.num] === undefined) {
+          state.individualMarks[pupilName][q.num] = null;
+        }
+        if (state.individualNotes[pupilName][q.num] === undefined) {
+          state.individualNotes[pupilName][q.num] = "";
+        }
+      });
+    }
+
+    function initStateMaps() {
+      QUESTIONS.forEach(q => {
+        if (!state.tallies[q.num]) state.tallies[q.num] = { gotIt: 0, scaffold: 0, trap: 0 };
+        if (!state.groupStatuses[q.num]) {
+          state.groupStatuses[q.num] = {
+            Sofia: "none",
+            Mya: "none",
+            "Orlaith-Louise": "none"
+          };
+        }
+        if (state.notes[q.num] === undefined) state.notes[q.num] = "";
+      });
+      if (!Array.isArray(state.roster) || state.roster.length === 0) {
+        state.roster = [...DEFAULT_ROSTER];
+      }
+      state.roster.forEach(ensurePupilInMaps);
+    }
+
+    function saveCheckupState() {
+      try {
+        localStorage.setItem(CHECKUP_STORAGE_KEY, JSON.stringify({
+          currentQuestionNum: state.currentQuestionNum,
+          roster: state.roster,
+          individualMarks: state.individualMarks,
+          individualNotes: state.individualNotes,
+          tallies: state.tallies,
+          groupStatuses: state.groupStatuses,
+          notes: state.notes
+        }));
+      } catch (e) {}
+    }
+
+    function loadCheckupState() {
+      try {
+        const raw = localStorage.getItem(CHECKUP_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          if (parsed.currentQuestionNum) state.currentQuestionNum = parsed.currentQuestionNum;
+          if (Array.isArray(parsed.roster) && parsed.roster.length > 0) state.roster = parsed.roster;
+          if (parsed.individualMarks) state.individualMarks = parsed.individualMarks;
+          if (parsed.individualNotes) state.individualNotes = parsed.individualNotes;
+          if (parsed.tallies) state.tallies = parsed.tallies;
+          if (parsed.groupStatuses) state.groupStatuses = parsed.groupStatuses;
+          if (parsed.notes) state.notes = parsed.notes;
+        }
+      } catch (e) {}
+    }
+
+    function getPupilSummaryStats(pupilName) {
+      ensurePupilInMaps(pupilName);
+      let correctCount = 0;
+      let incorrectCount = 0;
+      let markedCount = 0;
+      const missedQuestions = [];
+      const strandTotals = {};
+      const strandCorrect = {};
+
+      STRANDS.filter(s => s.id !== "all").forEach(s => {
+        strandTotals[s.id] = 0;
+        strandCorrect[s.id] = 0;
+      });
+
+      QUESTIONS.forEach(q => {
+        strandTotals[q.strand] = (strandTotals[q.strand] || 0) + 1;
+        const m = state.individualMarks[pupilName][q.num];
+        if (m === "correct") {
+          correctCount++;
+          markedCount++;
+          strandCorrect[q.strand] = (strandCorrect[q.strand] || 0) + 1;
+        } else if (m === "incorrect") {
+          incorrectCount++;
+          markedCount++;
+          missedQuestions.push(`Q${q.num}`);
+        }
+      });
+
+      const pct = markedCount > 0 ? Math.round((correctCount / markedCount) * 100) : 0;
+      const overallPct = Math.round((correctCount / QUESTIONS.length) * 100);
+
+      const strandBreakdown = STRANDS.filter(s => s.id !== "all").map(s => {
+        const tot = strandTotals[s.id] || 0;
+        const cor = strandCorrect[s.id] || 0;
+        return {
+          id: s.id,
+          label: s.label,
+          correct: cor,
+          total: tot
+        };
+      });
+
+      const strengths = strandBreakdown.filter(b => b.correct > 0 && b.correct === b.total).map(b => b.label);
+      const needsWork = strandBreakdown.filter(b => b.correct < b.total).map(b => `${b.label} (${b.correct}/${b.total})`);
+
+      return {
+        correctCount,
+        incorrectCount,
+        markedCount,
+        pct,
+        overallPct,
+        missedQuestions,
+        strandBreakdown,
+        strengths,
+        needsWork
+      };
+    }
+
+    function setIndividualMark(pupilName, qNum, statusVal) {
+      ensurePupilInMaps(pupilName);
+      state.individualMarks[pupilName][qNum] = statusVal;
+      saveCheckupState();
+      renderIndividualQuestionStrip();
+      if (!document.getElementById("individualGridModal").classList.contains("hidden")) {
+        renderIndividualGridModal();
+      }
+    }
+
+    function cycleIndividualMark(pupilName, qNum) {
+      ensurePupilInMaps(pupilName);
+      const cur = state.individualMarks[pupilName][qNum] || null;
+      const next = cur === null ? "correct" : cur === "correct" ? "incorrect" : null;
+      state.individualMarks[pupilName][qNum] = next;
+      saveCheckupState();
+      renderIndividualQuestionStrip();
+      renderIndividualGridModal();
+    }
+
+    function toggleIndividualNoteBox(pupilName, qNum) {
+      const key = `${pupilName}::${qNum}`;
+      state.openIndividualNoteKey = state.openIndividualNoteKey === key ? null : key;
+      renderIndividualQuestionStrip();
+    }
+
+    function updateIndividualNote(pupilName, qNum, val) {
+      ensurePupilInMaps(pupilName);
+      state.individualNotes[pupilName][qNum] = val;
+      saveCheckupState();
+    }
+
+    function toggleRosterEditor() {
+      state.rosterEditorOpen = !state.rosterEditorOpen;
+      document.getElementById("rosterManagerBar").classList.toggle("hidden", !state.rosterEditorOpen);
+      renderRosterChips();
+    }
+
+    function addPupilToRoster() {
+      const input = document.getElementById("newPupilNameInput");
+      const name = (input.value || "").trim();
+      if (!name) return;
+      if (!state.roster.includes(name)) {
+        state.roster.push(name);
+        ensurePupilInMaps(name);
+        saveCheckupState();
+        renderIndividualQuestionStrip();
+        renderRosterChips();
+        showToast(`Added ${name} to individual check.`);
+      }
+      input.value = "";
+    }
+
+    function removePupilFromRoster(pupilName) {
+      if (state.roster.length <= 1) {
+        showToast("Keep at least one pupil in the list.");
+        return;
+      }
+      state.roster = state.roster.filter(p => p !== pupilName);
+      saveCheckupState();
+      renderIndividualQuestionStrip();
+      renderRosterChips();
+    }
+
+    function restoreDefaultGroupRoster() {
+      state.roster = [...DEFAULT_ROSTER];
+      state.roster.forEach(ensurePupilInMaps);
+      saveCheckupState();
+      renderIndividualQuestionStrip();
+      renderRosterChips();
+      showToast("Restored Sofia Cacace, Mya Neeson-Henry & Orlaith-Louise Finlay.");
+    }
+
+    function renderRosterChips() {
+      const container = document.getElementById("rosterChipsList");
+      if (!container) return;
+      container.innerHTML = state.roster.map(name => `
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-[#86efac] font-bold text-[#14532d]">
+          <span>${name}</span>
+          <button
+            type="button"
+            onclick="removePupilFromRoster('${name.replace(/'/g, "\\'")}')"
+            class="text-rose-700 hover:text-rose-900 font-extrabold"
+            title="Remove ${name}"
+          >
+            ✕
+          </button>
+        </span>
+      `).join("");
+    }
+
+    function renderIndividualQuestionStrip() {
+      const q = getCurrentQuestion();
+      document.getElementById("indCheckQLabel").textContent = `Q${q.num}`;
+      const strip = document.getElementById("individualQuestionStrip");
+      if (!strip) return;
+
+      strip.innerHTML = state.roster.map(pupilName => {
+        ensurePupilInMaps(pupilName);
+        const mark = state.individualMarks[pupilName][q.num] || null;
+        const noteText = state.individualNotes[pupilName][q.num] || "";
+        const noteKey = `${pupilName}::${q.num}`;
+        const noteOpen = state.openIndividualNoteKey === noteKey || Boolean(noteText.trim());
+        const stats = getPupilSummaryStats(pupilName);
+
+        const correctCls = mark === "correct"
+          ? "bg-[#14532d] text-white border-[#14532d]"
+          : "bg-white hover:bg-[#f0fdf4] text-[#14532d] border-[#86efac]";
+        const incorrectCls = mark === "incorrect"
+          ? "bg-rose-600 text-white border-rose-600"
+          : "bg-white hover:bg-rose-50 text-rose-700 border-rose-300";
+        const unmarkedCls = mark === null
+          ? "bg-slate-200 text-slate-800 border-slate-400"
+          : "bg-white hover:bg-slate-100 text-slate-600 border-slate-300";
+
+        return `
+          <div class="p-2.5 rounded-2xl bg-[#f4f7f4] border border-[#bbf7d0] space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-extrabold text-xs sm:text-sm text-slate-900">${pupilName}</span>
+                <span class="px-2 py-0.5 rounded-full bg-white border border-[#86efac] text-[11px] font-extrabold text-[#14532d]">
+                  ${stats.correctCount}/20 (${stats.overallPct}%)
+                </span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick="setIndividualMark('${pupilName.replace(/'/g, "\\'")}', ${q.num}, 'correct')"
+                  class="px-3 py-1.5 rounded-xl border-2 text-xs font-extrabold transition ${correctCls}"
+                >
+                  ✓ Correct
+                </button>
+                <button
+                  type="button"
+                  onclick="setIndividualMark('${pupilName.replace(/'/g, "\\'")}', ${q.num}, 'incorrect')"
+                  class="px-3 py-1.5 rounded-xl border-2 text-xs font-extrabold transition ${incorrectCls}"
+                >
+                  ✗ Incorrect
+                </button>
+                <button
+                  type="button"
+                  onclick="setIndividualMark('${pupilName.replace(/'/g, "\\'")}', ${q.num}, null)"
+                  class="px-2.5 py-1.5 rounded-xl border-2 text-xs font-extrabold transition ${unmarkedCls}"
+                >
+                  — Unmarked
+                </button>
+                <button
+                  type="button"
+                  onclick="toggleIndividualNoteBox('${pupilName.replace(/'/g, "\\'")}', ${q.num})"
+                  class="px-2 py-1.5 rounded-xl bg-white hover:bg-amber-50 border border-slate-300 text-xs font-bold text-slate-700"
+                  title="Add strategy/error note for ${pupilName} on Q${q.num}"
+                >
+                  📝
+                </button>
+              </div>
+            </div>
+
+            ${noteOpen ? `
+              <input
+                type="text"
+                value="${noteText.replace(/"/g, "&quot;")}"
+                oninput="updateIndividualNote('${pupilName.replace(/'/g, "\\'")}', ${q.num}, this.value)"
+                placeholder="Strategy or error note for ${pupilName} on Q${q.num}..."
+                class="w-full rounded-xl border border-slate-300 focus:border-[#14532d] focus:outline-none px-3 py-1.5 text-xs bg-white text-slate-800"
+              />
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openIndividualGridModal() {
+      renderIndividualGridModal();
+      document.getElementById("individualGridModal").classList.remove("hidden");
+    }
+
+    function closeIndividualGridModal() {
+      document.getElementById("individualGridModal").classList.add("hidden");
+    }
+
+    function renderIndividualGridModal() {
+      const cardsContainer = document.getElementById("modalPupilBreakdownCards");
+      const headersContainer = document.getElementById("matrixQuestionHeadersContainer");
+      const bodyContainer = document.getElementById("individualMatrixBody");
+
+      cardsContainer.innerHTML = state.roster.map(pupilName => {
+        const s = getPupilSummaryStats(pupilName);
+        return `
+          <div class="p-3.5 rounded-2xl bg-[#f4f7f4] border-2 border-[#bbf7d0] space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h4 class="font-extrabold text-sm text-slate-900">${pupilName}</h4>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#14532d] text-white font-display text-xs font-bold">
+                ${s.correctCount}/20 (${s.overallPct}%)
+              </span>
+            </div>
+            <div class="text-xs text-slate-700">
+              <span class="font-bold text-rose-700">Missed (${s.incorrectCount}):</span>
+              ${s.missedQuestions.length ? s.missedQuestions.join(", ") : "None marked yet"}
+            </div>
+            <div class="space-y-1 pt-1 border-t border-slate-200">
+              ${s.strandBreakdown.map(sb => `
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="text-slate-700 truncate pr-2">${sb.label}</span>
+                  <span class="font-extrabold text-[#14532d] shrink-0">${sb.correct}/${sb.total}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      headersContainer.innerHTML = QUESTIONS.map(q => `
+        <th class="py-2 px-1.5 font-extrabold text-center min-w-[36px]">
+          <button
+            type="button"
+            onclick="closeIndividualGridModal(); jumpToQuestion(${q.num});"
+            class="px-1.5 py-0.5 rounded-lg hover:bg-[#14532d] hover:text-white transition"
+            title="Jump to Q${q.num}: ${q.skill}"
+          >
+            Q${q.num}
+          </button>
+        </th>
+      `).join("");
+
+      bodyContainer.innerHTML = state.roster.map(pupilName => {
+        ensurePupilInMaps(pupilName);
+        const s = getPupilSummaryStats(pupilName);
+        const cellsHtml = QUESTIONS.map(q => {
+          const m = state.individualMarks[pupilName][q.num] || null;
+          let cellCls = "bg-slate-50 text-slate-400 border-slate-200 hover:bg-slate-100";
+          let symbol = "·";
+          if (m === "correct") {
+            cellCls = "bg-[#dcfce7] text-[#14532d] border-[#14532d] font-extrabold";
+            symbol = "✓";
+          } else if (m === "incorrect") {
+            cellCls = "bg-rose-100 text-rose-700 border-rose-400 font-extrabold";
+            symbol = "✗";
+          }
+          return `
+            <td class="py-1.5 px-1 text-center">
+              <button
+                type="button"
+                onclick="cycleIndividualMark('${pupilName.replace(/'/g, "\\'")}', ${q.num})"
+                class="w-7 h-7 rounded-lg border text-xs transition ${cellCls}"
+                title="${pupilName} · Q${q.num} (${q.skill}) — tap to cycle"
+              >
+                ${symbol}
+              </button>
+            </td>
+          `;
+        }).join("");
+
+        return `
+          <tr class="hover:bg-[#f0fdf4]/50">
+            <td class="py-2 px-3 font-extrabold text-slate-900 sticky left-0 bg-white z-10 whitespace-nowrap">${pupilName}</td>
+            <td class="py-2 px-2 text-center font-extrabold text-[#14532d] whitespace-nowrap">${s.correctCount}/20 (${s.overallPct}%)</td>
+            <td class="py-2 px-2 text-center text-rose-700 font-bold">${s.missedQuestions.length ? s.missedQuestions.join(", ") : "—"}</td>
+            ${cellsHtml}
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function getFilteredQuestions() {
+      if (state.activeStrand === "all") return QUESTIONS;
+      return QUESTIONS.filter(q => q.strand === state.activeStrand);
+    }
+
+    function getCurrentQuestion() {
+      return QUESTIONS.find(q => q.num === state.currentQuestionNum) || QUESTIONS[0];
+    }
+
+    function renderAll() {
+      renderStrandFilters();
+      renderQuestionJumpPills();
+      renderQuestionStage();
+      renderIndividualQuestionStrip();
+      renderPulseTracker();
+    }
+
+    function toggleFocusSummary() {
+      state.focusSummaryOpen = !state.focusSummaryOpen;
+      const banner = document.getElementById("focusSummaryBanner");
+      if (state.focusSummaryOpen) {
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
+    function selectStrand(strandId) {
+      state.activeStrand = strandId;
+      state.revealed = false;
+      const filtered = getFilteredQuestions();
+      if (!filtered.some(q => q.num === state.currentQuestionNum) && filtered.length > 0) {
+        state.currentQuestionNum = filtered[0].num;
+      }
+      renderAll();
+    }
+
+    function renderStrandFilters() {
+      const container = document.getElementById("strandFilterContainer");
+      container.innerHTML = STRANDS.map(s => {
+        const active = state.activeStrand === s.id;
+        return `
+          <button
+            type="button"
+            onclick="selectStrand('${s.id}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 transition ${
+              active
+                ? "bg-[#14532d] border-[#14532d] text-white"
+                : "bg-[#f4f7f4] hover:bg-[#f0fdf4] border-[#bbf7d0] text-slate-800"
+            }"
+          >
+            ${s.label}
+          </button>
+        `;
+      }).join("");
+
+      const filtered = getFilteredQuestions();
+      document.getElementById("filteredCountBadge").textContent =
+        `Showing ${filtered.length} of ${QUESTIONS.length} Questions`;
+    }
+
+    function jumpToQuestion(qNum) {
+      state.currentQuestionNum = qNum;
+      state.revealed = false;
+      renderAll();
+    }
+
+    function stepFilteredQuestion(delta) {
+      const filtered = getFilteredQuestions();
+      if (filtered.length === 0) return;
+      const idx = filtered.findIndex(q => q.num === state.currentQuestionNum);
+      const nextIdx = idx === -1 ? 0 : (idx + delta + filtered.length) % filtered.length;
+      state.currentQuestionNum = filtered[nextIdx].num;
+      state.revealed = false;
+      renderAll();
+    }
+
+    function renderQuestionJumpPills() {
+      const container = document.getElementById("questionJumpContainer");
+      const filteredNums = new Set(getFilteredQuestions().map(q => q.num));
+
+      container.innerHTML = QUESTIONS.map(q => {
+        const isCurrent = q.num === state.currentQuestionNum;
+        const inFilter = filteredNums.has(q.num);
+        const t = state.tallies[q.num];
+        const hasTally = t && (t.gotIt + t.scaffold + t.trap > 0);
+
+        let cls = "bg-white border-slate-200 text-slate-700 hover:border-[#86efac]";
+        if (!inFilter) {
+          cls = "bg-slate-100 border-slate-200 text-slate-400 opacity-50";
+        }
+        if (isCurrent) {
+          cls = "bg-[#14532d] border-[#14532d] text-white";
+        }
+
+        return `
+          <button
+            type="button"
+            onclick="jumpToQuestion(${q.num})"
+            class="relative px-3 py-1.5 rounded-xl border-2 font-display text-xs font-bold shrink-0 transition ${cls}"
+            title="Q${q.num}: ${q.skill}"
+          >
+            Q${q.num}
+            ${hasTally && !isCurrent ? `<span class="ml-1 inline-block w-1.5 h-1.5 rounded-full bg-amber-400 align-middle"></span>` : ""}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderQuestionStage() {
+      const q = getCurrentQuestion();
+      const isBonds = q.strand === "bonds20";
+
+      document.getElementById("qNumberBadge").textContent = `Question ${q.num} of ${QUESTIONS.length}`;
+      const strandBadge = document.getElementById("qStrandBadge");
+      strandBadge.textContent = q.strandLabel;
+      strandBadge.className = isBonds
+        ? "px-3 py-1 rounded-xl bg-amber-200 border border-amber-400 text-amber-950 text-xs font-extrabold"
+        : "px-3 py-1 rounded-xl bg-[#f0fdf4] border border-[#86efac] text-[#14532d] text-xs font-extrabold";
+
+      document.getElementById("qSkillLabel").textContent = `Strand Check · ${q.skill}`;
+      document.getElementById("qPromptText").textContent = q.prompt;
+
+      const eqBox = document.getElementById("qEquationBox");
+      if (q.equation) {
+        eqBox.textContent = q.equation;
+        eqBox.classList.remove("hidden");
+      } else {
+        eqBox.classList.add("hidden");
+      }
+
+      document.getElementById("qTeacherCueText").textContent = q.cue;
+
+      // Strict No-Spoiler Reveal State
+      const concealedCard = document.getElementById("concealedAnswerCard");
+      const revealedCard = document.getElementById("revealedAnswerCard");
+      const btnIcon = document.getElementById("revealBtnIcon");
+      const btnLabel = document.getElementById("revealBtnLabel");
+
+      if (state.revealed) {
+        concealedCard.classList.add("hidden");
+        revealedCard.classList.remove("hidden");
+        document.getElementById("revealedAnswerValue").textContent = `Answer: ${q.answer}`;
+        document.getElementById("revealedStrategyText").textContent = q.strategy;
+        document.getElementById("revealedMisconceptionText").textContent = q.misconception;
+        btnIcon.textContent = "🙈";
+        btnLabel.textContent = "Hide Answer";
+      } else {
+        concealedCard.classList.remove("hidden");
+        revealedCard.classList.add("hidden");
+        btnIcon.textContent = "👁️";
+        btnLabel.textContent = "Reveal Answer & Strategy";
+      }
+
+      if (state.penEnabled) {
+        setTimeout(() => resizePenCanvas(true), 20);
+      }
+    }
+
+    function toggleAnswerReveal() {
+      state.revealed = !state.revealed;
+      renderQuestionStage();
+    }
+
+    // ==================== PEN OVERLAY ====================
+    function togglePenOverlay() {
+      state.penEnabled = !state.penEnabled;
+      const canvas = document.getElementById("penOverlayCanvas");
+      const tools = document.getElementById("penToolsGroup");
+      const btn = document.getElementById("penToggleBtn");
+
+      if (state.penEnabled) {
+        canvas.classList.remove("hidden");
+        tools.classList.remove("hidden");
+        tools.classList.add("flex");
+        btn.innerHTML = "<span>✏️ Pen Overlay: ON</span>";
+        btn.className = "px-3 py-1.5 rounded-xl border-2 border-amber-500 bg-amber-100 text-amber-950 text-xs font-extrabold transition flex items-center gap-1.5";
+        resizePenCanvas(true);
+      } else {
+        canvas.classList.add("hidden");
+        tools.classList.add("hidden");
+        tools.classList.remove("flex");
+        btn.innerHTML = "<span>✏️ Pen Overlay: OFF</span>";
+        btn.className = "px-3 py-1.5 rounded-xl border-2 border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-extrabold transition flex items-center gap-1.5";
+      }
+    }
+
+    function setPenTool(tool) {
+      state.penTool = tool;
+      document.getElementById("penModeBtn").className = tool === "pen"
+        ? "px-2 py-0.5 rounded-lg text-xs font-extrabold bg-[#14532d] text-white"
+        : "px-2 py-0.5 rounded-lg text-xs font-extrabold bg-white text-slate-800 border border-slate-300";
+      document.getElementById("eraserModeBtn").className = tool === "eraser"
+        ? "px-2 py-0.5 rounded-lg text-xs font-extrabold bg-[#14532d] text-white"
+        : "px-2 py-0.5 rounded-lg text-xs font-extrabold bg-white text-slate-800 border border-slate-300";
+    }
+
+    function setPenInk(hex) {
+      state.penInk = hex;
+      setPenTool("pen");
+    }
+
+    function resizePenCanvas(preserve) {
+      const box = document.getElementById("questionStageBox");
+      const canvas = document.getElementById("penOverlayCanvas");
+      if (!box || !canvas) return;
+      const w = box.clientWidth;
+      const h = box.clientHeight;
+      if (w === 0 || h === 0) return;
+
+      let temp = null;
+      if (preserve && canvas.width > 0 && canvas.height > 0) {
+        temp = document.createElement("canvas");
+        temp.width = canvas.width;
+        temp.height = canvas.height;
+        temp.getContext("2d").drawImage(canvas, 0, 0);
+      }
+      canvas.width = w;
+      canvas.height = h;
+      if (temp) {
+        canvas.getContext("2d").drawImage(temp, 0, 0, w, h);
+      }
+    }
+
+    function clearPenCanvas() {
+      const canvas = document.getElementById("penOverlayCanvas");
+      if (!canvas) return;
+      canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function initPenEvents() {
+      const canvas = document.getElementById("penOverlayCanvas");
+      const ctx = canvas.getContext("2d");
+
+      const getCoords = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: cx - rect.left, y: cy - rect.top };
+      };
+
+      const start = (e) => {
+        if (!state.penEnabled) return;
+        state.penDrawing = true;
+        const pt = getCoords(e);
+        ctx.beginPath();
+        ctx.moveTo(pt.x, pt.y);
+      };
+
+      const move = (e) => {
+        if (!state.penDrawing || !state.penEnabled) return;
+        if (e.cancelable) e.preventDefault();
+        const pt = getCoords(e);
+        ctx.save();
+        if (state.penTool === "eraser") {
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.lineWidth = 24;
+        } else {
+          ctx.globalCompositeOperation = "source-over";
+          ctx.strokeStyle = state.penInk;
+          ctx.lineWidth = 4;
+        }
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.lineTo(pt.x, pt.y);
+        ctx.stroke();
+        ctx.restore();
+      };
+
+      const stop = () => {
+        state.penDrawing = false;
+      };
+
+      canvas.addEventListener("mousedown", start);
+      canvas.addEventListener("mousemove", move);
+      window.addEventListener("mouseup", stop);
+      canvas.addEventListener("touchstart", start, { passive: false });
+      canvas.addEventListener("touchmove", move, { passive: false });
+      canvas.addEventListener("touchend", stop);
+    }
+
+    // ==================== LIVE CLASS / GROUP PULSE TRACKER ====================
+    function setTrackerContext(ctxMode) {
+      state.trackerContext = ctxMode;
+      document.getElementById("modeClassBtn").className = ctxMode === "class"
+        ? "px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[#14532d] text-white transition"
+        : "px-2.5 py-1 rounded-lg text-xs font-extrabold text-slate-700 hover:bg-white transition";
+      document.getElementById("modeGroupBtn").className = ctxMode === "group"
+        ? "px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[#14532d] text-white transition"
+        : "px-2.5 py-1 rounded-lg text-xs font-extrabold text-slate-700 hover:bg-white transition";
+
+      document.getElementById("classPulsePanel").classList.toggle("hidden", ctxMode !== "class");
+      document.getElementById("groupPulsePanel").classList.toggle("hidden", ctxMode !== "group");
+      renderPulseTracker();
+    }
+
+    function adjustClassTally(key, delta) {
+      const qNum = state.currentQuestionNum;
+      const cur = state.tallies[qNum][key] || 0;
+      state.tallies[qNum][key] = Math.max(0, cur + delta);
+      renderPulseTracker();
+      renderQuestionJumpPills();
+    }
+
+    function clearCurrentQuestionTally() {
+      const qNum = state.currentQuestionNum;
+      state.tallies[qNum] = { gotIt: 0, scaffold: 0, trap: 0 };
+      renderPulseTracker();
+      renderQuestionJumpPills();
+    }
+
+    function resetAllTallies() {
+      state.tallies = {};
+      state.groupStatuses = {};
+      state.notes = {};
+      state.individualMarks = {};
+      state.individualNotes = {};
+      initStateMaps();
+      saveCheckupState();
+      renderAll();
+      showToast("All 20 question tallies & individual marks cleared.");
+    }
+
+    function cycleGroupPupilStatus(pupilName) {
+      const qNum = state.currentQuestionNum;
+      const currentId = state.groupStatuses[qNum][pupilName] || "none";
+      const idx = GROUP_STATUSES.findIndex(st => st.id === currentId);
+      const next = GROUP_STATUSES[(idx + 1) % GROUP_STATUSES.length];
+      state.groupStatuses[qNum][pupilName] = next.id;
+      renderPulseTracker();
+    }
+
+    function saveCurrentQuestionNote(val) {
+      state.notes[state.currentQuestionNum] = val;
+    }
+
+    function renderPulseTracker() {
+      const qNum = state.currentQuestionNum;
+      document.getElementById("pulseQLabel").textContent = `Q${qNum}`;
+      document.getElementById("groupQLabel").textContent = `Q${qNum}`;
+      document.getElementById("noteQLabel").textContent = `Q${qNum}`;
+
+      const t = state.tallies[qNum];
+      document.getElementById("tallyGotItCount").textContent = t.gotIt;
+      document.getElementById("tallyScaffoldCount").textContent = t.scaffold;
+      document.getElementById("tallyTrapCount").textContent = t.trap;
+
+      const total = t.gotIt + t.scaffold + t.trap;
+      document.getElementById("pulseSummaryLine").textContent =
+        `${total} response${total === 1 ? "" : "s"} logged for Q${qNum}`;
+
+      const groupContainer = document.getElementById("groupPupilRowsContainer");
+      groupContainer.innerHTML = GROUP_PUPILS.map(name => {
+        const stId = state.groupStatuses[qNum][name] || "none";
+        const stObj = GROUP_STATUSES.find(s => s.id === stId) || GROUP_STATUSES[0];
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-[#f4f7f4] border border-[#bbf7d0]">
+            <span class="text-xs sm:text-sm font-extrabold text-slate-900">${name}</span>
+            <button
+              type="button"
+              onclick="cycleGroupPupilStatus('${name}')"
+              class="px-3 py-1 rounded-xl border-2 text-xs font-extrabold transition ${stObj.cls}"
+            >
+              ${stObj.label}
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("questionNoteInput").value = state.notes[qNum] || "";
+    }
+
+    // ==================== COPY CLASS CHECK NOTES ====================
+    function copyCheckUpNotes() {
+      const lines = [
+        "P5 DECEMBER MATHS CHECK-UP — 20-QUESTION CLASS & INDIVIDUAL SUMMARY",
+        "Focus: Bonds to 20 & Bridging (Priority) + P5 Foundations (Light Times Tables)",
+        "=========================================================================",
+        "",
+        "INDIVIDUAL PUPIL SCORES & MISSED QUESTIONS:"
+      ];
+
+      state.roster.forEach(pupilName => {
+        const s = getPupilSummaryStats(pupilName);
+        const missedStr = s.missedQuestions.length ? s.missedQuestions.join(", ") : "None";
+        const areasStr = s.needsWork.length ? s.needsWork.join(" | ") : "All strands clear";
+        lines.push(`  • ${pupilName}: ${s.correctCount}/20 (${s.overallPct}%) | Missed: ${missedStr}`);
+        lines.push(`    Areas to review: ${areasStr}`);
+      });
+
+      lines.push("");
+      lines.push("QUESTION-BY-QUESTION LOG:");
+
+      let anyLogged = false;
+
+      QUESTIONS.forEach(q => {
+        const t = state.tallies[q.num];
+        const g = state.groupStatuses[q.num];
+        const note = (state.notes[q.num] || "").trim();
+        const totalTally = t.gotIt + t.scaffold + t.trap;
+        const activeGroup = GROUP_PUPILS
+          .filter(p => g[p] && g[p] !== "none")
+          .map(p => {
+            const label = GROUP_STATUSES.find(s => s.id === g[p]).label;
+            return `${p}: ${label}`;
+          });
+
+        const indMarksForQ = state.roster
+          .map(p => {
+            const m = (state.individualMarks[p] && state.individualMarks[p][q.num]) || null;
+            const pNote = ((state.individualNotes[p] && state.individualNotes[p][q.num]) || "").trim();
+            if (!m && !pNote) return null;
+            const tag = m === "correct" ? "✓" : m === "incorrect" ? "✗" : "·";
+            return `${p}: ${tag}${pNote ? ` (${pNote})` : ""}`;
+          })
+          .filter(Boolean);
+
+        if (totalTally > 0 || activeGroup.length > 0 || indMarksForQ.length > 0 || note) {
+          anyLogged = true;
+          lines.push(`Q${q.num} [${q.skill}]`);
+          if (indMarksForQ.length > 0) {
+            lines.push(`  • Individual: ${indMarksForQ.join(" · ")}`);
+          }
+          if (totalTally > 0) {
+            lines.push(`  • Class Tally: Got It = ${t.gotIt} | Needed Scaffold = ${t.scaffold} | Trap = ${t.trap}`);
+          }
+          if (activeGroup.length > 0) {
+            lines.push(`  • Small Group: ${activeGroup.join(" · ")}`);
+          }
+          if (note) {
+            lines.push(`  • Note: ${note}`);
+          }
+        }
+      });
+
+      if (!anyLogged) {
+        lines.push("(No individual marks, tallies, or notes entered yet — current question: Q" + state.currentQuestionNum + " [" + getCurrentQuestion().skill + "])");
+      }
+
+      const textToCopy = lines.join("\n");
+      const ta = document.createElement("textarea");
+      ta.value = textToCopy;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+
+      try {
+        document.execCommand("copy");
+        showToast("Class & individual check notes copied!");
+      } catch (e) {
+        showToast("Unable to copy automatically in this browser.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById("toastBanner");
+      document.getElementById("toastMessage").textContent = msg;
+      banner.classList.remove("opacity-0");
+      setTimeout(() => banner.classList.add("opacity-0"), 2800);
+    }
+
+    // ==================== BOOT ====================
+    window.addEventListener("DOMContentLoaded", () => {
+      loadCheckupState();
+      initStateMaps();
+      initPenEvents();
+      window.addEventListener("resize", () => {
+        if (state.penEnabled) resizePenCanvas(true);
+      });
+      renderAll();
+    });
+  </script>
+</body>
+</html>
