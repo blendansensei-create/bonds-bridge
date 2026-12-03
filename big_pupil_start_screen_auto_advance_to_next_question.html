@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P4 Word-Free Baseline Test — Brooke &amp; Amelia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Clean, low-text classroom styling for Primary 4 baseline assessment */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f3f6f4;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-display {
+      font-family: 'Fredoka', 'Inter', sans-serif;
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-pop {
+      animation: popIn 0.18s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#f3f6f4] text-slate-900">
+
+  <!-- TOP BAR -->
+  <header class="bg-[#14532d] text-white border-b-4 border-[#166534] sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-amber-300 text-slate-950 border-2 border-white flex flex-col items-center justify-center font-display font-bold leading-none shrink-0">
+          <span class="text-sm">P4</span>
+          <span class="text-[9px] font-sans font-extrabold uppercase tracking-wider text-[#14532d]">0-TXT</span>
+        </div>
+        <div>
+          <h1 class="font-display text-base sm:text-xl font-bold tracking-tight leading-tight">
+            P4 Word-Free Baseline Test · Brooke &amp; Amelia
+          </h1>
+          <div id="headerScoresBar" class="flex flex-wrap items-center gap-2 mt-1"></div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onclick="openHandToTeacherModal()"
+          class="px-3.5 py-2 rounded-xl bg-amber-300 hover:bg-amber-200 text-slate-950 text-xs sm:text-sm font-extrabold transition"
+        >
+          📸 Hand to Teacher
+        </button>
+        <button
+          type="button"
+          onclick="openBaselineReportModal()"
+          class="px-3.5 py-2 rounded-xl bg-white hover:bg-[#dcfce7] text-[#14532d] text-xs sm:text-sm font-extrabold transition"
+        >
+          📋 Baseline Summary
+        </button>
+        <button
+          type="button"
+          onclick="openResetModal()"
+          class="px-3 py-2 rounded-xl bg-rose-700 hover:bg-rose-600 text-white text-xs font-extrabold transition"
+        >
+          Reset
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ITEM 1–18 JUMP BAR -->
+  <nav class="bg-white border-b-2 border-[#bbf7d0]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center gap-1.5 overflow-x-auto" id="itemJumpBar"></div>
+  </nav>
+
+  <!-- BIG IPAD PUPIL START STRIP -->
+  <section id="ipadStartStrip" class="max-w-7xl w-full mx-auto px-3 sm:px-6 pt-4">
+    <div class="bg-white rounded-3xl border-2 border-[#bbf7d0] p-4 sm:p-6 space-y-4">
+      <div class="text-center space-y-1">
+        <span class="inline-block px-3 py-1 rounded-full bg-[#dcfce7] text-[#14532d] text-xs font-extrabold uppercase tracking-wider">
+          Tap Your Name to Start
+        </span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">
+          Who is doing the baseline check?
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+        <button
+          type="button"
+          id="ipadPlayer-brooke"
+          onclick="startPupilBaseline('brooke')"
+          class="p-6 sm:p-8 rounded-3xl border-4 border-amber-400 bg-amber-50 hover:bg-amber-300 text-slate-950 font-display text-2xl sm:text-4xl font-bold transition flex flex-col items-center justify-center gap-2"
+        >
+          <span class="text-4xl sm:text-5xl">🌟</span>
+          <span>Brooke</span>
+        </button>
+        <button
+          type="button"
+          id="ipadPlayer-amelia"
+          onclick="startPupilBaseline('amelia')"
+          class="p-6 sm:p-8 rounded-3xl border-4 border-[#14532d] bg-[#f0fdf4] hover:bg-[#dcfce7] text-[#14532d] font-display text-2xl sm:text-4xl font-bold transition flex flex-col items-center justify-center gap-2"
+        >
+          <span class="text-4xl sm:text-5xl">🦋</span>
+          <span>Amelia</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTIVE PLAYER BAR (SHOWN ONCE A NAME IS PICKED) -->
+  <section id="activePlayerBanner" class="hidden max-w-7xl w-full mx-auto px-3 sm:px-6 pt-3">
+    <div class="bg-white rounded-2xl border-2 border-[#bbf7d0] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-extrabold uppercase text-slate-500">Playing now:</span>
+        <span id="currentPlayerPill" class="px-3 py-1 rounded-xl bg-amber-300 text-slate-950 font-display text-sm sm:text-base font-bold">
+          🌟 Brooke
+        </span>
+      </div>
+      <button
+        type="button"
+        onclick="showNameSelectorScreen()"
+        class="px-3.5 py-1.5 rounded-xl bg-[#f4f7f4] hover:bg-[#dcfce7] border border-[#86efac] text-[#14532d] text-xs font-extrabold transition"
+      >
+        ⇄ Change Name
+      </button>
+    </div>
+  </section>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <!-- LEFT (8 COLS): PURE VISUAL / NUMBER / SYMBOL STIMULUS (NO SENTENCES ON STAGE) -->
+    <section class="lg:col-span-8 bg-white rounded-3xl border-2 border-[#bbf7d0] p-4 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-2">
+          <span id="itemBadge" class="px-3 py-1 rounded-xl bg-[#14532d] text-white font-display text-sm font-bold">
+            Item 1 / 12
+          </span>
+          <span id="skillTag" class="px-3 py-1 rounded-xl bg-amber-100 border border-amber-300 text-amber-950 text-xs font-extrabold"></span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="stepItem(-1)"
+            class="px-3.5 py-2 rounded-xl bg-white hover:bg-[#f4f7f4] border-2 border-slate-300 text-slate-800 text-xs font-extrabold"
+          >
+            ← Prev
+          </button>
+          <button
+            type="button"
+            onclick="stepItem(1)"
+            class="px-3.5 py-2 rounded-xl bg-amber-300 hover:bg-amber-200 border-2 border-amber-500 text-slate-950 text-xs font-extrabold"
+          >
+            Next →
+          </button>
+        </div>
+      </div>
+
+      <!-- Stimulus Stage -->
+      <div id="stimulusBox" class="rounded-3xl bg-[#fffdf7] border-2 border-[#86efac] min-h-[360px] p-4 sm:p-6 flex flex-col justify-between animate-pop">
+        <div id="stimulusVisual" class="flex-1 flex flex-col items-center justify-center py-2 space-y-4"></div>
+        <div id="ipadChoicesGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2"></div>
+
+        <!-- Hidden Key Strip (Teacher Toggle Only) -->
+        <div class="pt-4 mt-2 border-t border-[#dcfce7] flex flex-wrap items-center justify-between gap-2">
+          <div id="keyStripText" class="font-display text-base sm:text-lg font-bold text-slate-500">
+            Key: ?
+          </div>
+          <button
+            type="button"
+            id="toggleKeyBtn"
+            onclick="toggleKey()"
+            class="px-4 py-2 rounded-xl bg-[#14532d] hover:bg-[#166534] text-white text-xs font-extrabold"
+          >
+            Show Key
+          </button>
+        </div>
+      </div>
+
+      <!-- Spoken Teacher Prompt Reference (For You to Say Aloud) -->
+      <div class="p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-300 space-y-1">
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-950">
+          🗣️ Spoken Cue (Say Aloud — Not Shown on Stimulus)
+        </div>
+        <div id="spokenCueBox" class="text-xs sm:text-sm font-bold text-slate-900"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT (4 COLS): SEPARATE SCORING FOR BROOKE & AMELIA -->
+    <aside class="lg:col-span-4 bg-white rounded-3xl border-2 border-[#bbf7d0] p-4 sm:p-5 space-y-4">
+      <div class="border-b border-slate-200 pb-2.5">
+        <h2 class="font-display text-lg sm:text-xl font-bold text-[#14532d]">
+          Baseline Score · <span id="trackerItemLabel">Item 1</span>
+        </h2>
+      </div>
+
+      <div id="pupilScoreCards" class="space-y-3.5"></div>
+    </aside>
+  </main>
+
+  <!-- HAND TO TEACHER / PHOTO-READY SUMMARY MODAL -->
+  <div id="handToTeacherModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-3xl border-4 border-[#14532d] max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-[#14532d] text-white flex items-center justify-between gap-2">
+        <div>
+          <h3 class="font-display text-lg sm:text-xl font-bold">
+            📸 Photo-Ready Summary — Brooke &amp; Amelia (18 Items)
+          </h3>
+          <p class="text-xs text-[#dcfce7]">Snap a photo of this screen on the iPad or copy the summary</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="copyBaselineSummary()"
+            class="px-3.5 py-1.5 rounded-xl bg-amber-300 text-slate-950 text-xs font-extrabold"
+          >
+            📋 Copy
+          </button>
+          <button
+            type="button"
+            onclick="closeHandToTeacherModal()"
+            class="px-3 py-1.5 rounded-xl bg-[#166534] text-white text-xs font-bold"
+          >
+            Close ✕
+          </button>
+        </div>
+      </div>
+      <div id="handToTeacherBody" class="p-4 sm:p-6 overflow-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- BASELINE SUMMARY MODAL -->
+  <div id="baselineModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-3xl border-4 border-[#14532d] max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-[#14532d] text-white flex items-center justify-between gap-2">
+        <h3 class="font-display text-lg sm:text-xl font-bold">
+          Brooke &amp; Amelia — 12-Item Word-Free Baseline
+        </h3>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="copyBaselineSummary()"
+            class="px-3.5 py-1.5 rounded-xl bg-amber-300 text-slate-950 text-xs font-extrabold"
+          >
+            📋 Copy Summary
+          </button>
+          <button
+            type="button"
+            onclick="closeBaselineReportModal()"
+            class="px-3 py-1.5 rounded-xl bg-[#166534] text-white text-xs font-bold"
+          >
+            Close ✕
+          </button>
+        </div>
+      </div>
+      <div class="p-4 sm:p-5 overflow-auto space-y-4">
+        <div id="modalCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+        <pre id="modalTextReport" class="p-4 rounded-2xl bg-slate-900 text-emerald-200 text-xs font-mono whitespace-pre-wrap"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESET MODAL -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border-4 border-rose-600 max-w-sm w-full p-5 space-y-4">
+      <h3 class="font-display text-lg font-bold text-slate-900">Clear all 18 baseline scores?</h3>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-extrabold">Cancel</button>
+        <button type="button" onclick="confirmReset()" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST BANNER -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div class="bg-[#14532d] text-white border-2 border-[#bbf7d0] px-4 py-3 rounded-2xl text-xs sm:text-sm font-extrabold flex items-center gap-2">
+      <span>✓</span>
+      <span id="toastText">Saved!</span>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "p4_word_free_baseline_brooke_amelia_v2";
+
+    const PUPILS = [
+      { key: "brooke", name: "Brooke", badge: "bg-amber-300 text-slate-950", box: "bg-amber-50/60 border-amber-300" },
+      { key: "amelia", name: "Amelia", badge: "bg-[#dcfce7] text-[#14532d]", box: "bg-[#f0fdf4]/70 border-[#86efac]" }
+    ];
+
+    const ITEMS = [
+      {
+        num: 1,
+        skill: "Subitising / Cluster Total",
+        kind: "clusters",
+        a: 3,
+        b: 2,
+        choices: ["4", "5", "6", "7"],
+        key: "5",
+        spoken: "Say aloud: 'How many altogether?' (Watch if they count 1-by-1 or group 3 + 2.)"
+      },
+      {
+        num: 2,
+        skill: "Missing Part (Whole = 5)",
+        kind: "bar_missing_part",
+        whole: 5,
+        known: 3,
+        choices: ["1", "2", "3", "8"],
+        key: "2",
+        spoken: "Say aloud: 'The whole is 5 and one part is 3. What is the missing part?'"
+      },
+      {
+        num: 3,
+        skill: "Equation Box (3 + [ ? ] = 5)",
+        kind: "equation",
+        eq: "3 + [ ? ] = 5",
+        choices: ["1", "2", "5", "8"],
+        key: "2",
+        spoken: "Say aloud: 'What number goes in the box?' (Watch if they say 8 instead of 2.)"
+      },
+      {
+        num: 4,
+        skill: "Reversed Equals (5 = 2 + [ ? ])",
+        kind: "equation",
+        eq: "5 = 2 + [ ? ]",
+        choices: ["2", "3", "5", "7"],
+        key: "3",
+        spoken: "Say aloud: '5 equals 2 plus what number?'"
+      },
+      {
+        num: 5,
+        skill: "10-Frame Empty Spaces",
+        kind: "ten_frame",
+        filled: 7,
+        choices: ["2", "3", "4", "7"],
+        key: "3",
+        spoken: "Say aloud: 'How many empty spaces to fill 10?'"
+      },
+      {
+        num: 6,
+        skill: "Bonds to 10 (10 = 6 + [ ? ])",
+        kind: "equation",
+        eq: "10 = 6 + [ ? ]",
+        choices: ["3", "4", "6", "16"],
+        key: "4",
+        spoken: "Say aloud: '6 plus what makes 10?'"
+      },
+      {
+        num: 7,
+        skill: "Count On From Given Number",
+        kind: "hops",
+        start: 7,
+        hops: 3,
+        choices: ["8", "9", "10", "11"],
+        key: "10",
+        spoken: "Say aloud: 'Start on 7, hop 3 forward—where do you land?' (Watch if they restart at 1.)"
+      },
+      {
+        num: 8,
+        skill: "Equal Groups (4 × 2)",
+        kind: "groups",
+        groups: 4,
+        each: 2,
+        choices: ["6", "7", "8", "10"],
+        key: "8",
+        spoken: "Say aloud: '4 groups of 2—how many altogether?'"
+      },
+      {
+        num: 9,
+        skill: "Equal Sharing (6 ÷ 2)",
+        kind: "share",
+        total: 6,
+        boxes: 2,
+        choices: ["2", "3", "4", "6"],
+        key: "3",
+        spoken: "Say aloud: 'Share 6 into 2 equal boxes—how many in ONE box?' (Watch if they answer 2.)"
+      },
+      {
+        num: 10,
+        skill: "1 Ten + Ones (10 + 4)",
+        kind: "tens_ones",
+        tens: 10,
+        ones: 4,
+        choices: ["10", "14", "41", "5"],
+        key: "14",
+        spoken: "Say aloud: '1 ten and 4 ones—what number is that?'"
+      },
+      {
+        num: 11,
+        skill: "Difference Gap (10 vs 6)",
+        kind: "bar_gap",
+        top: 10,
+        bottom: 6,
+        choices: ["3", "4", "6", "16"],
+        key: "4",
+        spoken: "Say aloud: 'What is the gap between 10 and 6?' (Watch if they add 16.)"
+      },
+      {
+        num: 12,
+        skill: "10p − 7p",
+        kind: "equation",
+        eq: "10p − 7p = [ ? ]p",
+        choices: ["2p", "3p", "4p", "17p"],
+        key: "3p",
+        spoken: "Say aloud: '10p take away 7p leaves how many pence?'"
+      },
+      {
+        num: 13,
+        skill: "2D Shape Corners (Pentagon)",
+        kind: "shape_corners",
+        sides: 5,
+        choices: ["3", "4", "5", "6"],
+        key: "5",
+        spoken: "Say aloud: 'Count how many corners this shape has.'"
+      },
+      {
+        num: 14,
+        skill: "Symmetry Match (Mirror Line)",
+        kind: "symmetry_pick",
+        choices: ["A", "B", "C", "D"],
+        key: "A",
+        spoken: "Say aloud: 'Which tile has both sides matching across the dotted line?'"
+      },
+      {
+        num: 15,
+        skill: "Analogue Clock (Half Past 3)",
+        kind: "clock_face",
+        hour: 3,
+        minute: 30,
+        choices: ["3:00", "3:15", "3:30", "6:00"],
+        key: "3:30",
+        spoken: "Say aloud: 'What time is shown on the clock?'"
+      },
+      {
+        num: 16,
+        skill: "Coins Value (10p + 5p + 2p)",
+        kind: "coins_sum",
+        coins: ["10p", "5p", "2p"],
+        choices: ["15p", "17p", "18p", "20p"],
+        key: "17p",
+        spoken: "Say aloud: 'How much money is shown altogether?'"
+      },
+      {
+        num: 17,
+        skill: "Shape Pattern ([ ? ])",
+        kind: "shape_pattern",
+        pattern: ["🔴", "🟡", "🔴", "🟡", "🔴", "?"],
+        choices: ["🔴", "🟡", "🟢", "🔵"],
+        key: "🟡",
+        spoken: "Say aloud: 'Which shape comes next in the pattern?'"
+      },
+      {
+        num: 18,
+        skill: "Number Pattern (+2 Step)",
+        kind: "num_pattern",
+        seq: ["4", "6", "8", "?"],
+        choices: ["9", "10", "11", "12"],
+        key: "10",
+        spoken: "Say aloud: 'What number comes next in this pattern?'"
+      }
+    ];
+
+    let state = {
+      itemIdx: 0,
+      activePlayer: "brooke",
+      hasStarted: false,
+      keyShown: false,
+      scores: {}
+    };
+
+    function initScores() {
+      ITEMS.forEach(it => {
+        if (!state.scores[it.num]) {
+          state.scores[it.num] = {
+            brooke: { mark: null, note: "" },
+            amelia: { mark: null, note: "" }
+          };
+        }
+      });
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          if (typeof parsed.itemIdx === "number" && ITEMS[parsed.itemIdx]) state.itemIdx = parsed.itemIdx;
+          if (parsed.activePlayer === "brooke" || parsed.activePlayer === "amelia") state.activePlayer = parsed.activePlayer;
+          if (typeof parsed.hasStarted === "boolean") state.hasStarted = parsed.hasStarted;
+          if (parsed.scores && typeof parsed.scores === "object") state.scores = parsed.scores;
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          itemIdx: state.itemIdx,
+          activePlayer: state.activePlayer,
+          hasStarted: state.hasStarted,
+          scores: state.scores
+        }));
+      } catch (e) {}
+    }
+
+    function getPupilTotal(pKey) {
+      let c = 0;
+      let m = 0;
+      ITEMS.forEach(it => {
+        const mk = state.scores[it.num] && state.scores[it.num][pKey] && state.scores[it.num][pKey].mark;
+        if (mk === "correct") { c++; m++; }
+        else if (mk === "incorrect") { m++; }
+      });
+      return { correct: c, marked: m, total: ITEMS.length };
+    }
+
+    function jumpToItem(idx) {
+      state.itemIdx = idx;
+      state.keyShown = false;
+      saveState();
+      renderAll();
+    }
+
+    function stepItem(delta) {
+      const next = (state.itemIdx + delta + ITEMS.length) % ITEMS.length;
+      jumpToItem(next);
+    }
+
+    function startPupilBaseline(pKey) {
+      state.activePlayer = pKey;
+      state.hasStarted = true;
+      state.itemIdx = 0;
+      state.keyShown = false;
+      saveState();
+      renderAll();
+    }
+
+    function showNameSelectorScreen() {
+      state.hasStarted = false;
+      saveState();
+      renderIpadPlayerButtons();
+    }
+
+    function pickIpadChoice(choiceVal) {
+      const it = ITEMS[state.itemIdx];
+      const pKey = state.activePlayer || "brooke";
+      const pupilName = (PUPILS.find(p => p.key === pKey) || PUPILS[0]).name;
+      const isRight = String(choiceVal).trim() === String(it.key).trim();
+      state.scores[it.num][pKey].mark = isRight ? "correct" : "incorrect";
+      state.scores[it.num][pKey].note = `Tapped ${choiceVal} (key: ${it.key})`;
+      saveState();
+
+      if (state.itemIdx < ITEMS.length - 1) {
+        state.itemIdx += 1;
+        state.keyShown = false;
+        saveState();
+        renderAll();
+        showToast(`${pupilName} → Item ${state.itemIdx + 1}/${ITEMS.length}`);
+      } else {
+        renderAll();
+        showToast(`${pupilName} finished all ${ITEMS.length} items!`);
+        openHandToTeacherModal();
+      }
+    }
+
+    function renderIpadPlayerButtons() {
+      const startStrip = document.getElementById("ipadStartStrip");
+      const activeBanner = document.getElementById("activePlayerBanner");
+      const pill = document.getElementById("currentPlayerPill");
+      const pObj = PUPILS.find(p => p.key === state.activePlayer) || PUPILS[0];
+
+      if (startStrip) startStrip.classList.toggle("hidden", Boolean(state.hasStarted));
+      if (activeBanner) activeBanner.classList.toggle("hidden", !state.hasStarted);
+      if (pill) {
+        pill.textContent = `${pObj.key === "brooke" ? "🌟" : "🦋"} ${pObj.name}`;
+      }
+    }
+
+    function toggleKey() {
+      state.keyShown = !state.keyShown;
+      renderStage();
+    }
+
+    function setMark(pKey, val) {
+      const num = ITEMS[state.itemIdx].num;
+      const cur = state.scores[num][pKey].mark;
+      state.scores[num][pKey].mark = cur === val ? null : val;
+      saveState();
+      renderAll();
+    }
+
+    function setNote(pKey, val) {
+      const num = ITEMS[state.itemIdx].num;
+      state.scores[num][pKey].note = val;
+      saveState();
+    }
+
+    function renderAll() {
+      renderHeaderScores();
+      renderIpadPlayerButtons();
+      renderJumpBar();
+      renderStage();
+      renderPupilCards();
+    }
+
+    function renderHeaderScores() {
+      const bar = document.getElementById("headerScoresBar");
+      bar.innerHTML = PUPILS.map(p => {
+        const t = getPupilTotal(p.key);
+        return `<span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${p.badge}">${p.name}: ${t.correct}/${t.total} (${t.marked} marked)</span>`;
+      }).join("");
+    }
+
+    function renderJumpBar() {
+      const bar = document.getElementById("itemJumpBar");
+      bar.innerHTML = ITEMS.map((it, idx) => {
+        const active = idx === state.itemIdx;
+        const bMk = state.scores[it.num].brooke.mark;
+        const aMk = state.scores[it.num].amelia.mark;
+        const hasAny = bMk || aMk;
+        return `
+          <button
+            type="button"
+            onclick="jumpToItem(${idx})"
+            class="px-3 py-1.5 rounded-xl border-2 font-display text-xs font-bold shrink-0 transition ${
+              active
+                ? "bg-[#14532d] border-[#14532d] text-white"
+                : "bg-[#f4f7f4] hover:bg-[#f0fdf4] border-[#bbf7d0] text-slate-800"
+            }"
+          >
+            #${it.num}${hasAny && !active ? " •" : ""}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderStimulusVisual(it) {
+      if (it.kind === "equation") {
+        return `
+          <div class="px-6 py-5 rounded-3xl bg-white border-4 border-[#14532d] font-display text-3xl sm:text-5xl font-bold text-slate-900 text-center">
+            ${it.eq}
+          </div>
+        `;
+      }
+      if (it.kind === "clusters") {
+        return `
+          <div class="flex flex-wrap items-center justify-center gap-4">
+            <div class="px-6 py-4 rounded-3xl bg-white border-2 border-amber-400 font-display text-4xl sm:text-5xl font-bold text-[#14532d]">${it.a}</div>
+            <span class="font-display text-4xl font-bold text-amber-600">+</span>
+            <div class="px-6 py-4 rounded-3xl bg-white border-2 border-amber-400 font-display text-4xl sm:text-5xl font-bold text-[#14532d]">${it.b}</div>
+            <span class="font-display text-4xl font-bold text-slate-400">=</span>
+            <div class="px-6 py-4 rounded-3xl bg-amber-100 border-2 border-dashed border-amber-500 font-display text-4xl sm:text-5xl font-bold text-amber-950">${state.keyShown ? it.key : "?"}</div>
+          </div>
+        `;
+      }
+      if (it.kind === "bar_missing_part") {
+        return `
+          <div class="w-full max-w-md bg-white p-4 rounded-3xl border-2 border-[#bbf7d0] space-y-2.5 text-center">
+            <div class="py-3 rounded-2xl bg-[#14532d] text-white font-display text-3xl font-bold">${it.whole}</div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="py-3 rounded-2xl bg-[#f0fdf4] border-2 border-[#86efac] font-display text-3xl font-bold text-slate-900">${it.known}</div>
+              <div class="py-3 rounded-2xl bg-amber-100 border-2 border-dashed border-amber-500 font-display text-3xl font-bold text-amber-950">${state.keyShown ? it.key : "?"}</div>
+            </div>
+          </div>
+        `;
+      }
+      if (it.kind === "ten_frame") {
+        return `
+          <div class="bg-white p-4 rounded-3xl border-2 border-[#bbf7d0] grid grid-cols-5 gap-2 max-w-sm w-full">
+            ${Array.from({ length: 10 }, (_, idx) => {
+              const filled = idx < it.filled;
+              return `
+                <div class="h-12 rounded-2xl border-2 flex items-center justify-center font-display text-xl font-bold ${
+                  filled ? "bg-[#14532d] border-[#14532d] text-white" : "bg-amber-50 border-dashed border-amber-400 text-amber-950"
+                }">
+                  ${filled ? "●" : state.keyShown ? "✓" : "?"}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+      if (it.kind === "hops") {
+        return `
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <div class="px-5 py-3 rounded-2xl bg-[#14532d] text-white font-display text-3xl font-bold">${it.start}</div>
+            ${Array.from({ length: it.hops }, (_, h) => `
+              <span class="px-2.5 py-1 rounded-xl bg-amber-200 border border-amber-400 font-extrabold text-xs text-amber-950">+1 (${h + 1})</span>
+            `).join("")}
+            <div class="px-5 py-3 rounded-2xl bg-amber-100 border-2 border-dashed border-amber-500 font-display text-3xl font-bold text-amber-950">${state.keyShown ? it.key : "?"}</div>
+          </div>
+        `;
+      }
+      if (it.kind === "groups") {
+        return `
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            ${Array.from({ length: it.groups }, () => `
+              <div class="px-5 py-3 rounded-2xl bg-white border-2 border-[#86efac] font-display text-3xl font-bold text-[#14532d]">${it.each}</div>
+            `).join("")}
+            <span class="font-display text-3xl font-bold text-slate-400">=</span>
+            <div class="px-5 py-3 rounded-2xl bg-amber-100 border-2 border-dashed border-amber-500 font-display text-3xl font-bold text-amber-950">${state.keyShown ? it.key : "?"}</div>
+          </div>
+        `;
+      }
+      if (it.kind === "share") {
+        return `
+          <div class="w-full max-w-md bg-white p-4 rounded-3xl border-2 border-[#bbf7d0] space-y-3 text-center">
+            <div class="py-2.5 rounded-2xl bg-[#14532d] text-white font-display text-3xl font-bold">${it.total}</div>
+            <div class="grid grid-cols-2 gap-3">
+              ${Array.from({ length: it.boxes }, () => `
+                <div class="py-3 rounded-2xl bg-[#f0fdf4] border-2 border-[#86efac] font-display text-3xl font-bold text-[#14532d]">${state.keyShown ? it.key : "?"}</div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }
+      if (it.kind === "tens_ones") {
+        return `
+          <div class="flex flex-wrap items-center justify-center gap-4">
+            <div class="px-6 py-4 rounded-3xl bg-[#14532d] text-white font-display text-4xl font-bold">${it.tens}</div>
+            <span class="font-display text-4xl font-bold text-slate-400">+</span>
+            <div class="px-6 py-4 rounded-3xl bg-[#f0fdf4] border-2 border-[#86efac] font-display text-4xl font-bold text-slate-900">${it.ones}</div>
+            <span class="font-display text-4xl font-bold text-slate-400">=</span>
+            <div class="px-6 py-4 rounded-3xl bg-amber-100 border-2 border-dashed border-amber-500 font-display text-4xl font-bold text-amber-950">${state.keyShown ? it.key : "?"}</div>
+          </div>
+        `;
+      }
+      if (it.kind === "shape_corners") {
+        return `
+          <div class="p-5 rounded-3xl bg-white border-2 border-[#bbf7d0] flex flex-col items-center gap-2">
+            <svg width="130" height="120" viewBox="0 0 130 120">
+              <polygon points="65,12 118,50 98,108 32,108 12,50" fill="#fde047" stroke="#14532d" stroke-width="4" />
+            </svg>
+            <div class="font-display text-2xl font-bold text-amber-950">${state.keyShown ? it.key : "?"}</div>
+          </div>
+        `;
+      }
+      if (it.kind === "symmetry_pick") {
+        return `
+          <div class="grid grid-cols-2 gap-3 max-w-md w-full">
+            <div class="p-4 rounded-2xl bg-white border-2 border-[#14532d] flex flex-col items-center">
+              <span class="text-xs font-extrabold text-[#14532d] mb-1">A</span>
+              <svg width="90" height="80" viewBox="0 0 90 80">
+                <polygon points="45,10 78,68 12,68" fill="#bbf7d0" stroke="#14532d" stroke-width="3" />
+                <line x1="45" y1="6" x2="45" y2="74" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4 3" />
+              </svg>
+            </div>
+            <div class="p-4 rounded-2xl bg-white border-2 border-slate-200 flex flex-col items-center">
+              <span class="text-xs font-extrabold text-slate-600 mb-1">B</span>
+              <svg width="90" height="80" viewBox="0 0 90 80">
+                <polygon points="24,14 48,14 48,48 74,48 74,68 24,68" fill="#fef08a" stroke="#14532d" stroke-width="3" />
+                <line x1="45" y1="6" x2="45" y2="74" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4 3" />
+              </svg>
+            </div>
+          </div>
+        `;
+      }
+      if (it.kind === "clock_face") {
+        const minDeg = it.minute * 6;
+        const hrDeg = ((it.hour % 12) + it.minute / 60) * 30;
+        const nums = Array.from({ length: 12 }, (_, idx) => {
+          const n = idx + 1;
+          const a = (n * 30 - 90) * (Math.PI / 180);
+          return `<text x="${80 + 58 * Math.cos(a)}" y="${80 + 58 * Math.sin(a) + 4}" text-anchor="middle" font-size="12" font-weight="800" fill="#14532d">${n}</text>`;
+        }).join("");
+        return `
+          <div class="p-4 rounded-3xl bg-white border-2 border-[#bbf7d0] flex flex-col items-center gap-2">
+            <svg width="160" height="160" viewBox="0 0 160 160">
+              <circle cx="80" cy="80" r="74" fill="#fffdf7" stroke="#14532d" stroke-width="5" />
+              ${nums}
+              <line x1="80" y1="80" x2="80" y2="44" stroke="#dc2626" stroke-width="6" stroke-linecap="round" transform="rotate(${hrDeg} 80 80)" />
+              <line x1="80" y1="80" x2="80" y2="24" stroke="#14532d" stroke-width="4" stroke-linecap="round" transform="rotate(${minDeg} 80 80)" />
+              <circle cx="80" cy="80" r="5" fill="#f59e0b" />
+            </svg>
+            <div class="font-display text-xl font-bold text-[#14532d]">${state.keyShown ? it.key : "?"}</div>
+          </div>
+        `;
+      }
+      if (it.kind === "coins_sum") {
+        return `
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            ${it.coins.map(c => `
+              <div class="w-20 h-20 rounded-full bg-amber-200 border-4 border-amber-500 flex items-center justify-center font-display text-xl font-bold text-slate-900">
+                ${c}
+              </div>
+            `).join("")}
+            <span class="font-display text-3xl font-bold text-slate-400">=</span>
+            <div class="px-5 py-3 rounded-2xl bg-amber-100 border-2 border-dashed border-amber-500 font-display text-2xl font-bold text-amber-950">
+              ${state.keyShown ? it.key : "?"}
+            </div>
+          </div>
+        `;
+      }
+      if (it.kind === "shape_pattern") {
+        return `
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            ${it.pattern.map(tok => `
+              <div class="w-14 h-14 rounded-2xl bg-white border-2 ${tok === "?" ? "border-dashed border-amber-500 bg-amber-50" : "border-[#86efac]"} flex items-center justify-center font-display text-2xl font-bold">
+                ${tok === "?" && state.keyShown ? it.key : tok}
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+      if (it.kind === "num_pattern") {
+        return `
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            ${it.seq.map(tok => `
+              <div class="px-4 py-3 rounded-2xl bg-white border-2 ${tok === "?" ? "border-dashed border-amber-500 bg-amber-50 text-amber-950" : "border-[#86efac] text-[#14532d]"} font-display text-3xl font-bold">
+                ${tok === "?" && state.keyShown ? it.key : tok}
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+      return `
+        <div class="w-full max-w-md bg-white p-4 rounded-3xl border-2 border-[#bbf7d0] space-y-2.5">
+          <div class="py-2.5 px-4 rounded-2xl bg-[#14532d] text-white font-display text-2xl font-bold flex justify-between">
+            <span>A</span><span>${it.top}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="flex-1 py-2.5 px-4 rounded-2xl bg-sky-600 text-white font-display text-2xl font-bold flex justify-between">
+              <span>B</span><span>${it.bottom}</span>
+            </div>
+            <div class="w-24 py-2.5 rounded-2xl bg-amber-100 border-2 border-dashed border-amber-500 font-display text-2xl font-bold text-amber-950 text-center">
+              ${state.keyShown ? it.key : "?"}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStage() {
+      const it = ITEMS[state.itemIdx];
+      document.getElementById("itemBadge").textContent = `Item ${it.num} / ${ITEMS.length}`;
+      document.getElementById("skillTag").textContent = it.skill;
+      document.getElementById("stimulusVisual").innerHTML = renderStimulusVisual(it);
+      document.getElementById("spokenCueBox").textContent = it.spoken;
+
+      const curPupilRec = state.scores[it.num][state.activePlayer];
+      document.getElementById("ipadChoicesGrid").innerHTML = (it.choices || []).map(ch => {
+        const picked = curPupilRec && curPupilRec.note && curPupilRec.note.includes(`Tapped ${ch}`);
+        return `
+          <button
+            type="button"
+            onclick="pickIpadChoice('${String(ch).replace(/'/g, "\\'")}')"
+            class="py-3 px-4 rounded-2xl border-2 font-display text-xl sm:text-2xl font-bold transition ${
+              picked
+                ? "bg-amber-300 border-amber-600 text-slate-950"
+                : "bg-white hover:bg-[#f0fdf4] border-[#bbf7d0] text-[#14532d]"
+            }"
+          >
+            ${ch}
+          </button>
+        `;
+      }).join("");
+
+      const keyEl = document.getElementById("keyStripText");
+      const btnEl = document.getElementById("toggleKeyBtn");
+      if (state.keyShown) {
+        keyEl.textContent = `Key: ${it.key}`;
+        keyEl.className = "font-display text-lg sm:text-xl font-bold text-[#14532d]";
+        btnEl.textContent = "Hide Key";
+      } else {
+        keyEl.textContent = "Key: ?";
+        keyEl.className = "font-display text-base sm:text-lg font-bold text-slate-500";
+        btnEl.textContent = "Show Key";
+      }
+    }
+
+    function renderPupilCards() {
+      const it = ITEMS[state.itemIdx];
+      document.getElementById("trackerItemLabel").textContent = `Item ${it.num}`;
+      const rec = state.scores[it.num];
+
+      document.getElementById("pupilScoreCards").innerHTML = PUPILS.map(p => {
+        const d = rec[p.key];
+        const t = getPupilTotal(p.key);
+        const tickCls = d.mark === "correct"
+          ? "bg-[#14532d] text-white border-[#14532d]"
+          : "bg-white hover:bg-[#f0fdf4] text-[#14532d] border-[#86efac]";
+        const crossCls = d.mark === "incorrect"
+          ? "bg-rose-600 text-white border-rose-600"
+          : "bg-white hover:bg-rose-50 text-rose-700 border-rose-300";
+
+        return `
+          <div class="p-4 rounded-2xl border-2 space-y-2.5 ${p.box}">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold ${p.badge}">${p.name}</span>
+                <span class="text-xs font-extrabold text-slate-700">${t.correct}/${t.total}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick="setMark('${p.key}', 'correct')"
+                  class="px-3.5 py-1.5 rounded-xl border-2 text-sm font-extrabold transition ${tickCls}"
+                >
+                  ✓
+                </button>
+                <button
+                  type="button"
+                  onclick="setMark('${p.key}', 'incorrect')"
+                  class="px-3.5 py-1.5 rounded-xl border-2 text-sm font-extrabold transition ${crossCls}"
+                >
+                  ✗
+                </button>
+              </div>
+            </div>
+
+            <input
+              type="text"
+              value="${(d.note || "").replace(/"/g, "&quot;")}"
+              oninput="setNote('${p.key}', this.value)"
+              placeholder="Observed response / error..."
+              class="w-full rounded-xl border-2 border-slate-200 focus:border-[#14532d] focus:outline-none px-3 py-1.5 text-xs bg-white text-slate-800"
+            />
+          </div>
+        `;
+      }).join("");
+    }
+
+    function buildSummaryText() {
+      const lines = ["P4 WORD-FREE BASELINE (18 ITEMS) — BROOKE & AMELIA", "===================================================="];
+      PUPILS.forEach(p => {
+        const t = getPupilTotal(p.key);
+        const missed = ITEMS
+          .filter(it => state.scores[it.num][p.key].mark === "incorrect")
+          .map(it => `#${it.num} (${it.skill})${state.scores[it.num][p.key].note ? `: ${state.scores[it.num][p.key].note}` : ""}`);
+        lines.push(`${p.name}: ${t.correct}/${t.total} (${t.marked} marked)`);
+        lines.push(`  Missed / Tricky: ${missed.length ? missed.join(" · ") : "None marked"}`);
+      });
+      return lines.join("\n");
+    }
+
+    function openHandToTeacherModal() {
+      const body = document.getElementById("handToTeacherBody");
+      body.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          ${PUPILS.map(p => {
+            const t = getPupilTotal(p.key);
+            const missed = ITEMS.filter(it => state.scores[it.num][p.key].mark === "incorrect");
+            return `
+              <div class="p-5 rounded-3xl border-2 space-y-2.5 ${p.box}">
+                <div class="flex items-center justify-between">
+                  <span class="font-display text-2xl font-bold text-slate-900">${p.name}</span>
+                  <span class="px-3.5 py-1 rounded-full bg-[#14532d] text-white font-display text-lg font-bold">${t.correct}/${t.total}</span>
+                </div>
+                <div class="text-xs font-extrabold text-slate-700">
+                  Marked: ${t.marked}/${t.total} · Missed: ${missed.length}
+                </div>
+                <div class="text-xs text-rose-800 font-bold">
+                  ${missed.map(it => `#${it.num} ${it.skill}`).join(", ") || "None missed yet"}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+        <pre class="p-4 rounded-2xl bg-slate-900 text-emerald-200 text-xs font-mono whitespace-pre-wrap">${buildSummaryText()}</pre>
+      `;
+      document.getElementById("handToTeacherModal").classList.remove("hidden");
+    }
+
+    function closeHandToTeacherModal() {
+      document.getElementById("handToTeacherModal").classList.add("hidden");
+    }
+
+    function openBaselineReportModal() {
+      document.getElementById("modalCardsGrid").innerHTML = PUPILS.map(p => {
+        const t = getPupilTotal(p.key);
+        const missed = ITEMS.filter(it => state.scores[it.num][p.key].mark === "incorrect");
+        return `
+          <div class="p-4 rounded-2xl border-2 space-y-2 ${p.box}">
+            <div class="flex items-center justify-between">
+              <span class="font-display text-lg font-bold text-slate-900">${p.name}</span>
+              <span class="px-3 py-1 rounded-full bg-[#14532d] text-white font-display text-sm font-bold">${t.correct}/${t.total}</span>
+            </div>
+            <div class="text-xs text-slate-700">
+              <strong>Marked:</strong> ${t.marked}/${t.total} · <strong>Missed:</strong> ${missed.length}
+            </div>
+            <div class="text-xs text-rose-800 font-semibold">
+              ${missed.map(it => `#${it.num} ${it.skill}`).join(", ") || "No items marked incorrect yet"}
+            </div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("modalTextReport").textContent = buildSummaryText();
+      document.getElementById("baselineModal").classList.remove("hidden");
+    }
+
+    function closeBaselineReportModal() {
+      document.getElementById("baselineModal").classList.add("hidden");
+    }
+
+    function copyBaselineSummary() {
+      const ta = document.createElement("textarea");
+      ta.value = buildSummaryText();
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Baseline summary copied!");
+      } catch (e) {
+        showToast("Unable to copy automatically.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function openResetModal() {
+      document.getElementById("resetModal").classList.remove("hidden");
+    }
+
+    function closeResetModal() {
+      document.getElementById("resetModal").classList.add("hidden");
+    }
+
+    function confirmReset() {
+      state.scores = {};
+      initScores();
+      saveState();
+      closeResetModal();
+      renderAll();
+      showToast("Baseline scores cleared.");
+    }
+
+    function showToast(msg) {
+      const b = document.getElementById("toastBanner");
+      document.getElementById("toastText").textContent = msg;
+      b.classList.remove("opacity-0");
+      setTimeout(() => b.classList.add("opacity-0"), 2200);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      initScores();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
