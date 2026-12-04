@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P6A 3-Week Targeted Maths Teaching Hub — Caiden, Amelia, Noah &amp; Eabha</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f3f6f4;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-display {
+      font-family: 'Fredoka', 'Inter', sans-serif;
+    }
+    @keyframes popReveal {
+      from { opacity: 0; transform: translateY(6px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-reveal {
+      animation: popReveal 0.2s ease-out forwards;
+    }
+    .wb-grid {
+      background-size: 26px 26px;
+      background-image:
+        linear-gradient(to right, rgba(20, 83, 45, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 83, 45, 0.09) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#f3f6f4] text-slate-900">
+
+  <!-- TOP HEADER BAR -->
+  <header class="bg-[#14532d] text-white border-b-4 border-[#166534] sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-amber-300 text-slate-950 border-2 border-white flex flex-col items-center justify-center font-display font-bold leading-none shrink-0">
+          <span class="text-sm">P6A</span>
+          <span class="text-[9px] font-sans font-extrabold uppercase tracking-wider text-[#14532d]">3-WK</span>
+        </div>
+        <div>
+          <h1 class="font-display text-base sm:text-xl font-bold tracking-tight leading-tight">
+            Primary 6A · 3-Week Targeted Maths Teaching Hub
+          </h1>
+          <div class="flex flex-wrap items-center gap-1.5 mt-1">
+            <span class="px-2 py-0.5 rounded-full bg-amber-300 text-slate-950 text-[11px] font-extrabold">Caiden · 5/20</span>
+            <span class="px-2 py-0.5 rounded-full bg-[#dcfce7] text-[#14532d] text-[11px] font-extrabold">Amelia · Catch-Up</span>
+            <span class="px-2 py-0.5 rounded-full bg-sky-200 text-sky-950 text-[11px] font-extrabold">Noah · Q13–20 Check</span>
+            <span class="px-2 py-0.5 rounded-full bg-rose-200 text-rose-950 text-[11px] font-extrabold">Eabha · 1/20</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Global Quick Actions -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onclick="openTrackerModal()"
+          class="px-3 py-2 rounded-xl bg-white hover:bg-[#dcfce7] text-[#14532d] border-2 border-[#bbf7d0] text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5"
+        >
+          <span>📊</span>
+          <span>12-Session Tracker</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openPlannerLinkBar()"
+          class="px-3 py-2 rounded-xl bg-[#166534] hover:bg-[#15803d] border border-[#86efac]/40 text-white text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5"
+        >
+          <span>🔗</span>
+          <span id="headerPlannerStatusLabel">Link Planner Doc</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="copyFullReport(true)"
+          class="px-3.5 py-2 rounded-xl bg-amber-300 hover:bg-amber-200 text-slate-950 text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5"
+        >
+          <span>📄</span>
+          <span>Copy All &amp; Open Planner</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="exportHubJson()"
+          class="px-2.5 py-2 rounded-xl bg-[#166534] hover:bg-[#15803d] border border-[#86efac]/40 text-[#dcfce7] text-xs font-extrabold transition"
+        >
+          💾 Save JSON
+        </button>
+
+        <label
+          class="px-2.5 py-2 rounded-xl bg-[#166534] hover:bg-[#15803d] border border-[#86efac]/40 text-[#dcfce7] text-xs font-extrabold transition cursor-pointer"
+        >
+          📂 Load JSON
+          <input type="file" accept=".json" onchange="importHubJson(event)" class="hidden" />
+        </label>
+      </div>
+    </div>
+
+    <!-- COLLAPSIBLE GOOGLE DOC PLANNER LINK BAR -->
+    <div id="plannerLinkDrawer" class="hidden bg-[#f0fdf4] text-slate-900 border-t-2 border-[#86efac]">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 text-xs font-extrabold text-[#14532d]">
+          <span>📎 Linked Google Doc Planner:</span>
+          <span id="plannerLinkedStatusBadge" class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-950 text-[11px]">
+            Opens a new Google Doc (or paste your P6A Planner URL here)
+          </span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 flex-1 max-w-2xl">
+          <input
+            id="plannerDocUrlInput"
+            type="url"
+            placeholder="Paste your P6A Google Doc planner link (https://docs.google.com/document/d/...)"
+            class="flex-1 min-w-[220px] rounded-xl border-2 border-[#86efac] focus:border-[#14532d] focus:outline-none px-3 py-1.5 text-xs bg-white text-slate-900"
+          />
+          <button type="button" onclick="savePlannerDocUrl()" class="px-3.5 py-1.5 rounded-xl bg-[#14532d] text-white text-xs font-extrabold">Save Link</button>
+          <button type="button" onclick="openLinkedPlannerDoc()" class="px-3 py-1.5 rounded-xl bg-amber-300 border border-amber-500 text-slate-950 text-xs font-extrabold">Open Doc ↗</button>
+          <button type="button" onclick="closePlannerLinkBar()" class="px-2 py-1 text-xs font-bold text-slate-600">✕</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- WEEK & DAY SELECTOR BAR (MON–THU · 12 SESSIONS) -->
+  <nav class="bg-white border-b-2 border-[#bbf7d0]">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 space-y-2.5">
+      <div id="weekTabsRow" class="grid grid-cols-1 md:grid-cols-3 gap-2"></div>
+      <div id="dayTabsRow" class="grid grid-cols-4 gap-2 sm:gap-3"></div>
+    </div>
+  </nav>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 space-y-5">
+
+    <!-- LESSON HEADER & STEM SENTENCE -->
+    <section class="bg-white rounded-3xl border-2 border-[#bbf7d0] p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <div id="lessonIconBox" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#f0fdf4] border-2 border-[#86efac] flex items-center justify-center text-2xl sm:text-3xl shrink-0">
+            🏛️
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="lessonCodeBadge" class="px-2.5 py-0.5 rounded-lg bg-[#14532d] text-white text-xs font-extrabold uppercase">W1 · Mon (L1)</span>
+              <span id="lessonStrandBadge" class="px-2.5 py-0.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-950 text-xs font-extrabold">4-Digit Zero Placeholders &amp; Digit Value (Q1–Q2)</span>
+            </div>
+            <h2 id="lessonTitleText" class="font-display text-lg sm:text-2xl font-bold text-slate-900 mt-1">
+              Holding the Tens Place: 4,209 (Not 42009 or 429) &amp; Flexible Partitioning
+            </h2>
+          </div>
+        </div>
+
+        <!-- 20-Minute Session Timer -->
+        <div class="flex items-center gap-2 bg-[#f4f7f4] border-2 border-[#bbf7d0] rounded-2xl px-3 py-2">
+          <span id="timerPhaseName" class="text-xs font-extrabold uppercase text-[#14532d]">Warm-Up</span>
+          <span id="timerClockText" class="font-mono text-base font-extrabold text-[#14532d] min-w-[50px] text-center">04:00</span>
+          <button type="button" id="timerStartBtn" onclick="toggleSessionTimer()" class="px-3 py-1 rounded-xl bg-[#14532d] hover:bg-[#166534] text-white text-xs font-extrabold">Start</button>
+          <button type="button" onclick="resetSessionTimer()" class="px-2 py-1 rounded-xl bg-white border border-slate-300 text-slate-700 text-xs font-bold">↺</button>
+        </div>
+      </div>
+
+      <!-- Stem Sentence & Individual Coaching Strip -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5">
+        <div class="lg:col-span-4 bg-[#f0fdf4] border border-[#86efac] rounded-2xl p-3 flex flex-col justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#14532d]">🗣️ Key P6A Stem Sentence</span>
+            <p id="stemSentenceDisplay" class="text-xs sm:text-sm font-extrabold text-slate-900 mt-0.5"></p>
+          </div>
+          <div id="vocabTagsRow" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2 text-xs">
+          <div class="p-2.5 rounded-2xl bg-amber-50 border border-amber-300">
+            <div class="font-extrabold text-amber-950">🌟 Caiden (5/20)</div>
+            <p id="caidenTipText" class="text-slate-800 mt-0.5 leading-snug"></p>
+          </div>
+          <div class="p-2.5 rounded-2xl bg-[#f0fdf4] border border-[#86efac]">
+            <div class="font-extrabold text-[#14532d]">🦋 Amelia (Catch-Up)</div>
+            <p id="ameliaTipText" class="text-slate-800 mt-0.5 leading-snug"></p>
+          </div>
+          <div class="p-2.5 rounded-2xl bg-sky-50 border border-sky-300">
+            <div class="font-extrabold text-sky-950">🚀 Noah (Q13–20 Check)</div>
+            <p id="noahTipText" class="text-slate-800 mt-0.5 leading-snug"></p>
+          </div>
+          <div class="p-2.5 rounded-2xl bg-rose-50 border border-rose-300">
+            <div class="font-extrabold text-rose-950">🌈 Eabha (1/20)</div>
+            <p id="eabhaTipText" class="text-slate-800 mt-0.5 leading-snug"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAIN TEACHING STAGE (8 COLS) + 100-SQUARE & SCRATCHPAD (4 COLS) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- LEFT / CENTER (8 COLS): VISUAL QUESTION STAGE + WHITEBOARD OVERLAY -->
+      <section class="lg:col-span-8 bg-white rounded-3xl border-2 border-[#bbf7d0] p-4 sm:p-5 flex flex-col space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+          <div id="stageNavControlsRow" class="flex flex-wrap items-center gap-2"></div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              id="wbToggleBtn"
+              onclick="toggleWhiteboardPen()"
+              class="px-3 py-1.5 rounded-xl border-2 border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-extrabold transition"
+            >
+              ✏️ Whiteboard Pen: OFF
+            </button>
+
+            <div id="wbControlsRow" class="hidden flex-wrap items-center gap-1 bg-[#f4f7f4] border border-[#86efac] rounded-xl px-2 py-1">
+              <button type="button" id="wbPenModeBtn" onclick="setWbMode('pen')" class="px-2 py-0.5 rounded-lg text-xs font-extrabold bg-[#14532d] text-white">Pen</button>
+              <button type="button" id="wbMarkerModeBtn" onclick="setWbMode('marker')" class="px-2 py-0.5 rounded-lg text-xs font-extrabold bg-white text-slate-800 border border-slate-300">Marker</button>
+              <button type="button" id="wbEraserModeBtn" onclick="setWbMode('eraser')" class="px-2 py-0.5 rounded-lg text-xs font-extrabold bg-white text-slate-800 border border-slate-300">Eraser</button>
+              <button type="button" onclick="setWbColor('#dc2626')" class="w-4 h-4 rounded-full bg-red-600 ring-1 ring-slate-400" title="Red"></button>
+              <button type="button" onclick="setWbColor('#14532d')" class="w-4 h-4 rounded-full bg-[#14532d] ring-1 ring-slate-400" title="Green"></button>
+              <button type="button" onclick="setWbColor('#2563eb')" class="w-4 h-4 rounded-full bg-blue-600 ring-1 ring-slate-400" title="Blue"></button>
+              <button type="button" onclick="toggleWbGrid()" class="px-2 py-0.5 rounded-lg text-xs font-extrabold bg-white text-slate-800 border border-slate-300">Grid</button>
+              <button type="button" onclick="clearWbCanvas()" class="px-2 py-0.5 rounded-lg text-xs font-extrabold bg-rose-100 text-rose-800">Clear</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="visualStageWrapper" class="relative rounded-3xl bg-[#fffdf7] border-2 border-[#86efac] min-h-[420px] p-4 sm:p-6 flex flex-col justify-between overflow-hidden select-none">
+          <div id="visualStageContent" class="relative z-10 flex-1 flex flex-col justify-between space-y-4"></div>
+          <canvas
+            id="wbOverlayCanvas"
+            class="hidden absolute inset-0 w-full h-full z-20 cursor-crosshair touch-none"
+          ></canvas>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex flex-wrap items-center gap-1.5" id="stepTimerChipsRow"></div>
+
+          <button
+            type="button"
+            id="revealBtn"
+            onclick="toggleStageReveal()"
+            class="px-5 py-2.5 rounded-2xl bg-[#14532d] hover:bg-[#166534] text-white text-xs sm:text-sm font-extrabold transition flex items-center gap-2"
+          >
+            <span id="revealBtnIcon">👁️</span>
+            <span id="revealBtnText">Reveal Answer &amp; Model</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN (4 COLS): INTERACTIVE 100-SQUARE + QUICK JOTTING PAD -->
+      <aside class="lg:col-span-4 space-y-4">
+        <div class="bg-white rounded-3xl border-2 border-[#bbf7d0] p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-display text-base sm:text-lg font-bold text-[#14532d]">
+                🔢 Interactive 100-Square
+              </h3>
+              <p class="text-[11px] text-slate-600">
+                Press numbers to highlight complements, jumps &amp; multiples
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="clearHundredSquare()"
+              class="px-2.5 py-1 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-extrabold"
+            >
+              Clear All
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-1.5 bg-[#f4f7f4] p-2 rounded-2xl border border-[#bbf7d0]">
+            <div class="flex items-center gap-1">
+              <span class="text-[11px] font-extrabold text-slate-700 mr-1">Brush:</span>
+              <button type="button" id="hsColor-amber" onclick="setHsBrush('amber')" class="w-6 h-6 rounded-lg bg-amber-300 border-2 border-slate-900"></button>
+              <button type="button" id="hsColor-green" onclick="setHsBrush('green')" class="w-6 h-6 rounded-lg bg-[#14532d] border-2 border-transparent"></button>
+              <button type="button" id="hsColor-blue" onclick="setHsBrush('blue')" class="w-6 h-6 rounded-lg bg-sky-400 border-2 border-transparent"></button>
+              <button type="button" id="hsColor-rose" onclick="setHsBrush('rose')" class="w-6 h-6 rounded-lg bg-rose-400 border-2 border-transparent"></button>
+            </div>
+
+            <div class="flex items-center gap-1 text-[11px]">
+              <button type="button" onclick="presetHighlight('tens')" class="px-2 py-0.5 rounded-lg bg-white border border-slate-300 font-extrabold text-[#14532d]">10s</button>
+              <button type="button" onclick="presetHighlight('sevens')" class="px-2 py-0.5 rounded-lg bg-white border border-slate-300 font-extrabold text-[#14532d]">7s</button>
+              <button type="button" onclick="presetHighlight('quarters')" class="px-2 py-0.5 rounded-lg bg-white border border-slate-300 font-extrabold text-[#14532d]">25s</button>
+            </div>
+          </div>
+
+          <div id="hundredSquareGrid" class="grid grid-cols-10 gap-1"></div>
+          <div id="hsSelectedSummary" class="text-[11px] font-bold text-slate-600 bg-[#f4f7f4] px-3 py-1.5 rounded-xl border border-slate-200 truncate">
+            Highlighted: None yet
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl border-2 border-[#bbf7d0] p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="font-display text-base font-bold text-[#14532d]">
+                🗒️ Quick Jotting Whiteboard
+              </h3>
+              <p class="text-[11px] text-slate-600">Sketch place-value sliders, bars, or timelines</p>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="setMiniWbColor('#14532d')" class="w-4 h-4 rounded-full bg-[#14532d] ring-1 ring-slate-400"></button>
+              <button type="button" onclick="setMiniWbColor('#dc2626')" class="w-4 h-4 rounded-full bg-red-600 ring-1 ring-slate-400"></button>
+              <button type="button" onclick="setMiniWbColor('#2563eb')" class="w-4 h-4 rounded-full bg-blue-600 ring-1 ring-slate-400"></button>
+              <button type="button" onclick="clearMiniWb()" class="ml-1 px-2 py-0.5 rounded-lg bg-rose-100 text-rose-800 text-[11px] font-extrabold">Clear</button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-[#fffdf7] border-2 border-[#86efac] overflow-hidden">
+            <canvas id="miniWhiteboardCanvas" class="w-full h-36 block cursor-crosshair touch-none"></canvas>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- LIVE PUPIL PROGRESS TRACKER (CAIDEN, AMELIA, NOAH & EABHA) -->
+    <section class="bg-white rounded-3xl border-2 border-[#bbf7d0] p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+        <div>
+          <h3 class="font-display text-lg font-bold text-slate-900">
+            Live Session Tracker · <span id="trackerLessonHeader" class="text-[#14532d]">W1 · Mon (L1)</span>
+          </h3>
+          <p class="text-xs text-slate-600">
+            Mark Present/Absent, tap Effort (E) &amp; Progress (P), and click diagnostic observation chips (auto-saved)
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="openLinkedPlannerDoc()"
+            class="px-3 py-2 rounded-xl bg-[#f0fdf4] hover:bg-[#dcfce7] border-2 border-[#86efac] text-[#14532d] text-xs font-extrabold transition"
+          >
+            Open P6A Planner Doc ↗
+          </button>
+          <button
+            type="button"
+            onclick="copyCurrentLessonReport(true)"
+            class="px-3.5 py-2 rounded-xl bg-[#14532d] hover:bg-[#166534] text-white text-xs font-extrabold transition flex items-center gap-1.5"
+          >
+            <span>📄</span>
+            <span>Save This Lesson to Planner Doc</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="pupilTrackerCardsRow" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3.5"></div>
+    </section>
+
+    <!-- DEDICATED PLENARY TOTAL REVIEW: RANDOM SPIRAL REFRESH GENERATOR -->
+    <section id="plenaryRandomSection" class="bg-white rounded-3xl border-2 border-[#14532d] p-4 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-amber-300 border-2 border-amber-500 text-slate-950 flex items-center justify-center text-2xl shrink-0">
+            🎲
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-[#14532d] text-white text-[11px] font-extrabold uppercase tracking-wider">
+                Plenary Total Review
+              </span>
+              <span id="plenaryTopicBadge" class="px-2.5 py-0.5 rounded-lg bg-amber-100 border border-amber-300 text-amber-950 text-xs font-extrabold">
+                Place Value
+              </span>
+            </div>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-slate-900 mt-0.5">
+              Random Spiral Refresh Generator (Check-Up Priority Targets)
+            </h3>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="fireRandomPlenaryQuestion()"
+            class="px-4 py-2.5 rounded-2xl bg-amber-300 hover:bg-amber-200 border-2 border-amber-500 text-slate-950 text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5"
+          >
+            <span>🎲</span>
+            <span>Fire Random Question</span>
+          </button>
+
+          <button
+            type="button"
+            id="plenaryRevealBtn"
+            onclick="togglePlenaryReveal()"
+            class="px-4 py-2.5 rounded-2xl bg-[#14532d] hover:bg-[#166534] text-white text-xs sm:text-sm font-extrabold transition flex items-center gap-1.5"
+          >
+            <span>👁️</span>
+            <span>Reveal Answer</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div id="plenaryPoolFilterRow" class="flex flex-wrap items-center gap-1.5"></div>
+        <span id="plenaryCounterLabel" class="text-xs font-bold text-slate-500">
+          Questions fired this session: 1
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <div class="lg:col-span-8 rounded-3xl bg-[#fffdf7] border-2 border-[#86efac] p-4 sm:p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-1.5">
+            <span id="plenarySubskillText" class="text-[11px] font-extrabold uppercase tracking-wider text-[#14532d]">
+              P6A Spiral Refresh
+            </span>
+            <h4 id="plenaryPromptText" class="font-display text-xl sm:text-2xl font-bold text-slate-900 leading-snug"></h4>
+          </div>
+
+          <div id="plenaryVisualBox" class="flex items-center justify-center py-2"></div>
+          <div id="plenaryAnswerBox"></div>
+        </div>
+
+        <div class="lg:col-span-4 rounded-3xl bg-[#f4f7f4] border-2 border-[#bbf7d0] p-4 flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-[#14532d]">
+                ⚡ Quick Plenary Check (4 Pupils)
+              </span>
+              <span class="text-[11px] font-bold text-slate-500">Session tally</span>
+            </div>
+            <p class="text-[11px] text-slate-600 mt-0.5">
+              Tap ✓ or ✗ as you fire random questions at Caiden, Amelia, Noah &amp; Eabha
+            </p>
+          </div>
+
+          <div id="plenaryPupilCheckRows" class="space-y-2"></div>
+
+          <button
+            type="button"
+            onclick="copyPlenarySummary()"
+            class="w-full py-2 px-3 rounded-xl bg-white hover:bg-[#dcfce7] border-2 border-[#86efac] text-[#14532d] text-xs font-extrabold transition"
+          >
+            📋 Copy Plenary Refresh Log
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 12-SESSION LOG MODAL -->
+  <div id="trackerModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-3xl border-4 border-[#14532d] max-w-6xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 bg-[#14532d] text-white flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="font-display text-lg sm:text-xl font-bold">Primary 6A (12-Session, Mon–Thu) Intervention Log — Caiden, Amelia, Noah &amp; Eabha</h3>
+          <p class="text-xs text-[#dcfce7]">Click any session row to jump directly to that lesson</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="copyFullReport(true)" class="px-3.5 py-1.5 rounded-xl bg-amber-300 text-slate-950 text-xs font-extrabold">📄 Copy All &amp; Open Planner</button>
+          <button type="button" onclick="closeTrackerModal()" class="px-3 py-1.5 rounded-xl bg-[#166534] border border-[#86efac]/40 text-white text-xs font-bold">Close ✕</button>
+        </div>
+      </div>
+      <div class="p-4 overflow-auto">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-[#f0fdf4] border-b-2 border-[#86efac] text-[#14532d]">
+              <th class="py-2.5 px-2.5 font-extrabold">Session</th>
+              <th class="py-2.5 px-2.5 font-extrabold">Focus</th>
+              <th class="py-2.5 px-2 font-extrabold">Caiden</th>
+              <th class="py-2.5 px-2 font-extrabold">Amelia</th>
+              <th class="py-2.5 px-2 font-extrabold">Noah</th>
+              <th class="py-2.5 px-2 font-extrabold">Eabha</th>
+            </tr>
+          </thead>
+          <tbody id="trackerModalBody" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div class="bg-[#14532d] text-white border-2 border-[#bbf7d0] px-4 py-3 rounded-2xl text-xs sm:text-sm font-extrabold flex items-center gap-2">
+      <span>✓</span>
+      <span id="toastText">Saved!</span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * PRIMARY 6A · 3-WEEK TARGETED MATHS TEACHING HUB (MON–THU · 12 SESSIONS)
+     * Built directly from the P6A December Check-Up results for:
+     *   - Caiden (5/20): Strong on Rounding (Q4), Bonds to 100 (Q6), Inverse (Q9),
+     *     Equiv Fractions (Q11) & Time Bridging (Q16); needs support on zero
+     *     placeholders (4,209 vs 4129), ÷10 (4,500÷10), 1,000−350 (650 vs 750),
+     *     guided steps on 432−168, scaled facts, decimals, 'fewer than' & £5 change.
+     *   - Eabha (1/20): Strong on Ordering 4-digit numbers (Q3); needs concrete-to-
+     *     pictorial anchors across zero placeholders (429 -> 4,209), bonds to 100,
+     *     column subtraction exchange, comparison bars, fractions/decimals & £5 change.
+     *   - Noah (0/8 attempted on Q13–Q20): Got Perimeter right on Q17 (Area wrong);
+     *     needs Q1–Q12 diagnostic check plus targeted work on Decimals, Comparison Bars,
+     *     Multiples/Factors, Time Bridging, Area vs Perimeter, kg→g, £5 Change & Scales.
+     *   - Amelia (0/20 — absent for check-up): Catch-up baseline across all 3 weeks.
+     * =========================================================================
+     */
+
+    const STORAGE_KEY = "p6a_3week_targeted_hub_v1";
+    const DEFAULT_PLANNER_DOC_URL = "https://docs.google.com/document/create";
+
+    const WEEKS = [
+      {
+        num: 1,
+        title: "Week 1: 4-Digit Place Value, ×/÷ 10/100, Complements & Column Exchange",
+        subtitle: "Mon–Thu (4 Sessions) · Zero Placeholders (4,209), Sliders (×100/÷10), 1,000 − 350 = 650 & 432 − 168 Exchange"
+      },
+      {
+        num: 2,
+        title: "Week 2: Scaled Facts, Decimals (Tenths vs Hundredths), 'Fewer Than' & Factors",
+        subtitle: "Mon–Thu (4 Sessions) · 560 ÷ 8 & 70 × 8, 0.5 vs 0.45, Comparison Bars (63 − 18) & Factor Pairs of 12"
+      },
+      {
+        num: 3,
+        title: "Week 3: Area vs Perimeter, kg → g, £5.00 Change & Equal Scales",
+        subtitle: "Mon–Thu (4 Sessions) · Area (8×3) vs Perimeter (22), 2.5 kg = 2,500 g, £5.00 − £2.65 = £2.35 & 25-Step Scales"
+      }
+    ];
+
+    const LESSONS = [
+      // ==================== WEEK 1 (MON–THU) ====================
+      {
+        id: "W1L1",
+        week: 1,
+        day: "Mon",
+        code: "W1 · Mon (L1)",
+        icon: "🏛️",
+        strand: "4-Digit Zero Placeholders & Flexible Partitioning (Q1–Q2)",
+        title: "Holding the Tens Place: 4,209 (Not 4129 or 429) & Digit Value",
+        stem: "In [4,209], there are [0] tens, so 0 holds the Tens column: 4,000 + 200 + 0 + 9.",
+        vocab: ["zero placeholder", "thousands", "hundreds", "tens", "flexible partition"],
+        caidenTip: "Caiden wrote 4129 on Q1—use Th | H | T | O boxes so 'no tens' always gets a 0.",
+        ameliaTip: "Establish Amelia's baseline on 4-digit zero placeholders and digit value (300 in 6,385).",
+        noahTip: "Check Noah's Q1–Q2 baseline alongside Caiden and Eabha.",
+        eabhaTip: "Eabha wrote 429 on Q1—show how dropping 0 shrinks 4,209 into four hundred and twenty-nine!",
+        steps: [
+          { label: "Warm-Up", mins: 4, text: "Highlight 9, 20, 40, and 90 on the 100-square; compare 429 vs 4,209." },
+          { label: "Core Visual", mins: 8, text: "Build 4,209 and 3,406 in Th | H | T | O columns and practise flexible partitioning (540 = 400 + 140)." },
+          { label: "Practice", mins: 5, text: "Write 3 dictated 4-digit numbers with zero placeholders before revealing." },
+          { label: "Prove It", mins: 3, text: "Spot the trap: why is 'four thousand, two hundred and nine' written 4,209 (and NOT 429 or 4129)?" }
+        ],
+        examples: [
+          {
+            visualType: "pv_columns_4d",
+            prompt: "Write 'four thousand, two hundred and nine' in digits.",
+            th: 4, h: 2, t: 0, o: 9,
+            answer: "4,209",
+            explain: "4 Thousands + 2 Hundreds + 0 Tens (placeholder) + 9 Ones = 4,209."
+          },
+          {
+            visualType: "pv_columns_4d",
+            prompt: "Write 'six thousand and forty-five' in digits (watch the Hundreds column!).",
+            th: 6, h: 0, t: 4, o: 5,
+            answer: "6,045",
+            explain: "6 Thousands + 0 Hundreds (placeholder) + 4 Tens + 5 Ones = 6,045."
+          },
+          {
+            visualType: "pv_columns_4d",
+            prompt: "What is the value of the 3 in 6,385? (And complete: 540 = 400 + [ ? ])",
+            th: 6, h: 3, t: 8, o: 5,
+            answer: "300 (3 hundreds)   |   140",
+            explain: "The 3 sits in Hundreds (300); trading 1 hundred in 540 gives 400 + 140."
+          },
+          {
+            visualType: "pv_columns_4d",
+            prompt: "Spot the Trap: Someone wrote 'four thousand, two hundred and nine' as 429. Why is 429 wrong?",
+            th: 4, h: 2, t: 0, o: 9,
+            answer: "4,209 (429 only has 3 digits — four hundred and twenty-nine!)",
+            explain: "Without the 0 in the Tens place, the 4 slips into Hundreds instead of Thousands."
+          }
+        ]
+      },
+      {
+        id: "W1L2",
+        week: 1,
+        day: "Tue",
+        code: "W1 · Tue (L2)",
+        icon: "🎚️",
+        strand: "Multiplying & Dividing by 10 and 100 (Fixing Q5)",
+        title: "Place-Value Sliders: Shifting Digits Left (×100) & Right (÷10)",
+        stem: "Multiplying by 100 shifts digits [2] columns LEFT; dividing by 10 shifts digits [1] column RIGHT.",
+        vocab: ["shift left", "shift right", "× 100", "÷ 10", "place-value slider"],
+        caidenTip: "Caiden got 38 × 100 = 3,800 right! Now secure the reverse shift: 4,500 ÷ 10 = 450 (not 45).",
+        ameliaTip: "Model both ×100 (2 places left) and ÷10 (1 place right) on the slider.",
+        noahTip: "Check Noah's fluency on ×10, ×100, ÷10, and ÷100.",
+        eabhaTip: "Use the Place-Value Slider so Eabha physically moves each digit 1 or 2 columns.",
+        steps: [
+          { label: "Warm-Up", mins: 4, text: "Press '10s' on the 100-square and chant 10, 20, 30... 100." },
+          { label: "Core Visual", mins: 8, text: "Use the Place-Value Slider for 38 × 100 = 3,800 and 4,500 ÷ 10 = 450." },
+          { label: "Practice", mins: 5, text: "Solve 3 fresh ×100 and ÷10 / ÷100 problems before revealing." },
+          { label: "Prove It", mins: 3, text: "Caiden explains why 4,500 ÷ 10 = 450 (and NOT 45)." }
+        ],
+        examples: [
+          {
+            visualType: "pv_slider",
+            prompt: "Work out 4,500 ÷ 10 by shifting every digit 1 place to the RIGHT.",
+            op: "÷ 10 (1 place right)",
+            inCols: ["4", "5", "0", "0"],
+            outCols: ["—", "4", "5", "0"],
+            answer: "450",
+            explain: "4 thousands becomes 4 hundreds (400), 5 hundreds becomes 5 tens (50) = 450."
+          },
+          {
+            visualType: "pv_slider",
+            prompt: "Work out 38 × 100 by shifting every digit 2 places to the LEFT.",
+            op: "× 100 (2 places left)",
+            inCols: ["—", "—", "3", "8"],
+            outCols: ["3", "8", "0", "0"],
+            answer: "3,800",
+            explain: "3 tens becomes 3 thousands (3,000), 8 ones becomes 8 hundreds (800) = 3,800."
+          },
+          {
+            visualType: "pv_slider",
+            prompt: "Work out 6,200 ÷ 100 (shift 2 places right) and 29 × 100 (shift 2 places left).",
+            op: "÷ 100  &  × 100",
+            inCols: ["6", "2", "0", "0"],
+            outCols: ["—", "—", "6", "2"],
+            answer: "62   |   2,900",
+            explain: "6,200 ÷ 100 = 62; 29 × 100 = 2,900."
+          },
+          {
+            visualType: "pv_slider",
+            prompt: "Spot the Trap: Someone wrote 4,500 ÷ 10 = 45. What did they do by mistake?",
+            op: "÷ 10 shifts 1 place (not 2!)",
+            inCols: ["4", "5", "0", "0"],
+            outCols: ["—", "4", "5", "0"],
+            answer: "450 (45 is 4,500 ÷ 100!)",
+            explain: "Dividing by 10 only moves 1 place right, leaving 450."
+          }
+        ]
+      },
+      {
+        id: "W1L3",
+        week: 1,
+        day: "Wed",
+        code: "W1 · Wed (L3)",
+        icon: "🎯",
+        strand: "Complements to 100 & 1,000 (Fixing Q6 & Q7: 1,000 − 350)",
+        title: "Empty Number Line Hops: 64 + [ ? ] = 100 & 1,000 − 350 = 650",
+        stem: "From [350], hop + [50] to reach 400, then + [600] to reach 1,000 ([650]).",
+        vocab: ["complement to 100", "complement to 1,000", "next hundred", "110 trap", "bridge up"],
+        caidenTip: "Caiden got 64 + 36 = 100 right! Now apply the exact same 2-hop bridge to 1,000 − 350 = 650 (not 750).",
+        ameliaTip: "Check Amelia's fluency on both bonds to 100 (64 + 36) and bonds to 1,000 (350 + 650).",
+        noahTip: "Check Noah on 64 + [ ? ] = 100 and 1,000 − 350 = 650.",
+        eabhaTip: "Use the 100-square first for 64 + 36 = 100 (+6 to 70, +30 to 100), then scale to 1,000.",
+        steps: [
+          { label: "Warm-Up", mins: 4, text: "Highlight 64, 70, and 100 on the 100-square (+6 and +30 = 36)." },
+          { label: "Core Visual", mins: 8, text: "Use the 2-Hop Number Line for 1,000 − 350 = 650 and 64 + [ ? ] = 100." },
+          { label: "Practice", mins: 5, text: "Solve 1,000 − 450, 1,000 − 280, and 47 + [ ? ] = 100." },
+          { label: "Prove It", mins: 3, text: "Prove why 1,000 − 350 is 650 (and NOT 750)." }
+        ],
+        examples: [
+          {
+            visualType: "complement_hop",
+            prompt: "Work out 1,000 − 350 by counting up to the next hundred first!",
+            start: 350, mid: 400, target: 1000, hop1: 50, hop2: 600, totalGap: 650,
+            answer: "650",
+            explain: "350 + 50 = 400, then 400 + 600 = 1,000 → 50 + 600 = 650."
+          },
+          {
+            visualType: "complement_hop",
+            prompt: "Eabha's Target (Q6): Find the missing number: 64 + [ ? ] = 100.",
+            start: 64, mid: 70, target: 100, hop1: 6, hop2: 30, totalGap: 36,
+            answer: "36",
+            explain: "64 + 6 = 70, then 70 + 30 = 100 → 36 (not 46!)."
+          },
+          {
+            visualType: "complement_hop",
+            prompt: "Work out 1,000 − 280 by hopping to 300 first.",
+            start: 280, mid: 300, target: 1000, hop1: 20, hop2: 700, totalGap: 720,
+            answer: "720",
+            explain: "280 + 20 = 300, then 300 + 700 = 1,000 → 720."
+          },
+          {
+            visualType: "complement_hop",
+            prompt: "Spot the Trap: Someone wrote 1,000 − 350 = 750. Check 750 + 350 to prove why 650 is right!",
+            start: 350, mid: 400, target: 1000, hop1: 50, hop2: 600, totalGap: 650,
+            answer: "650 (750 + 350 = 1,100 — 100 too big!)",
+            explain: "1,000 − 300 is 700, and taking away 50 more drops into the 600s: 650."
+          }
+        ]
+      },
+      {
+        id: "W1L4",
+        week: 1,
+        day: "Thu",
+        code: "W1 · Thu (L4)",
+        icon: "🧮",
+        strand: "3-Digit Column Subtraction With Exchange (Fixing Q8: 432 − 168)",
+        title: "Step-by-Step Exchange Scaffold (432 − 168 = 264) & Week 1 Check",
+        stem: "2 − 8 can't be done: exchange 1 ten for 10 ones (12 − 8 = 4), then 1 hundred for 10 tens (12 − 6 = 6).",
+        vocab: ["exchange", "regroup", "ones", "tens", "hundreds", "inverse"],
+        caidenTip: "Caiden could explain the exchange process aloud—use the 3-step visual checklist so he completes every step independently!",
+        ameliaTip: "Assess Amelia's written column subtraction and inverse bar models ([ ? ] − 35 = 50).",
+        noahTip: "Check Noah on 432 − 168 and [ ? ] − 35 = 50.",
+        eabhaTip: "Focus on keeping the top number intact (never flip 8 − 2 = 6!) using H | T | O columns.",
+        steps: [
+          { label: "Warm-Up", mins: 4, text: "Quick oral regrouping: 432 = 300 + 120 + 12." },
+          { label: "Core Visual", mins: 8, text: "Walk through 432 − 168 = 264 column-by-column with exchange boxes." },
+          { label: "Practice", mins: 5, text: "Solve 524 − 157 and Week 1 re-check items (Q1, Q5, Q7)." },
+          { label: "Prove It", mins: 3, text: "Caiden guides the group through 432 − 168 step-by-step; save Week 1 log." }
+        ],
+        examples: [
+          {
+            visualType: "column_sub",
+            prompt: "Caiden's Target (Q8): Work out 432 − 168 step-by-step.",
+            top: ["4", "3", "2"],
+            regroup: ["3", "12", "12"],
+            bot: ["1", "6", "8"],
+            ans: ["2", "6", "4"],
+            answer: "264",
+            explain: "Ones: 12 − 8 = 4; Tens: 12 − 6 = 6 (60); Hundreds: 3 − 1 = 2 (200) → 264."
+          },
+          {
+            visualType: "column_sub",
+            prompt: "Guided Practice: Work out 524 − 157.",
+            top: ["5", "2", "4"],
+            regroup: ["4", "11", "14"],
+            bot: ["1", "5", "7"],
+            ans: ["3", "6", "7"],
+            answer: "367",
+            explain: "14 − 7 = 7; 11 − 5 = 6; 4 − 1 = 3 → 367."
+          },
+          {
+            visualType: "pv_columns_4d",
+            prompt: "Week 1 Re-Check (Q1): Write 'four thousand, two hundred and nine' in digits.",
+            th: 4, h: 2, t: 0, o: 9,
+            answer: "4,209",
+            explain: "0 holds the Tens place: 4,209."
+          },
+          {
+            visualType: "complement_hop",
+            prompt: "Week 1 Re-Check (Q7): Work out 1,000 − 350.",
+            start: 350, mid: 400, target: 1000, hop1: 50, hop2: 600, totalGap: 650,
+            answer: "650",
+            explain: "350 + 50 + 600 = 1,000 → 650."
+          }
+        ]
+      },
+
+      // ==================== WEEK 2 (MON–THU) ====================
+      {
+        id: "W2L5",
+        week: 2,
+        day: "Mon",
+        code: "W2 · Mon (L5)",
+        icon: "🔺",
+        strand: "Scaled Multiplication & Division Fact Families (Fixing Q10)",
+        title: "Fact-Family Triangles Scaled by 10: 7 × 8 = 56 → 560 ÷ 8 & 70 × 8",
+        stem: "If [7 × 8 = 56], then [560 ÷ 8 = 70] and [70 × 8 = 560].",
+        vocab: ["fact family", "scaled by 10", "product", "quotient", "inverse"],
+        caidenTip: "Link 7 × 8 = 56 directly to 560 ÷ 8 = 70 and 70 × 8 = 560 (keeping the scaled zero).",
+        ameliaTip: "Build all 4 base facts from (56, 7, 8) before scaling by 10.",
+        noahTip: "Check Noah's 7× and 8× table recall and scaled division.",
+        eabhaTip: "Use the triangle visual so Eabha sees how 56, 7, and 8 stay connected when scaled ×10.",
+        steps: [
+          { label: "Warm-Up", mins: 4, text: "Press '7s' on the 100-square and chant 7, 14, 21, 28, 35, 42, 49, 56." },
+          { label: "Core Visual", mins: 8, text: "Scale the (56, 7, 8) fact-family triangle by 10 to solve 560 ÷ 8 and 70 × 8." },
+          { label: "Practice", mins: 5, text: "Solve 3 fresh scaled fact-family pairs (6 × 9 = 54 → 540 ÷ 9 & 60 × 9)." },
+          { label: "Prove It", mins: 3, text: "Explain why 560 ÷ 8 is 70 (and NOT 7 or 700)." }
+        ],
+        examples: [
+          {
+            visualType: "fact_triangle",
+            prompt: "If 7 × 8 = 56, what is 560 ÷ 8 and what is 70 × 8?",
+            top: "56  (×10 → 560)", left: "7  (×10 → 70)", right: "8",
+            answer: "560 ÷ 8 = 70   |   70 × 8 = 560",
+            explain: "56 ÷ 8 = 7, so 560 ÷ 8 = 70; 7 × 8 = 56, so 70 × 8 = 560."
+          },
+          {
+            visualType: "fact_triangle",
+            prompt: "If 6 × 9 = 54, what is 540 ÷ 9 and what is 60 × 9?",
+            top: "54  (×10 → 540)", left: "6  (×10 → 60)", right: "9",
+            answer: "540 ÷ 9 = 60   |   60 × 9 = 540",
+            explain: "54 ÷ 9 = 6 → 540 ÷ 9 = 60; 6 × 9 = 54 → 60 × 9 = 540."
+          },
+          {
+            visualType: "fact_triangle",
+            prompt: "If 4 × 7 = 28, what is 280 ÷ 7 and what is 40 × 7?",
+            top: "28  (×10 → 280)", left: "4  (×10 → 40)", right: "7",
+            answer: "280 ÷ 7 = 40   |   40 × 7 = 280",
+            explain: "280 ÷ 7 = 40 and 40 × 7 = 280."
+          }
+        ]
+      },
+      {
+        id: "W2L6",
+        week: 2,
+        day: "Tue",
+        code: "W2 · Tue (L6)",
+        icon: "🔟",
+        strand: "Comparing Decimals: Tenths vs Hundredths (Fixing Q13)",
+        title: "Tenths Beat Hundredths! Why 0.5 > 0.45 (Defeating 'Longer Is Larger')",
+        stem: "Compare the TENTHS column first: [0.5] has 5 tenths (0.50), which is greater than [0.45] (4 tenths).",
+        vocab: ["decimal point", "tenths", "hundredths", "placeholder zero", "compare"],
+        caidenTip: "All three tested pupils (Caiden, Noah, Eabha) missed Q13! Add a placeholder zero (0.5 → 0.50) to compare 0.50 vs 0.45.",
+        ameliaTip: "Use the Ones | Tenths | Hundredths grid so Amelia compares column-by-column.",
+        noahTip: "Noah missed Q13—show how 50p (£0.50) beats 45p (£0.45)!",
+        eabhaTip: "Link 0.5 to 50p and 0.45 to 45p so Eabha immediately sees which is larger.",
+        steps: [
+          { label: "Warm-Up", mins: 4, text: "Highlight 5, 8, 39, 45, and 50 on the 100-square (think hundredths / pence)." },
+          { label: "Core Visual", mins: 8, text: "Line up 0.5, 0.45, 0.08, and 0.39 in the Tenths | Hundredths grid." },
+          { label: "Practice", mins: 5, text: "Pick the largest decimal in 3 fresh sets before revealing." },
+          { label: "Prove It", mins: 3, text: "Spot the trap: why is 0.5 LARGER than 0.45 even though 0.45 has more digits?" }
+        ],
+        examples: [
+          {
+            visualType: "decimal_table",
+            prompt: "Which is the LARGEST decimal: 0.5, 0.45, 0.08, or 0.39?",
+            rows: [
+              { num: "0.5", o: "0", t: "5", h: "0 (50p)", winner: true },
+              { num: "0.45", o: "0", t: "4", h: "5 (45p)", winner: false },
+              { num: "0.08", o: "0", t: "0", h: "8 (8p)", winner: false },
+              { num: "0.39", o: "0", t: "3", h: "9 (39p)", winner: false }
+            ],
+            answer: "0.5  (0.50 = 5 tenths)",
+            explain: "0.5 has 5 tenths (0.50), which is larger than 0.45 (4 tenths and 5 hundredths)."
+          },
+          {
+            visualType: "decimal_table",
+            prompt: "Which is the LARGEST decimal: 0.7, 0.68, 0.09, or 0.59?",
+            rows: [
+              { num: "0.7", o: "0", t: "7", h: "0 (70p)", winner: true },
+              { num: "0.68", o: "0", t: "6", h: "8 (68p)", winner: false },
+              { num: "0.09", o: "0", t: "0", h: "9 (9p)", winner: false },
+              { num: "0.59", o: "0", t: "5", h: "9 (59p)", winner: false }
+            ],
+            answer: "0.7  (0.70 = 7 tenths)",
+            explain: "7 tenths (0.70) is larger than 6 tenths and 8 hundredths (0.68)."
+          },
+          {
+            visualType: "decimal_table",
+            prompt: "Which is the SMALLEST decimal: 0.4, 0.42, 0.07, or 0.31?",
+            rows: [
+              { num: "0.07", o: "0", t: "0", h: "7 (7p)", winner: true },
+              { num: "0.31", o: "0", t: "3", h: "1 (31p)", winner: false },
+              { num: "0.4", o: "0", t: "4", h: "0 (40p)", winner: false },
+              { num: "0.42", o: "0", t: "4", h: "2 (42p)", winner: false }
+            ],
+            answer: "0.07  (0 tenths and 7 hundredths)",
+            explain: "0.07 has 0 tenths, making it the smallest."
+          }
+        ]
+      },
+      {
+        id: "W2L7",
+        week: 2,
+        day: "Wed",
+        code: "W2 · Wed (L7)",
+        icon: "📊",
+        strand: "Comparison Bar Models: 'Fewer Than' (Fixing Q14: 63 − 18)",
+        title: "Parallel Bar Models: Drawing '18 Fewer Stickers' Before Calculating",
+        stem: "'Fewer than' makes the second bar SHORTER: 63 − 20 = 43, then + 2 = [45].",
+        vocab: ["fewer than", "shorter bar", "compare", "compensate", "subtract"],
+        caidenTip: "Caiden wrote 55 on Q14 (63 − 10 = 53, then added 2 instead of subtracting 8!). Use 63 − 20 + 2 = 45.",
+        ameliaTip: "Draw both bars side-by-side before writing a calculation.",
+        noahTip: "Noah missed Q14—check that he subtracts 18 rather than adding 63 + 18.",
+        eabhaTip: "Eabha wrote 44 on Q14 (1 off 45!). Bridge back: 63 − 10 = 53, 53 − 3 = 50, 50 − 5 = 45.",
+        steps: [
+          { label: "Warm-Up", mins: 4, text: "Highlight 45, 53, and 63 on the 100-square (1 row up = −10, then 8 steps back = 45)." },
+          { label: "Core Visual", mins: 8, text: "Draw parallel bars for Amelia (63) and Noah (18 fewer) and bridge cleanly." },
+          { label: "Practice", mins: 5, text: "Solve 3 fresh 'fewer than' bar problems before revealing." },
+          { label: "Prove It", mins: 3, text: "Caiden & Eabha prove why 63 − 18 is 45 (and NOT 55 or 44)." }
+        ],
+        examples: [
+          {
+            visualType: "fewer_bars",
+            prompt: "Amelia has 63 stickers. Noah has 18 FEWER stickers than Amelia. How many does Noah have?",
+            topLabel: "Amelia", topVal: 63, botLabel: "Noah (18 fewer)", botVal: 45, gapVal: 18,
+            answer: "45 stickers (63 − 18 = 45)",
+            explain: "63 − 10 = 53, then 53 − 8 = 45 (or 63 − 20 + 2 = 45)."
+          },
+          {
+            visualType: "fewer_bars",
+            prompt: "Caiden has 54 cards. Eabha has 17 FEWER cards than Caiden. How many does Eabha have?",
+            topLabel: "Caiden", topVal: 54, botLabel: "Eabha (17 fewer)", botVal: 37, gapVal: 17,
+            answer: "37 cards (54 − 17 = 37)",
+            explain: "54 − 10 = 44, then 44 − 7 = 37 cards."
+          },
+          {
+            visualType: "fewer_bars",
+            prompt: "Noah scores 72 points. Amelia scores 19 FEWER points. How many points does Amelia score?",
+            topLabel: "Noah", topVal: 72, botLabel: "Amelia (19 fewer)", botVal: 53, gapVal: 19,
+            answer: "53 points (72 − 20 + 1 = 53)",
+            explain: "72 − 20 = 52, then + 1 = 53 points."
+          }
+        ]
+      },
+      {
+        id: "W2L8",
+        week: 2,
+        day: "Thu",
+        code: "W2 · Thu (L8)",
+        icon: "🔗",
+        strand: "Multiples, Factor Pairs of 12 (Q15) & 3/4 of 28 (Q12)",
+        title: "Factor Rainbows (12 = 1×12, 2×6, 3×4), Multiples of 7 & 3/4 of 28",
+        stem: "Factors multiply TOGETHER to make 12 (1×12, 2×6, 3×4). Multiples are in the times table!",
+        vocab: ["factor pair", "multiple", "three quarters (3/4)", "divide then multiply"],
+        caidenTip: "Caiden got Q11 (1/2 = 4/8) right! Now secure all 6 factors of 12 and 3/4 of 28 = 21.",
+        ameliaTip: "Build factor pairs systematically starting from 1 × 12.",
+        noahTip: "Noah missed Q15—contrast 'multiple of 7' (35) with 'factors of 12' (1, 2, 3, 4, 6, 12).",
+        eabhaTip: "Use the 4-box quarter bar for 3/4 of 28 (28 ÷ 4 = 7, 7 × 3 = 21) and factor rainbow for 12.",
+        steps: [
+          { label: "Warm-Up", mins: 4, text: "Press '7s' on the 100-square to spot multiples of 7 (7, 14, 21, 28, 35)." },
+          { label: "Core Visual", mins: 8, text: "Build the Factor Rainbow for 12 and 4-box bar for 3/4 of 28." },
+          { label: "Practice", mins: 5, text: "Find all factors of 12 and 16, plus 3/4 of 28." },
+          { label: "Prove It", mins: 3, text: "Log Week 2 Thursday ratings & save to Planner Doc." }
+        ],
+        examples: [
+          {
+            visualType: "factor_rainbow",
+            prompt: "Which number is a MULTIPLE of 7 (18, 25, 35, 40), and list ALL FACTORS of 12.",
+            targetNum: 12,
+            pairs: [["1", "12"], ["2", "6"], ["3", "4"]],
+            answer: "Multiple = 35   |   Factors of 12 = 1, 2, 3, 4, 6, 12",
+            explain: "5 × 7 = 35; factor pairs of 12 are 1×12, 2×6, and 3×4."
+          },
+          {
+            visualType: "quarters_bar",
+            prompt: "Find 3/4 of 28 (divide into 4 equal quarters, then take 3 quarters).",
+            whole: 28, quarterVal: 7, ansVal: 21,
+            answer: "21 (1/4 = 7, 3/4 = 21)",
+            explain: "28 ÷ 4 = 7 per quarter; 3 × 7 = 21."
+          },
+          {
+            visualType: "fewer_bars",
+            prompt: "Week 2 Re-Check (Q14): Amelia has 63 stickers; Noah has 18 fewer. How many does Noah have?",
+            topLabel: "Amelia", topVal: 63, botLabel: "Noah (18 fewer)", botVal: 45, gapVal: 18,
+            answer: "45 stickers",
+            explain: "63 − 18 = 45."
+          }
+        ]
+      },
+
+      // ==================== WEEK 3 (MON–THU) ====================
+      {
+        id: "W3L9",
+        week: 3,
+        day: "Mon",
+        code: "W3 · Mon (L9)",
+        icon: "📐",
+        strand: "Perimeter vs Area of a Rectangle (Fixing Q17)",
+        title: "Fence Around (Perimeter = 22 cm) vs. Squares Inside (Area = 24 cm²)",
+        stem: "PERIMETER walks all 4 outside edges (8 + 3 + 8 + 3 = 22 cm). AREA multiplies inside squares (8 × 3 = 24 cm²).",
+        vocab: ["perimeter", "area", "all 4 sides", "square centimetres (cm²)", "length × width"],
+        caidenTip: "Distinguish walking all 4 outside sides (22 cm) from counting the 24 inside squares (8 × 3).",
+        ameliaTip: "Trace the outside border in green (perimeter) and shade the inside grid in amber (area).",
+        noahTip: "Noah got Perimeter (22 cm) right on Q17! Now connect the 3 rows of 8 squares to Area = 8 × 3 = 24 cm².",
+        eabhaTip: "Count the 3 rows of 8 squares inside the rectangle so Eabha sees why Area = 24 cm².",
+        steps: [
+          { label: "Warm-Up", mins: 4, text: "Highlight 8, 16, and 24 on the 100-square (3 rows of 8 = 24)." },
+          { label: "Core Visual", mins: 8, text: "Compare the gridded 8 cm × 3 cm rectangle: green border (22 cm) vs 24 inside squares (24 cm²)." },
+          { label: "Practice", mins: 5, text: "Find BOTH Perimeter and Area for 6 cm × 4 cm and 7 cm × 3 cm rectangles." },
+          { label: "Prove It", mins: 3, text: "Noah explains how he finds Perimeter (22 cm) and Area (24 cm²) without mixing them up." }
+        ],
+        examples: [
+          {
+            visualType: "gridded_rect",
+            prompt: "A rectangle is 8 cm long and 3 cm wide. Find its PERIMETER and its AREA.",
+            len: 8, wid: 3, perim: 22, area: 24,
+            answer: "Perimeter = 22 cm   |   Area = 24 cm²",
+            explain: "Perimeter = 8 + 3 + 8 + 3 = 22 cm; Area = 8 × 3 = 24 cm²."
+          },
+          {
+            visualType: "gridded_rect",
+            prompt: "A rectangle is 6 cm long and 4 cm wide. Find its PERIMETER and its AREA.",
+            len: 6, wid: 4, perim: 20, area: 24,
+            answer: "Perimeter = 20 cm   |   Area = 24 cm²",
+            explain: "Perimeter = 6 + 4 + 6 + 4 = 20 cm; Area = 6 × 4 = 24 cm²."
+          },
+          {
+            visualType: "gridded_rect",
+            prompt: "A rectangle is 7 cm long and 3 cm wide. Find its PERIMETER and its AREA.",
+            len: 7, wid: 3, perim: 20, area: 21,
+            answer: "Perimeter = 20 cm   |   Area = 21 cm²",
+            explain: "Perimeter = 7 + 3 + 7 + 3 = 20 cm; Area = 7 × 3 = 21 cm²."
+          }
+        ]
+      },
+      {
+        id: "W3L10",
+        week: 3,
+        day: "Tue",
+        code: "W3 · Tue (L10)",
+        icon: "⚖️",
+        strand: "Metric Mass (2.5 kg = 2,500 g) & Equal Scales (Q18 & Q20)",
+        title: "1 kg = 1,000 g (2.5 kg = 2,500 g) & 4-Step Scales (0, 25, 50, 75, 100)",
+        stem: "[1 kg = 1,000 g], so 2.5 kg = 2,000 g + 500 g = [2,500 g]. 100 ÷ 4 equal steps = [25] per mark.",
+        vocab: ["kilogram (kg)", "gram (g)", "1,000 g", "equal intervals", "25 per step"],
+        caidenTip: "All three tested pupils (Caiden, Noah, Eabha) missed Q18 & Q20! Link 0.5 kg = 500 g and 100 ÷ 4 = 25.",
+        ameliaTip: "Count the 4 equal gaps between 0 and 100 before naming the first tick mark (25).",
+        noahTip: "Noah missed Q18 & Q20—drill 1 kg = 1,000 g (so 2.5 kg = 2,500 g) and 25-step number lines.",
+        eabhaTip: "Use the 100-square '25s' button (25, 50, 75, 100) so Eabha sees 4 equal jumps of 25.",
+        steps: [
+          { label: "Warm-Up", mins: 4, text: "Press '25s' on the 100-square and chant 0, 25, 50, 75, 100." },
+          { label: "Core Visual", mins: 8, text: "Convert 2.5 kg → 2,500 g and fill in the 4-interval 0–100 scale." },
+          { label: "Practice", mins: 5, text: "Convert 3.5 kg and 1.5 kg to grams, plus 0–200 scales in 4 steps." },
+          { label: "Prove It", mins: 3, text: "Explain why the first mark after 0 on a 4-step 0–100 line is 25 (and NOT 10 or 20)." }
+        ],
+        examples: [
+          {
+            visualType: "kg_and_scale",
+            prompt: "Convert 2.5 kilograms (kg) into grams (g), and find the first mark on a 4-step 0–100 scale!",
+            kgVal: "2.5 kg", gVal: "2,500 g", scaleMax: 100, stepVal: 25,
+            answer: "2,500 g   |   First mark = 25",
+            explain: "2 kg = 2,000 g + 0.5 kg (500 g) = 2,500 g; 100 ÷ 4 = 25 per step."
+          },
+          {
+            visualType: "kg_and_scale",
+            prompt: "Convert 3.5 kg into grams (g), and find the first mark on a 4-step 0–200 scale!",
+            kgVal: "3.5 kg", gVal: "3,500 g", scaleMax: 200, stepVal: 50,
+            answer: "3,500 g   |   First mark = 50",
+            explain: "3.5 × 1,000 = 3,500 g; 200 ÷ 4 = 50 per step."
+          },
+          {
+            visualType: "kg_and_scale",
+            prompt: "Convert 1.5 kg into grams (g), and find the first mark on a 4-step 0–40 scale!",
+            kgVal: "1.5 kg", gVal: "1,500 g", scaleMax: 40, stepVal: 10,
+            answer: "1,500 g   |   First mark = 10",
+            explain: "1.5 × 1,000 = 1,500 g; 40 ÷ 4 = 10 per step."
+          }
+        ]
+      },
+      {
+        id: "W3L11",
+        week: 3,
+        day: "Wed",
+        code: "W3 · Wed (L11)",
+        icon: "💷",
+        strand: "Change From £5.00 (Q19) & Bridging Time Past the Hour (Q16)",
+        title: "Shopkeeper Count-Up (£5.00 − £2.65 = £2.35) & Time Bridging (1:40 + 35m)",
+        stem: "From [£2.65], + [35p] reaches £3.00, then + [£2.00] reaches £5.00 ([£2.35] change).",
+        vocab: ["change from £5.00", "next pound", "extra-pound trap", "bridge the hour", "60 minutes"],
+        caidenTip: "Caiden already nailed Time Bridging (Q16: 2:15 pm)! Have him coach Noah & Eabha while he masters £5.00 − £2.65 = £2.35.",
+        ameliaTip: "Use the 2-hop Shopkeeper Number Line so £2.65 bridges to £3.00 first.",
+        noahTip: "Noah missed Q16 & Q19—use 2-hop timelines for both 1:40 + 35 mins (2:15 pm) and £5.00 − £2.65 (£2.35).",
+        eabhaTip: "Eabha missed Q16 & Q19—bridge to the next whole pound (£3.00) and next hour (2:00 pm) first!",
+        steps: [
+          { label: "Warm-Up", mins: 4, text: "Highlight 65, 70, and 100 on the 100-square (+5p to 70p, +30p to 100p = 35p)." },
+          { label: "Core Visual", mins: 8, text: "Use the 2-hop Shopkeeper Line (£2.65 → £3.00 → £5.00) and Time Bridge (1:40 → 2:00 → 2:15)." },
+          { label: "Practice", mins: 5, text: "Solve £5.00 − £1.45 and 2:45 pm + 30 mins before revealing." },
+          { label: "Prove It", mins: 3, text: "Spot the trap: why is £5.00 − £2.65 equal to £2.35 (and NOT £3.35)?" }
+        ],
+        examples: [
+          {
+            visualType: "money_time_hop",
+            prompt: "Caiden buys a book for £2.65 and pays with £5.00. How much change?",
+            startLbl: "£2.65", midLbl: "£3.00", endLbl: "£5.00", hop1: "+35p", hop2: "+£2.00",
+            answer: "£2.35",
+            explain: "£2.65 + 35p = £3.00, then + £2.00 = £5.00 → £2.35 change (not £3.35!)."
+          },
+          {
+            visualType: "money_time_hop",
+            prompt: "A bus leaves at 1:40 pm and takes 35 minutes. What time does it arrive?",
+            startLbl: "1:40 pm", midLbl: "2:00 pm", endLbl: "2:15 pm", hop1: "+20 mins", hop2: "+15 mins",
+            answer: "2:15 pm",
+            explain: "1:40 pm + 20 mins = 2:00 pm, then + 15 mins = 2:15 pm."
+          },
+          {
+            visualType: "money_time_hop",
+            prompt: "A game costs £1.45 and you pay with £5.00. How much change?",
+            startLbl: "£1.45", midLbl: "£2.00", endLbl: "£5.00", hop1: "+55p", hop2: "+£3.00",
+            answer: "£3.55",
+            explain: "£1.45 + 55p = £2.00, then + £3.00 = £5.00 → £3.55 change."
+          }
+        ]
+      },
+      {
+        id: "W3L12",
+        week: 3,
+        day: "Thu",
+        code: "W3 · Thu (L12)",
+        icon: "🏆",
+        strand: "Final 3-Week P6A Mastery Showcase & Check-Up Re-Test",
+        title: "Primary 6A Mastery Showcase & Check-Up Re-Test",
+        stem: "We mastered Zero Placeholders, ÷10, 1,000 − 350, Decimals, 'Fewer Than', Area, kg→g, £5 Change & Scales!",
+        vocab: ["mastery", "zero placeholder", "tenths", "area", "kilograms", "change"],
+        caidenTip: "Celebrate Caiden's progress from 5/20 and log his final Week 3 ratings.",
+        ameliaTip: "Log Amelia's completed 3-week progress profile.",
+        noahTip: "Celebrate Noah's progress across Q13–Q20 and log his final ratings.",
+        eabhaTip: "Celebrate Eabha's jump from 1/20 and log her final Week 3 ratings.",
+        steps: [
+          { label: "Warm-Up", mins: 4, text: "Quick-fire 100-square pattern highlights across all 3 weeks." },
+          { label: "Core Visual", mins: 8, text: "Final mastery showcase across Q1, Q7, Q13, Q14, Q17, Q18, Q19, and Q20." },
+          { label: "Practice", mins: 5, text: "Each pupil solves and explains two showcase problems aloud." },
+          { label: "Prove It", mins: 3, text: "Save final 12-session report for Caiden, Amelia, Noah & Eabha to your Planner Doc." }
+        ],
+        examples: [
+          {
+            visualType: "pv_columns_4d",
+            prompt: "Showcase 1 (Q1): Write 'four thousand, two hundred and nine' in digits.",
+            th: 4, h: 2, t: 0, o: 9,
+            answer: "4,209",
+            explain: "0 holds the Tens place: 4,209."
+          },
+          {
+            visualType: "decimal_table",
+            prompt: "Showcase 2 (Q13): Which is LARGEST — 0.5, 0.45, 0.08, or 0.39?",
+            rows: [
+              { num: "0.5", o: "0", t: "5", h: "0 (50p)", winner: true },
+              { num: "0.45", o: "0", t: "4", h: "5 (45p)", winner: false },
+              { num: "0.08", o: "0", t: "0", h: "8 (8p)", winner: false },
+              { num: "0.39", o: "0", t: "3", h: "9 (39p)", winner: false }
+            ],
+            answer: "0.5",
+            explain: "0.5 = 0.50 (5 tenths > 4 tenths)."
+          },
+          {
+            visualType: "gridded_rect",
+            prompt: "Showcase 3 (Q17): 8 cm × 3 cm rectangle — Perimeter and Area?",
+            len: 8, wid: 3, perim: 22, area: 24,
+            answer: "Perimeter = 22 cm   |   Area = 24 cm²",
+            explain: "Perimeter = 22 cm; Area = 24 cm²."
+          },
+          {
+            visualType: "money_time_hop",
+            prompt: "Showcase 4 (Q19): Book costs £2.65, paid with £5.00. Change?",
+            startLbl: "£2.65", midLbl: "£3.00", endLbl: "£5.00", hop1: "+35p", hop2: "+£2.00",
+            answer: "£2.35",
+            explain: "£2.65 + 35p = £3.00, + £2.00 = £5.00 → £2.35."
+          }
+        ]
+      }
+    ];
+
+    const PUPIL_META = [
+      {
+        key: "caiden",
+        name: "Caiden",
+        baseline: "5/20",
+        badgeCls: "bg-amber-300 text-slate-950",
+        headerCls: "bg-amber-50 border-amber-200",
+        chips: [
+          "Used 0 placeholder accurately (4,209)",
+          "Shifted right on 4,500 ÷ 10 = 450",
+          "Bridged 1,000 − 350 = 650 (no 750 trap)",
+          "Completed 432 − 168 = 264 exchange independently",
+          "Compared 0.5 > 0.45 & solved £5.00 − £2.65 = £2.35"
+        ]
+      },
+      {
+        key: "amelia",
+        name: "Amelia",
+        baseline: "Catch-Up",
+        badgeCls: "bg-[#14532d] text-white",
+        headerCls: "bg-[#f0fdf4] border-[#86efac]",
+        chips: [
+          "Secured 4-digit zero placeholders & ×/÷ 10/100",
+          "Solved complements to 100 & 1,000 cleanly",
+          "Used bar models for 'fewer than' & 3/4 of 28",
+          "Distinguished Perimeter vs Area & £5.00 change"
+        ]
+      },
+      {
+        key: "noah",
+        name: "Noah",
+        baseline: "Q13–20 Check",
+        badgeCls: "bg-sky-700 text-white",
+        headerCls: "bg-sky-50 border-sky-200",
+        chips: [
+          "Compared decimals (0.5 > 0.45) using tenths",
+          "Solved 63 − 18 = 45 using comparison bars",
+          "Found Area = 24 cm² alongside Perimeter = 22 cm",
+          "Converted 2.5 kg = 2,500 g & solved £5.00 − £2.65 = £2.35"
+        ]
+      },
+      {
+        key: "eabha",
+        name: "Eabha",
+        baseline: "1/20",
+        badgeCls: "bg-rose-700 text-white",
+        headerCls: "bg-rose-50 border-rose-200",
+        chips: [
+          "Held Tens place with 0 (4,209, not 429)",
+          "Solved 64 + 36 = 100 & 1,000 − 350 = 650",
+          "Bridged 63 − 18 = 45 using parallel bars",
+          "Found Area = 24 cm², 2,500 g & £2.35 change"
+        ]
+      }
+    ];
+
+    // ==================== STATE ====================
+    let state = {
+      activeLessonIdx: 0,
+      exampleIdx: 0,
+      revealed: false,
+      plannerDocUrl: DEFAULT_PLANNER_DOC_URL,
+      records: {},
+      hsHighlights: {},
+      hsActiveBrush: "amber",
+      timerStepIdx: 0,
+      timerSeconds: 240,
+      timerRunning: false,
+      timerInterval: null,
+      wbEnabled: false,
+      wbMode: "pen",
+      wbColor: "#dc2626",
+      wbGrid: false,
+      wbDrawing: false,
+      miniWbColor: "#14532d",
+      miniWbDrawing: false
+    };
+
+    const PLENARY_POOLS = [
+      { id: "all", label: "All P6A Targets (Mix)" },
+      { id: "pv_ops", label: "Place Value, ×/÷ 10/100 & Complements" },
+      { id: "dec_bars", label: "Decimals, 'Fewer Than' & Factors" },
+      { id: "meas_time", label: "Area/Perimeter, kg→g, £5 Change & Scales" }
+    ];
+
+    const PLENARY_BANK = [
+      { id: "p6a_1", pool: "pv_ops", topic: "Zero Placeholders", subskill: "Q1 Refresh · Holding the Tens Place", prompt: "Write 'four thousand, two hundred and nine' in digits.", equation: "4,000 + 200 + 0 + 9 = [ ? ]", hint: "Put 0 in the Tens column so 4 stays in Thousands!", answer: "4,209", explain: "4,209 (not 429 or 4129)." },
+      { id: "p6a_2", pool: "pv_ops", topic: "Dividing by 10", subskill: "Q5 Refresh · Shifting 1 Place Right", prompt: "Work out 4,500 ÷ 10.", equation: "4,500 ÷ 10 = [ ? ]", hint: "Shift every digit 1 column to the right!", answer: "450", explain: "4,500 ÷ 10 = 450 (not 45)." },
+      { id: "p6a_3", pool: "pv_ops", topic: "Complements to 1,000", subskill: "Q7 Refresh · Bridging Up", prompt: "Work out 1,000 − 350.", equation: "1,000 − 350 = [ ? ]", hint: "350 + 50 = 400, then + 600 = 1,000.", answer: "650", explain: "1,000 − 350 = 650 (not 750!)." },
+      { id: "p6a_4", pool: "pv_ops", topic: "Column Exchange", subskill: "Q8 Refresh · 3-Digit Subtraction", prompt: "Work out 432 − 168.", equation: "432 − 168 = [ ? ]", hint: "12 − 8 = 4, 12 tens − 6 tens = 6 tens, 3 hundreds − 1 hundred = 2 hundreds.", answer: "264", explain: "432 − 168 = 264." },
+      { id: "p6a_5", pool: "dec_bars", topic: "Comparing Decimals", subskill: "Q13 Refresh · Tenths First", prompt: "Which is LARGEST: 0.5, 0.45, 0.08, or 0.39?", equation: "Largest = [ ? ]", hint: "Write 0.5 as 0.50 (50p vs 45p)!", answer: "0.5", explain: "0.5 = 0.50 (5 tenths > 4 tenths)." },
+      { id: "p6a_6", pool: "dec_bars", topic: "Comparison Bars", subskill: "Q14 Refresh · 'Fewer Than'", prompt: "Amelia has 63 stickers. Noah has 18 fewer. How many does Noah have?", equation: "63 − 18 = [ ? ]", hint: "63 − 10 = 53, then 53 − 8 = ?", answer: "45 stickers", explain: "63 − 18 = 45 stickers." },
+      { id: "p6a_7", pool: "dec_bars", topic: "Factors & Multiples", subskill: "Q15 Refresh · Factor Pairs of 12", prompt: "List ALL 6 factors of 12.", equation: "Factors of 12 = [ ? ]", hint: "Find all 3 factor pairs: 1×12, 2×6, 3×4.", answer: "1, 2, 3, 4, 6, 12", explain: "1×12, 2×6, and 3×4." },
+      { id: "p6a_8", pool: "meas_time", topic: "Perimeter vs Area", subskill: "Q17 Refresh · 8 cm × 3 cm Rectangle", prompt: "A rectangle is 8 cm long and 3 cm wide. Find Perimeter AND Area.", equation: "P = [ ? ] cm   |   A = [ ? ] cm²", hint: "Perimeter = 8+3+8+3; Area = 8 × 3.", answer: "Perimeter = 22 cm | Area = 24 cm²", explain: "22 cm around the outside; 24 cm² inside." },
+      { id: "p6a_9", pool: "meas_time", topic: "Mass (kg to g)", subskill: "Q18 Refresh · 1 kg = 1,000 g", prompt: "Convert 2.5 kg into grams (g).", equation: "2.5 kg = [ ? ] g", hint: "2 kg = 2,000 g + 0.5 kg (500 g).", answer: "2,500 g", explain: "2.5 × 1,000 = 2,500 g." },
+      { id: "p6a_10", pool: "meas_time", topic: "Change From £5.00", subskill: "Q19 Refresh · Defeating Extra-Pound Trap", prompt: "Book costs £2.65; paid with £5.00. How much change?", equation: "£5.00 − £2.65 = [ ? ]", hint: "£2.65 + 35p = £3.00, then + £2.00 = £5.00.", answer: "£2.35", explain: "£2.35 change (not £3.35!)." },
+      { id: "p6a_11", pool: "meas_time", topic: "Number Line Scales", subskill: "Q20 Refresh · 4 Equal Steps to 100", prompt: "0 to 100 split into 4 equal steps (0, [ ? ], [ ? ], [ ? ], 100). First mark after 0?", equation: "100 ÷ 4 = [ ? ]", hint: "Four equal jumps of 25 make 100!", answer: "25", explain: "0, 25, 50, 75, 100." }
+    ];
+
+    let plenaryState = {
+      activePool: "all",
+      currentQuestion: PLENARY_BANK[0],
+      revealed: false,
+      firedCount: 1,
+      recentIds: ["p6a_1"],
+      scores: {
+        caiden: { correct: 0, total: 0, last: null },
+        amelia: { correct: 0, total: 0, last: null },
+        noah: { correct: 0, total: 0, last: null },
+        eabha: { correct: 0, total: 0, last: null }
+      }
+    };
+
+    // ==================== PLANNER DOC LINK ====================
+    function openPlannerLinkBar() {
+      const drawer = document.getElementById("plannerLinkDrawer");
+      drawer.classList.remove("hidden");
+      const input = document.getElementById("plannerDocUrlInput");
+      input.value = state.plannerDocUrl !== DEFAULT_PLANNER_DOC_URL ? state.plannerDocUrl : "";
+      input.focus();
+    }
+    function closePlannerLinkBar() { document.getElementById("plannerLinkDrawer").classList.add("hidden"); }
+    function savePlannerDocUrl() {
+      const val = (document.getElementById("plannerDocUrlInput").value || "").trim();
+      state.plannerDocUrl = val ? (val.startsWith("http") ? val : `https://${val}`) : DEFAULT_PLANNER_DOC_URL;
+      saveRecords();
+      updatePlannerLinkUi();
+      closePlannerLinkBar();
+      showToast("P6A Planner Google Doc URL saved!");
+    }
+    function openLinkedPlannerDoc() {
+      window.open(state.plannerDocUrl || DEFAULT_PLANNER_DOC_URL, "_blank", "noopener,noreferrer");
+    }
+    function updatePlannerLinkUi() {
+      const isCustom = state.plannerDocUrl && state.plannerDocUrl !== DEFAULT_PLANNER_DOC_URL;
+      document.getElementById("headerPlannerStatusLabel").textContent = isCustom ? "Planner Doc Linked ✓" : "Link Planner Doc";
+    }
+
+    // ==================== PLENARY GENERATOR ====================
+    function setPlenaryPool(poolId) {
+      plenaryState.activePool = poolId;
+      fireRandomPlenaryQuestion();
+    }
+
+    function fireRandomPlenaryQuestion() {
+      const candidates = plenaryState.activePool === "all"
+        ? PLENARY_BANK
+        : PLENARY_BANK.filter(q => q.pool === plenaryState.activePool);
+      const unvisited = candidates.filter(q => !plenaryState.recentIds.includes(q.id));
+      const pickFrom = unvisited.length > 0 ? unvisited : candidates;
+      const chosen = pickFrom[Math.floor(Math.random() * pickFrom.length)] || PLENARY_BANK[0];
+
+      plenaryState.currentQuestion = chosen;
+      plenaryState.revealed = false;
+      plenaryState.firedCount += 1;
+      plenaryState.recentIds.push(chosen.id);
+      if (plenaryState.recentIds.length > Math.max(4, candidates.length - 1)) plenaryState.recentIds.shift();
+      PUPIL_META.forEach(p => { if (plenaryState.scores[p.key]) plenaryState.scores[p.key].last = null; });
+      saveRecords();
+      renderPlenarySection();
+    }
+
+    function togglePlenaryReveal() {
+      plenaryState.revealed = !plenaryState.revealed;
+      renderPlenarySection();
+    }
+
+    function markPlenaryPupil(pupilKey, isCorrect) {
+      const s = plenaryState.scores[pupilKey];
+      if (s.last === null) {
+        s.total += 1;
+        if (isCorrect) s.correct += 1;
+      } else if (s.last === "correct" && !isCorrect) {
+        s.correct = Math.max(0, s.correct - 1);
+      } else if (s.last === "incorrect" && isCorrect) {
+        s.correct += 1;
+      }
+      s.last = isCorrect ? "correct" : "incorrect";
+      saveRecords();
+      renderPlenarySection();
+    }
+
+    function renderPlenarySection() {
+      const q = plenaryState.currentQuestion;
+      document.getElementById("plenaryTopicBadge").textContent = q.topic;
+      document.getElementById("plenarySubskillText").textContent = q.subskill;
+      document.getElementById("plenaryPromptText").textContent = q.prompt;
+      document.getElementById("plenaryCounterLabel").textContent = `Questions fired this session: ${plenaryState.firedCount}`;
+
+      document.getElementById("plenaryPoolFilterRow").innerHTML = PLENARY_POOLS.map(p => {
+        const active = p.id === plenaryState.activePool;
+        return `<button type="button" onclick="setPlenaryPool('${p.id}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold border-2 transition ${active ? "bg-[#14532d] border-[#14532d] text-white" : "bg-[#f4f7f4] hover:bg-[#f0fdf4] border-[#bbf7d0] text-slate-800"}">${p.label}</button>`;
+      }).join("");
+
+      const shownEquation = plenaryState.revealed ? q.equation.replace("[ ? ]", `[ ${q.answer} ]`) : q.equation;
+      document.getElementById("plenaryVisualBox").innerHTML = `
+        <div class="w-full max-w-xl bg-white border-4 border-[#14532d] rounded-3xl p-4 text-center space-y-2">
+          <div class="font-display text-2xl sm:text-3xl font-bold text-slate-900">${shownEquation}</div>
+          <div class="text-xs font-bold text-amber-900 bg-amber-50 border border-amber-300 rounded-xl px-3 py-1 inline-block">💡 Scaffold Cue: ${q.hint}</div>
+        </div>
+      `;
+
+      const revBtn = document.getElementById("plenaryRevealBtn");
+      if (plenaryState.revealed) {
+        revBtn.innerHTML = "<span>🙈</span><span>Hide Answer</span>";
+        document.getElementById("plenaryAnswerBox").innerHTML = `
+          <div class="p-3.5 rounded-2xl bg-[#dcfce7] border-2 border-[#14532d] flex flex-wrap items-center justify-between gap-2 animate-reveal">
+            <div>
+              <span class="font-display text-lg sm:text-xl font-bold text-[#14532d]">Answer: ${q.answer}</span>
+              <p class="text-xs font-semibold text-slate-800">${q.explain}</p>
+            </div>
+            <button type="button" onclick="fireRandomPlenaryQuestion()" class="px-3.5 py-1.5 rounded-xl bg-amber-300 border border-amber-500 text-slate-950 text-xs font-extrabold">Next Random 🎲</button>
+          </div>
+        `;
+      } else {
+        revBtn.innerHTML = "<span>👁️</span><span>Reveal Answer</span>";
+        document.getElementById("plenaryAnswerBox").innerHTML = `
+          <div class="p-3 rounded-2xl bg-slate-100 border-2 border-dashed border-slate-400 flex items-center justify-between gap-2">
+            <span class="font-display text-base font-bold text-slate-500">Answer: ? (Hidden)</span>
+            <span class="text-xs font-semibold text-slate-600">Fire at Caiden, Amelia, Noah &amp; Eabha before revealing!</span>
+          </div>
+        `;
+      }
+
+      document.getElementById("plenaryPupilCheckRows").innerHTML = PUPIL_META.map(p => {
+        const sc = plenaryState.scores[p.key];
+        const corActive = sc.last === "correct" ? "bg-[#14532d] text-white border-[#14532d]" : "bg-white hover:bg-[#f0fdf4] text-[#14532d] border-[#86efac]";
+        const incActive = sc.last === "incorrect" ? "bg-rose-600 text-white border-rose-600" : "bg-white hover:bg-rose-50 text-rose-700 border-rose-300";
+        return `
+          <div class="p-2.5 rounded-2xl bg-white border border-[#bbf7d0] flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-extrabold text-slate-900">${p.name}</div>
+              <div class="text-[11px] font-bold text-[#14532d]">Plenary: ${sc.correct}/${sc.total}</div>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="markPlenaryPupil('${p.key}', true)" class="px-2.5 py-1 rounded-xl border-2 text-xs font-extrabold ${corActive}">✓</button>
+              <button type="button" onclick="markPlenaryPupil('${p.key}', false)" class="px-2.5 py-1 rounded-xl border-2 text-xs font-extrabold ${incActive}">✗</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function copyPlenarySummary() {
+      const lines = [
+        `PRIMARY 6A PLENARY RANDOM SPIRAL REFRESH LOG (${new Date().toLocaleDateString("en-GB")})`,
+        `Questions Fired: ${plenaryState.firedCount}`,
+        "-------------------------------------------------------------------------",
+        ...PUPIL_META.map(p => `• ${p.name}: ${plenaryState.scores[p.key].correct}/${plenaryState.scores[p.key].total} correct`)
+      ];
+      copyTextAndOpenDoc(lines.join("\n"), "P6A plenary refresh tally copied!", false);
+    }
+
+    // ==================== PERSISTENCE ====================
+    function initRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.records) state.records = parsed.records;
+          if (parsed && parsed.plannerDocUrl) state.plannerDocUrl = parsed.plannerDocUrl;
+          if (typeof parsed.activeLessonIdx === "number" && parsed.activeLessonIdx < LESSONS.length) {
+            state.activeLessonIdx = parsed.activeLessonIdx;
+          }
+          if (parsed && parsed.plenary) {
+            if (typeof parsed.plenary.firedCount === "number") plenaryState.firedCount = parsed.plenary.firedCount;
+            if (parsed.plenary.activePool) plenaryState.activePool = parsed.plenary.activePool;
+            if (parsed.plenary.scores) {
+              PUPIL_META.forEach(p => {
+                if (parsed.plenary.scores[p.key]) {
+                  plenaryState.scores[p.key] = {
+                    correct: Number(parsed.plenary.scores[p.key].correct) || 0,
+                    total: Number(parsed.plenary.scores[p.key].total) || 0,
+                    last: parsed.plenary.scores[p.key].last || null
+                  };
+                }
+              });
+            }
+          }
+        }
+      } catch (e) {}
+
+      LESSONS.forEach(l => {
+        if (!state.records[l.id]) state.records[l.id] = {};
+        PUPIL_META.forEach(p => {
+          if (!state.records[l.id][p.key]) {
+            state.records[l.id][p.key] = { status: "Present", effort: null, progress: null, note: "" };
+          }
+        });
+      });
+    }
+
+    function saveRecords() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          activeLessonIdx: state.activeLessonIdx,
+          plannerDocUrl: state.plannerDocUrl,
+          records: state.records,
+          plenary: plenaryState
+        }));
+      } catch (e) {}
+    }
+
+    function exportHubJson() {
+      const blob = new Blob([JSON.stringify({
+        hub: "Primary 6A 3-Week Targeted Maths Teaching Hub",
+        pupils: ["Caiden", "Amelia", "Noah", "Eabha"],
+        exportedAt: new Date().toISOString(),
+        records: state.records
+      }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `P6A_3Week_Hub_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Saved P6A JSON backup!");
+    }
+
+    function importHubJson(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && parsed.records) {
+            state.records = { ...state.records, ...parsed.records };
+            initRecords();
+            saveRecords();
+            renderAll();
+            showToast("Restored P6A progress from JSON!");
+          }
+        } catch (err) {
+          showToast("Could not read JSON file.");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = "";
+    }
+
+    // ==================== NAVIGATION & STAGE ====================
+    function selectLesson(idx) {
+      state.activeLessonIdx = idx;
+      state.exampleIdx = 0;
+      state.revealed = false;
+      selectTimerStep(0, false);
+      renderAll();
+      saveRecords();
+    }
+
+    function selectWeek(weekNum) {
+      const idx = LESSONS.findIndex(l => l.week === weekNum);
+      if (idx !== -1) selectLesson(idx);
+    }
+
+    function stepVisualExample(delta) {
+      const lesson = LESSONS[state.activeLessonIdx];
+      const pool = getPhaseExamplePool(lesson, state.timerStepIdx);
+      const total = pool.length || 1;
+      state.exampleIdx = (state.exampleIdx + delta + total) % total;
+      state.revealed = false;
+      renderVisualStage();
+    }
+
+    function toggleStageReveal() {
+      state.revealed = !state.revealed;
+      renderVisualStage();
+    }
+
+    function renderAll() {
+      renderWeekTabs();
+      renderDayTabs();
+      renderLessonInfo();
+      renderStepTimerChips();
+      renderVisualStage();
+      renderHundredSquare();
+      renderPupilTrackerCards();
+    }
+
+    function isLessonLogged(lessonId) {
+      const r = state.records[lessonId];
+      if (!r) return false;
+      return PUPIL_META.some(p => r[p.key].effort || r[p.key].progress || r[p.key].note.trim() || r[p.key].status === "Absent");
+    }
+
+    function renderWeekTabs() {
+      const curWeek = LESSONS[state.activeLessonIdx].week;
+      document.getElementById("weekTabsRow").innerHTML = WEEKS.map(w => {
+        const active = w.num === curWeek;
+        const done = LESSONS.filter(l => l.week === w.num && isLessonLogged(l.id)).length;
+        return `
+          <button type="button" onclick="selectWeek(${w.num})" class="text-left p-3 rounded-2xl border-2 transition flex flex-col justify-between ${active ? "bg-[#14532d] border-[#14532d] text-white" : "bg-[#f4f7f4] hover:bg-[#f0fdf4] border-[#bbf7d0] text-slate-900"}">
+            <div class="flex items-center justify-between gap-2 w-full">
+              <span class="text-xs sm:text-sm font-extrabold leading-tight">${w.title}</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold shrink-0 ${active ? "bg-amber-300 text-slate-950" : "bg-white border border-[#86efac] text-[#14532d]"}">${done}/4</span>
+            </div>
+            <span class="text-[11px] mt-1 ${active ? "text-[#dcfce7]" : "text-slate-600"}">${w.subtitle}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderDayTabs() {
+      const curLesson = LESSONS[state.activeLessonIdx];
+      const wLessons = LESSONS.filter(l => l.week === curLesson.week);
+      document.getElementById("dayTabsRow").innerHTML = wLessons.map(l => {
+        const gIdx = LESSONS.findIndex(x => x.id === l.id);
+        const active = gIdx === state.activeLessonIdx;
+        const logged = isLessonLogged(l.id);
+        return `
+          <button type="button" onclick="selectLesson(${gIdx})" class="py-2 px-2 rounded-2xl border-2 text-center transition flex flex-col items-center justify-center ${active ? "border-[#14532d] bg-[#f0fdf4] text-[#14532d]" : "border-slate-200 bg-white hover:bg-[#f4f7f4] text-slate-700"}">
+            <div class="flex items-center gap-1">
+              <span class="text-base">${l.icon}</span>
+              <span class="text-xs sm:text-sm font-extrabold">${l.day}</span>
+              <span class="w-2 h-2 rounded-full ${logged ? "bg-[#166534]" : "bg-slate-300"}"></span>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-500">Lesson ${l.id.split("L")[1]}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderLessonInfo() {
+      const l = LESSONS[state.activeLessonIdx];
+      document.getElementById("lessonIconBox").textContent = l.icon;
+      document.getElementById("lessonCodeBadge").textContent = l.code;
+      document.getElementById("lessonStrandBadge").textContent = l.strand;
+      document.getElementById("lessonTitleText").textContent = l.title;
+      document.getElementById("stemSentenceDisplay").textContent = `"${l.stem}"`;
+      document.getElementById("caidenTipText").textContent = l.caidenTip;
+      document.getElementById("ameliaTipText").textContent = l.ameliaTip;
+      document.getElementById("noahTipText").textContent = l.noahTip;
+      document.getElementById("eabhaTipText").textContent = l.eabhaTip;
+      document.getElementById("trackerLessonHeader").textContent = `${l.code} — ${l.title}`;
+      document.getElementById("vocabTagsRow").innerHTML = l.vocab.map(v => `<span class="px-2 py-0.5 rounded-lg bg-white border border-[#86efac] text-[11px] font-extrabold text-[#14532d]">${v}</span>`).join("");
+    }
+
+    function renderStepTimerChips() {
+      const l = LESSONS[state.activeLessonIdx];
+      document.getElementById("stepTimerChipsRow").innerHTML = l.steps.map((s, idx) => {
+        const active = idx === state.timerStepIdx;
+        return `<button type="button" onclick="selectTimerStep(${idx}, true)" class="px-2.5 py-1.5 rounded-xl border text-xs font-extrabold transition ${active ? "bg-[#14532d] border-[#14532d] text-white" : "bg-[#f4f7f4] hover:bg-[#dcfce7] border-[#bbf7d0] text-slate-800"}">${idx + 1}. ${s.label} (${s.mins}m)</button>`;
+      }).join("");
+    }
+
+    function getPhaseExamplePool(lesson, stepIdx) {
+      const all = lesson.examples || [];
+      if (all.length <= 2) return all;
+      if (stepIdx === 1) return all.slice(0, 2);
+      if (stepIdx === 2) return all.slice(2);
+      return all;
+    }
+
+    function renderVisualTypeMarkup(ex) {
+      if (ex.visualType === "pv_columns_4d") {
+        const cols = [
+          { lbl: "Thousands (1,000s)", val: ex.th },
+          { lbl: "Hundreds (100s)", val: ex.h },
+          { lbl: "Tens (10s)", val: ex.t },
+          { lbl: "Ones (1s)", val: ex.o }
+        ];
+        return `
+          <div class="w-full max-w-xl bg-white p-4 rounded-3xl border-2 border-[#bbf7d0] space-y-3 text-center">
+            <div class="grid grid-cols-4 gap-2">
+              ${cols.map((c, i) => `
+                <div class="p-3 rounded-2xl ${c.val === 0 ? "bg-amber-100 border-2 border-amber-400" : "bg-[#f4f7f4] border border-slate-300"}">
+                  <div class="text-[11px] font-extrabold text-slate-600">${c.lbl}</div>
+                  <div class="font-display text-3xl font-bold ${c.val === 0 ? "text-amber-950" : "text-[#14532d]"} mt-1">${state.revealed ? c.val : "?"}</div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="font-display text-2xl font-bold text-slate-900">Digits = ${state.revealed ? `<span class="text-[#14532d]">${ex.answer}</span>` : "?"}</div>
+          </div>
+        `;
+      }
+      if (ex.visualType === "pv_slider") {
+        return `
+          <div class="w-full max-w-xl bg-white p-4 rounded-3xl border-2 border-[#bbf7d0] space-y-3 text-center">
+            <span class="px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-950 text-xs font-extrabold">${ex.op}</span>
+            <div class="grid grid-cols-4 gap-2 text-xs font-extrabold text-slate-500">
+              <span>Th</span><span>H</span><span>T</span><span>O</span>
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              ${ex.inCols.map(v => `<div class="py-2.5 rounded-xl bg-slate-100 border border-slate-300 font-display text-2xl font-bold">${v}</div>`).join("")}
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              ${ex.outCols.map(v => `<div class="py-2.5 rounded-xl ${state.revealed ? "bg-[#dcfce7] border-2 border-[#14532d] text-[#14532d]" : "bg-amber-50 border-2 border-dashed border-amber-400 text-amber-900"} font-display text-2xl font-bold">${state.revealed ? v : "?"}</div>`).join("")}
+            </div>
+          </div>
+        `;
+      }
+      if (ex.visualType === "complement_hop" || ex.visualType === "money_time_hop") {
+        const s = ex.startLbl || ex.start;
+        const m = ex.midLbl || ex.mid;
+        const e = ex.endLbl || ex.target;
+        const h1 = ex.hop1 > 0 ? `+${ex.hop1}` : ex.hop1;
+        const h2 = ex.hop2 > 0 ? `+${ex.hop2}` : ex.hop2;
+        return `
+          <div class="w-full max-w-xl bg-white p-4 rounded-3xl border-2 border-[#bbf7d0] flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-center">
+            <div class="px-4 py-3 rounded-2xl bg-sky-700 text-white font-display text-xl font-bold">${s}</div>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-200 text-amber-950 text-xs font-extrabold">${state.revealed ? h1 : "+?"} ➔</span>
+            <div class="px-4 py-3 rounded-2xl bg-amber-300 text-slate-950 font-display text-xl font-bold">${m}</div>
+            <span class="px-2.5 py-1 rounded-lg bg-[#dcfce7] text-[#14532d] text-xs font-extrabold">${state.revealed ? h2 : "+?"} ➔</span>
+            <div class="px-4 py-3 rounded-2xl bg-[#14532d] text-white font-display text-xl font-bold">${e}</div>
+          </div>
+        `;
+      }
+      if (ex.visualType === "column_sub") {
+        return `
+          <div class="bg-white p-5 rounded-3xl border-2 border-[#bbf7d0] max-w-xs w-full text-center font-display text-2xl font-bold">
+            <div class="grid grid-cols-4 text-xs font-sans font-extrabold text-slate-500 pb-1 border-b border-slate-200"><span></span><span>H</span><span>T</span><span>O</span></div>
+            <div class="grid grid-cols-4 py-1 text-xs text-amber-800"><span></span><span>${state.revealed ? ex.regroup[0] : ""}</span><span>${state.revealed ? ex.regroup[1] : ""}</span><span>${state.revealed ? ex.regroup[2] : ""}</span></div>
+            <div class="grid grid-cols-4 py-1 text-slate-900"><span></span><span>${ex.top[0]}</span><span>${ex.top[1]}</span><span>${ex.top[2]}</span></div>
+            <div class="grid grid-cols-4 py-1 text-rose-700 border-b-2 border-slate-900"><span>−</span><span>${ex.bot[0]}</span><span>${ex.bot[1]}</span><span>${ex.bot[2]}</span></div>
+            <div class="grid grid-cols-4 pt-1.5 text-[#14532d]"><span></span><span>${state.revealed ? ex.ans[0] : "?"}</span><span>${state.revealed ? ex.ans[1] : "?"}</span><span>${state.revealed ? ex.ans[2] : "?"}</span></div>
+          </div>
+        `;
+      }
+      if (ex.visualType === "fact_triangle") {
+        return `
+          <div class="w-full max-w-md bg-white p-5 rounded-3xl border-2 border-[#bbf7d0] text-center space-y-3">
+            <div class="px-5 py-3 rounded-full bg-[#14532d] text-white font-display text-2xl font-bold inline-block">${ex.top}</div>
+            <div class="flex justify-center gap-6">
+              <div class="px-4 py-2 rounded-2xl bg-amber-200 font-display text-xl font-bold text-amber-950">${ex.left}</div>
+              <div class="px-4 py-2 rounded-2xl bg-sky-100 font-display text-xl font-bold text-sky-950">${ex.right}</div>
+            </div>
+          </div>
+        `;
+      }
+      if (ex.visualType === "decimal_table") {
+        return `
+          <div class="w-full max-w-md bg-white p-4 rounded-3xl border-2 border-[#bbf7d0] text-center text-xs">
+            <div class="grid grid-cols-4 font-extrabold text-[#14532d] border-b border-slate-200 pb-1.5"><span>Number</span><span>Ones</span><span>Tenths</span><span>Hundredths</span></div>
+            ${ex.rows.map(r => `
+              <div class="grid grid-cols-4 py-1.5 border-b border-slate-100 font-display text-base ${state.revealed && r.winner ? "bg-[#dcfce7] font-bold text-[#14532d]" : "text-slate-800"}">
+                <span>${r.num}</span><span>${r.o}</span><span>${r.t}</span><span>${r.h}</span>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+      if (ex.visualType === "fewer_bars") {
+        const botPct = Math.round((ex.botVal / ex.topVal) * 100);
+        const gapPct = Math.max(15, 100 - botPct);
+        return `
+          <div class="w-full max-w-xl bg-white p-4 rounded-3xl border-2 border-[#bbf7d0] space-y-3">
+            <div class="w-full h-11 rounded-2xl bg-[#14532d] text-white font-display text-lg font-bold flex items-center justify-between px-4"><span>${ex.topLabel}</span><span>${ex.topVal}</span></div>
+            <div class="w-full flex items-center gap-1.5">
+              <div style="width:${botPct}%" class="h-11 rounded-2xl bg-sky-600 text-white font-display text-lg font-bold flex items-center justify-between px-3"><span>${ex.botLabel}</span><span>${state.revealed ? ex.botVal : "?"}</span></div>
+              <div style="width:${gapPct}%" class="h-11 rounded-2xl bg-amber-200 border-2 border-dashed border-amber-500 text-amber-950 font-display text-sm font-bold flex items-center justify-center">${ex.gapVal} fewer</div>
+            </div>
+          </div>
+        `;
+      }
+      if (ex.visualType === "factor_rainbow") {
+        return `
+          <div class="w-full max-w-md bg-white p-4 rounded-3xl border-2 border-[#bbf7d0] text-center space-y-2">
+            <div class="font-display text-2xl font-bold text-[#14532d]">Factor Pairs of ${ex.targetNum}</div>
+            <div class="space-y-1.5">
+              ${ex.pairs.map(pr => `<div class="px-4 py-1.5 rounded-xl bg-[#f0fdf4] border border-[#86efac] font-display text-lg font-bold text-slate-900">${state.revealed ? `${pr[0]} × ${pr[1]} = ${ex.targetNum}` : `? × ? = ${ex.targetNum}`}</div>`).join("")}
+            </div>
+          </div>
+        `;
+      }
+      if (ex.visualType === "quarters_bar") {
+        return `
+          <div class="w-full max-w-lg bg-white p-4 rounded-3xl border-2 border-[#bbf7d0] space-y-2 text-center">
+            <div class="py-2 rounded-xl bg-[#14532d] text-white font-display text-lg font-bold">Whole = ${ex.whole}</div>
+            <div class="grid grid-cols-4 gap-2">
+              ${[0, 1, 2, 3].map(i => `<div class="py-3 rounded-xl border-2 font-display text-xl font-bold ${i < 3 ? "bg-amber-200 border-amber-500 text-amber-950" : "bg-slate-100 border-slate-300 text-slate-500"}">${state.revealed ? ex.quarterVal : "?"}</div>`).join("")}
+            </div>
+          </div>
+        `;
+      }
+      if (ex.visualType === "gridded_rect") {
+        const cells = Array.from({ length: ex.len * ex.wid }, () => `<div class="h-6 border border-[#14532d]/40 bg-[#dcfce7]"></div>`).join("");
+        return `
+          <div class="w-full max-w-md bg-white p-4 rounded-3xl border-2 border-[#bbf7d0] text-center space-y-2">
+            <div class="text-xs font-extrabold text-[#14532d]">${ex.len} cm × ${ex.wid} cm</div>
+            <div style="grid-template-columns: repeat(${ex.len}, minmax(0, 1fr));" class="grid border-4 border-[#14532d] max-w-xs mx-auto">${cells}</div>
+            <div class="text-xs font-extrabold text-slate-800">${state.revealed ? `Perimeter = ${ex.perim} cm · Area = ${ex.area} cm²` : "Green border = Perimeter · Inside squares = Area"}</div>
+          </div>
+        `;
+      }
+      if (ex.visualType === "kg_and_scale") {
+        return `
+          <div class="w-full max-w-xl bg-white p-4 rounded-3xl border-2 border-[#bbf7d0] space-y-3 text-center">
+            <div class="font-display text-2xl font-bold text-[#14532d]">${ex.kgVal} = ${state.revealed ? ex.gVal : "? g"}</div>
+            <div class="grid grid-cols-5 gap-1.5 pt-2 border-t border-slate-200">
+              ${[0, 1, 2, 3, 4].map(i => `<div class="p-2 rounded-xl ${i === 1 ? "bg-amber-200 border-2 border-amber-500" : "bg-[#f4f7f4] border border-slate-300"} font-display text-base font-bold">${i === 0 ? 0 : i === 4 ? ex.scaleMax : state.revealed ? i * ex.stepVal : "?"}</div>`).join("")}
+            </div>
+          </div>
+        `;
+      }
+      return "";
+    }
+
+    function renderVisualStage() {
+      const l = LESSONS[state.activeLessonIdx];
+      const stepIdx = state.timerStepIdx;
+      const step = l.steps[stepIdx];
+      const pool = getPhaseExamplePool(l, stepIdx);
+      const total = pool.length || 1;
+      const ex = pool[state.exampleIdx % total];
+
+      const navRow = document.getElementById("stageNavControlsRow");
+      const revealBtn = document.getElementById("revealBtn");
+      const revealIcon = document.getElementById("revealBtnIcon");
+      const revealText = document.getElementById("revealBtnText");
+
+      if (stepIdx === 0) {
+        navRow.innerHTML = `<span class="px-3 py-1 rounded-xl bg-amber-300 border border-amber-500 text-slate-950 font-display text-xs sm:text-sm font-bold">⚡ Phase 1 · Warm-Up (4m)</span><button type="button" onclick="selectTimerStep(1, false)" class="px-3 py-1 rounded-xl bg-[#14532d] text-white text-xs font-extrabold">Go to 2. Core Visual →</button>`;
+      } else if (stepIdx === 1 || stepIdx === 2) {
+        const lbl = stepIdx === 1 ? `🎯 Phase 2 · Guided Model ${(state.exampleIdx % total) + 1}/${total}` : `✍️ Phase 3 · Practice ${(state.exampleIdx % total) + 1}/${total}`;
+        navRow.innerHTML = `<span class="px-3 py-1 rounded-xl bg-[#14532d] text-white font-display text-xs sm:text-sm font-bold">${lbl}</span><button type="button" onclick="stepVisualExample(-1)" class="px-2.5 py-1 rounded-xl bg-[#f4f7f4] border border-[#86efac] text-[#14532d] text-xs font-extrabold">← Prev</button><button type="button" onclick="stepVisualExample(1)" class="px-3 py-1 rounded-xl bg-amber-300 border border-amber-500 text-slate-950 text-xs font-extrabold">Next →</button>`;
+      } else {
+        navRow.innerHTML = `<span class="px-3 py-1 rounded-xl bg-violet-700 text-white font-display text-xs sm:text-sm font-bold">🏅 Phase 4 · Prove It (3m)</span>`;
+      }
+
+      revealIcon.textContent = state.revealed ? "🙈" : "👁️";
+      revealText.textContent = state.revealed ? "Hide Answer" : "Reveal Answer & Model";
+
+      if (stepIdx === 0) {
+        document.getElementById("visualStageContent").innerHTML = `
+          <div class="space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-200 text-amber-950 text-xs font-extrabold uppercase">⚡ Step 1 of 4 · Warm-Up (4 Mins)</span>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900">${step.text}</h3>
+          </div>
+          <div class="flex-1 flex items-center justify-center">
+            <div class="p-5 rounded-3xl bg-amber-50 border-2 border-amber-400 text-center space-y-3 max-w-lg">
+              <p class="text-sm font-extrabold text-slate-900">Use the 100-Square on the right with Caiden, Amelia, Noah &amp; Eabha!</p>
+              <button type="button" onclick="selectTimerStep(1, false)" class="px-4 py-2 rounded-2xl bg-[#14532d] text-white text-xs font-extrabold">Start 2. Core Visual →</button>
+            </div>
+          </div>
+          ${state.revealed ? `<div class="p-4 rounded-2xl bg-[#dcfce7] border-2 border-[#14532d] font-bold text-sm text-[#14532d]">🗣️ "${l.stem}"</div>` : `<div class="p-3 rounded-2xl bg-slate-100 border-2 border-dashed border-slate-400 text-xs font-semibold text-slate-600">Stem sentence hidden until Reveal.</div>`}
+        `;
+        return;
+      }
+
+      const activeEx = stepIdx === 3 ? l.examples[l.examples.length - 1] : ex;
+      document.getElementById("visualStageContent").innerHTML = `
+        <div class="space-y-1.5">
+          <span class="inline-block px-3 py-1 rounded-full bg-[#dcfce7] text-[#14532d] text-xs font-extrabold uppercase">${step.label} · ${step.mins}m</span>
+          <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900">${activeEx.prompt}</h3>
+        </div>
+        <div class="flex-1 flex items-center justify-center py-2">${renderVisualTypeMarkup(activeEx)}</div>
+        ${state.revealed ? `<div class="p-4 rounded-2xl bg-[#dcfce7] border-2 border-[#14532d] animate-reveal"><div class="font-display text-xl font-bold text-[#14532d]">Answer: ${activeEx.answer}</div><div class="text-xs sm:text-sm font-semibold text-slate-900">${activeEx.explain}</div></div>` : `<div class="p-3.5 rounded-2xl bg-slate-100 border-2 border-dashed border-slate-400 text-xs font-semibold text-slate-600">Answer: ? (Hidden)</div>`}
+      `;
+    }
+
+    // ==================== 100-SQUARE, TIMER & WHITEBOARD ====================
+    function setHsBrush(c) { state.hsActiveBrush = c; }
+    function onPressHundredCell(n) {
+      if (state.hsHighlights[n] === state.hsActiveBrush) delete state.hsHighlights[n];
+      else state.hsHighlights[n] = state.hsActiveBrush;
+      renderHundredSquare();
+    }
+    function presetHighlight(pattern) {
+      state.hsHighlights = {};
+      for (let n = 1; n <= 100; n++) {
+        if (pattern === "tens" && n % 10 === 0) state.hsHighlights[n] = "green";
+        if (pattern === "sevens" && n % 7 === 0) state.hsHighlights[n] = "blue";
+        if (pattern === "quarters" && n % 25 === 0) state.hsHighlights[n] = "amber";
+      }
+      renderHundredSquare();
+    }
+    function clearHundredSquare() { state.hsHighlights = {}; renderHundredSquare(); }
+    function renderHundredSquare() {
+      const brushMap = { amber: "bg-amber-300 border-amber-500 text-slate-950 font-extrabold", green: "bg-[#14532d] border-[#14532d] text-white font-extrabold", blue: "bg-sky-400 border-sky-600 text-slate-950 font-extrabold", rose: "bg-rose-400 border-rose-600 text-white font-extrabold" };
+      document.getElementById("hundredSquareGrid").innerHTML = Array.from({ length: 100 }, (_, i) => {
+        const n = i + 1;
+        const hl = state.hsHighlights[n];
+        const cls = hl && brushMap[hl] ? brushMap[hl] : "bg-white hover:bg-[#f0fdf4] border-slate-200 text-slate-800 font-semibold";
+        return `<button type="button" onclick="onPressHundredCell(${n})" class="h-7 rounded-lg border text-[11px] flex items-center justify-center ${cls}">${n}</button>`;
+      }).join("");
+      const nums = Object.keys(state.hsHighlights).map(Number).sort((a, b) => a - b);
+      document.getElementById("hsSelectedSummary").textContent = nums.length ? `Highlighted (${nums.length}): ${nums.slice(0, 12).join(", ")}` : "Highlighted: None yet";
+    }
+
+    function selectTimerStep(idx, autoStart) {
+      if (state.timerInterval) clearInterval(state.timerInterval);
+      const step = LESSONS[state.activeLessonIdx].steps[idx];
+      state.timerStepIdx = idx;
+      state.timerSeconds = step.mins * 60;
+      state.timerRunning = false;
+      state.revealed = false;
+      state.exampleIdx = 0;
+      document.getElementById("timerPhaseName").textContent = step.label;
+      updateTimerDisplay();
+      renderStepTimerChips();
+      renderVisualStage();
+      if (autoStart) toggleSessionTimer();
+      else document.getElementById("timerStartBtn").textContent = "Start";
+    }
+    function toggleSessionTimer() {
+      if (state.timerRunning) {
+        clearInterval(state.timerInterval);
+        state.timerRunning = false;
+        document.getElementById("timerStartBtn").textContent = "Resume";
+      } else {
+        state.timerRunning = true;
+        document.getElementById("timerStartBtn").textContent = "Pause";
+        state.timerInterval = setInterval(() => {
+          if (state.timerSeconds > 0) { state.timerSeconds--; updateTimerDisplay(); }
+          else { clearInterval(state.timerInterval); state.timerRunning = false; document.getElementById("timerStartBtn").textContent = "Done"; }
+        }, 1000);
+      }
+    }
+    function resetSessionTimer() { selectTimerStep(state.timerStepIdx, false); }
+    function updateTimerDisplay() {
+      const m = Math.floor(state.timerSeconds / 60);
+      const s = state.timerSeconds % 60;
+      document.getElementById("timerClockText").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function toggleWhiteboardPen() {
+      state.wbEnabled = !state.wbEnabled;
+      const canvas = document.getElementById("wbOverlayCanvas");
+      const row = document.getElementById("wbControlsRow");
+      const btn = document.getElementById("wbToggleBtn");
+      canvas.classList.toggle("hidden", !state.wbEnabled);
+      row.classList.toggle("hidden", !state.wbEnabled);
+      if (state.wbEnabled) {
+        row.classList.add("flex");
+        btn.textContent = "✏️ Whiteboard Pen: ON";
+        const wrap = document.getElementById("visualStageWrapper");
+        canvas.width = wrap.clientWidth;
+        canvas.height = wrap.clientHeight;
+      } else {
+        btn.textContent = "✏️ Whiteboard Pen: OFF";
+      }
+    }
+    function setWbMode(m) { state.wbMode = m; }
+    function setWbColor(c) { state.wbColor = c; state.wbMode = "pen"; }
+    function toggleWbGrid() { state.wbGrid = !state.wbGrid; document.getElementById("visualStageWrapper").classList.toggle("wb-grid", state.wbGrid); }
+    function clearWbCanvas() { const c = document.getElementById("wbOverlayCanvas"); c.getContext("2d").clearRect(0, 0, c.width, c.height); }
+    function setMiniWbColor(c) { state.miniWbColor = c; }
+    function clearMiniWb() { const c = document.getElementById("miniWhiteboardCanvas"); c.getContext("2d").clearRect(0, 0, c.width, c.height); }
+
+    function initCanvasDrawers() {
+      const c = document.getElementById("wbOverlayCanvas");
+      const ctx = c.getContext("2d");
+      const getPos = (el, e) => {
+        const r = el.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: cx - r.left, y: cy - r.top };
+      };
+      c.addEventListener("mousedown", e => { if (!state.wbEnabled) return; state.wbDrawing = true; const p = getPos(c, e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+      c.addEventListener("mousemove", e => {
+        if (!state.wbDrawing || !state.wbEnabled) return;
+        const p = getPos(c, e);
+        ctx.save();
+        if (state.wbMode === "eraser") { ctx.globalCompositeOperation = "destination-out"; ctx.lineWidth = 24; }
+        else { ctx.globalCompositeOperation = "source-over"; ctx.strokeStyle = state.wbColor; ctx.lineWidth = state.wbMode === "marker" ? 16 : 4; }
+        ctx.lineCap = "round"; ctx.lineTo(p.x, p.y); ctx.stroke(); ctx.restore();
+      });
+      window.addEventListener("mouseup", () => { state.wbDrawing = false; state.miniWbDrawing = false; });
+
+      const mc = document.getElementById("miniWhiteboardCanvas");
+      const mctx = mc.getContext("2d");
+      mc.width = mc.parentElement.clientWidth || 300;
+      mc.height = 144;
+      mc.addEventListener("mousedown", e => { state.miniWbDrawing = true; const p = getPos(mc, e); mctx.beginPath(); mctx.moveTo(p.x, p.y); });
+      mc.addEventListener("mousemove", e => {
+        if (!state.miniWbDrawing) return;
+        const p = getPos(mc, e);
+        mctx.strokeStyle = state.miniWbColor; mctx.lineWidth = 3.5; mctx.lineCap = "round"; mctx.lineTo(p.x, p.y); mctx.stroke();
+      });
+    }
+
+    // ==================== PUPIL TRACKER ====================
+    function renderPupilTrackerCards() {
+      const l = LESSONS[state.activeLessonIdx];
+      const rec = state.records[l.id];
+      document.getElementById("pupilTrackerCardsRow").innerHTML = PUPIL_META.map(p => {
+        const d = rec[p.key];
+        const isAbsent = d.status === "Absent";
+        return `
+          <div class="rounded-3xl border-2 border-[#bbf7d0] overflow-hidden flex flex-col bg-white">
+            <div class="px-3.5 py-2.5 ${p.headerCls} border-b flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="font-extrabold text-sm text-slate-900">${p.name}</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${p.badgeCls}">${p.baseline}</span>
+              </div>
+              <div class="inline-flex rounded-xl bg-white p-0.5 border border-slate-300">
+                <button type="button" onclick="setPupilAttendance('${p.key}', 'Present')" class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold ${!isAbsent ? "bg-[#14532d] text-white" : "text-slate-600"}">Present</button>
+                <button type="button" onclick="setPupilAttendance('${p.key}', 'Absent')" class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold ${isAbsent ? "bg-rose-600 text-white" : "text-slate-600"}">Absent</button>
+              </div>
+            </div>
+            <div class="p-3 space-y-2.5 ${isAbsent ? "opacity-55" : ""}">
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <span class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">Effort (E)</span>
+                  <div class="grid grid-cols-4 gap-1">${[1, 2, 3, 4].map(v => `<button type="button" onclick="setRating('${p.key}','effort',${v})" class="py-1 rounded-lg text-xs font-extrabold border-2 ${d.effort === v ? "bg-[#14532d] border-[#14532d] text-white" : "bg-white border-slate-200 text-slate-700"}">${v}</button>`).join("")}</div>
+                </div>
+                <div>
+                  <span class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">Progress (P)</span>
+                  <div class="grid grid-cols-4 gap-1">${[1, 2, 3, 4].map(v => `<button type="button" onclick="setRating('${p.key}','progress',${v})" class="py-1 rounded-lg text-xs font-extrabold border-2 ${d.progress === v ? "bg-[#14532d] border-[#14532d] text-white" : "bg-white border-slate-200 text-slate-700"}">${v}</button>`).join("")}</div>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-1">${p.chips.map(ch => `<button type="button" onclick="appendChip('${p.key}','${ch.replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded-lg bg-[#f4f7f4] hover:bg-[#dcfce7] border border-[#bbf7d0] text-[10px] font-semibold text-slate-800 text-left">+ ${ch}</button>`).join("")}</div>
+              <textarea rows="2" oninput="updateNote('${p.key}', this.value)" placeholder="Notes for ${p.name}..." class="w-full rounded-xl border-2 border-slate-200 focus:border-[#14532d] focus:outline-none p-2 text-xs text-slate-800">${d.note}</textarea>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setPupilAttendance(pKey, statusVal) {
+      const id = LESSONS[state.activeLessonIdx].id;
+      state.records[id][pKey].status = statusVal;
+      if (statusVal === "Absent" && !state.records[id][pKey].note.trim()) state.records[id][pKey].note = "Absent today.";
+      saveRecords(); renderPupilTrackerCards(); renderWeekTabs(); renderDayTabs();
+    }
+    function setRating(pKey, field, val) {
+      const id = LESSONS[state.activeLessonIdx].id;
+      state.records[id][pKey][field] = state.records[id][pKey][field] === val ? null : val;
+      saveRecords(); renderPupilTrackerCards(); renderWeekTabs(); renderDayTabs();
+    }
+    function appendChip(pKey, text) {
+      const id = LESSONS[state.activeLessonIdx].id;
+      const cur = state.records[id][pKey].note.trim();
+      state.records[id][pKey].note = cur ? `${cur} ${text}.` : `${text}.`;
+      saveRecords(); renderPupilTrackerCards();
+    }
+    function updateNote(pKey, val) {
+      state.records[LESSONS[state.activeLessonIdx].id][pKey].note = val;
+      saveRecords();
+    }
+
+    function formatCell(d) {
+      if (!d) return "—";
+      if (d.status === "Absent") return `ABSENT${d.note.trim() ? ` · ${d.note.trim()}` : ""}`;
+      if (!d.effort && !d.progress && !d.note.trim()) return "—";
+      return `Present | E:${d.effort || "_"} P:${d.progress || "_"}${d.note.trim() ? ` · ${d.note.trim()}` : ""}`;
+    }
+
+    function openTrackerModal() {
+      document.getElementById("trackerModalBody").innerHTML = LESSONS.map((l, idx) => {
+        const r = state.records[l.id];
+        return `<tr onclick="closeTrackerModal(); selectLesson(${idx});" class="hover:bg-[#f0fdf4] cursor-pointer"><td class="py-2 px-2.5 font-extrabold text-[#14532d] whitespace-nowrap">${l.icon} ${l.code}</td><td class="py-2 px-2.5 font-semibold text-slate-800">${l.title}</td>${PUPIL_META.map(p => `<td class="py-2 px-2 text-slate-700">${formatCell(r[p.key])}</td>`).join("")}</tr>`;
+      }).join("");
+      document.getElementById("trackerModal").classList.remove("hidden");
+    }
+    function closeTrackerModal() { document.getElementById("trackerModal").classList.add("hidden"); }
+
+    function copyTextAndOpenDoc(text, successMsg, openDoc = false) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast(successMsg); } catch (e) {}
+      document.body.removeChild(ta);
+      if (openDoc) window.open(state.plannerDocUrl || DEFAULT_PLANNER_DOC_URL, "_blank", "noopener,noreferrer");
+    }
+
+    function copyCurrentLessonReport(openDoc = true) {
+      const l = LESSONS[state.activeLessonIdx];
+      const r = state.records[l.id];
+      const lines = [
+        `PRIMARY 6A TARGETED MATHS SESSION RECORD — ${l.code}`,
+        `Focus: ${l.title} (${l.strand})`,
+        `Date Logged: ${new Date().toLocaleDateString("en-GB")}`,
+        "-------------------------------------------------------------------------",
+        ...PUPIL_META.map(p => `• ${p.name} (${p.baseline}): ${formatCell(r[p.key])}`),
+        ""
+      ];
+      copyTextAndOpenDoc(lines.join("\n"), `${l.code} copied! Opening P6A Planner Doc.`, openDoc);
+    }
+
+    function copyFullReport(openDoc = true) {
+      const lines = [
+        "PRIMARY 6A · 3-WEEK (12-SESSION, MON–THU) TARGETED MATHS INTERVENTION REPORT",
+        "Pupils: Caiden (5/20), Amelia (Catch-Up), Noah (Q13–20 Check) & Eabha (1/20)",
+        "=========================================================================",
+        ""
+      ];
+      LESSONS.forEach(l => {
+        const r = state.records[l.id];
+        lines.push(`${l.code} — ${l.title}`);
+        PUPIL_META.forEach(p => lines.push(`  • ${p.name}: ${formatCell(r[p.key])}`));
+      });
+      copyTextAndOpenDoc(lines.join("\n"), "Full 12-session P6A report copied! Opening Planner Doc.", openDoc);
+    }
+
+    function showToast(msg) {
+      const b = document.getElementById("toastBanner");
+      document.getElementById("toastText").textContent = msg;
+      b.classList.remove("opacity-0");
+      setTimeout(() => b.classList.add("opacity-0"), 2800);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initRecords();
+      updatePlannerLinkUi();
+      renderAll();
+      renderPlenarySection();
+      initCanvasDrawers();
+    });
+  </script>
+</body>
+</html>
