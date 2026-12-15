@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Foundational Numeracy Check: Final Mastery (P4)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter for crisp Primary 4 English typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.97); box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.55); }
+      70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(2, 132, 199, 0); }
+      100% { transform: scale(0.97); box-shadow: 0 0 0 0 rgba(2, 132, 199, 0); }
+    }
+    .speaking-active {
+      animation: pulseRing 1.4s infinite;
+      background-color: #0369a1 !important;
+      color: #ffffff !important;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .print-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between bg-slate-50 text-slate-900">
+
+  <!-- Top Header & Teacher Audio Settings Bar -->
+  <header class="bg-white border-b border-slate-200 px-4 py-3 shadow-sm no-print">
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Title -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-sky-600 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+          P4
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">
+            Foundational Numeracy Check: Final Mastery (P4)
+          </h1>
+          <p class="text-xs text-slate-500">
+            English Worksheet &amp; Diagrams with Spoken Arabic Translation
+          </p>
+        </div>
+      </div>
+
+      <!-- Teacher Controls -->
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <!-- Speech Rate Toggle -->
+        <button id="speedToggleBtn" onclick="toggleSpeechRate()" class="px-3 py-2 rounded-xl border border-slate-300 bg-slate-100 hover:bg-slate-200 font-semibold text-slate-700 transition flex items-center gap-1.5">
+          <span>🐢</span>
+          <span id="speedLabel">Speed: Normal (0.95x)</span>
+        </button>
+
+        <!-- Auto-Speak Toggle -->
+        <button id="autoSpeakBtn" onclick="toggleAutoSpeak()" class="px-3 py-2 rounded-xl border border-sky-200 bg-sky-50 hover:bg-sky-100 font-semibold text-sky-800 transition flex items-center gap-1.5">
+          <span id="autoSpeakIcon">🔊</span>
+          <span id="autoSpeakLabel">Auto-Arabic: ON</span>
+        </button>
+
+        <!-- Single vs All Questions View -->
+        <button id="viewModeBtn" onclick="toggleViewMode()" class="px-3 py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 font-semibold text-indigo-800 transition flex items-center gap-1.5">
+          <span>📑</span>
+          <span id="viewModeLabel">View: One by One</span>
+        </button>
+
+        <!-- Teacher Voice Settings Drawer Toggle -->
+        <button onclick="toggleTeacherSettings()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 font-semibold text-slate-700 transition flex items-center gap-1">
+          <span>⚙️</span>
+          <span>Voice</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Voice Settings Panel -->
+    <div id="teacherSettingsPanel" class="hidden max-w-5xl mx-auto mt-3 pt-3 border-t border-slate-200 text-xs flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <label for="voiceSelect" class="font-semibold text-slate-700">Arabic TTS Voice:</label>
+        <select id="voiceSelect" onchange="onVoiceChange()" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-slate-800 max-w-xs">
+          <option value="">Loading voices...</option>
+        </select>
+        <button onclick="speakText('أهلاً بكِ! هذا اختبار الرياضيات للصف الرابع.', 'ar-SA')" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white font-semibold hover:bg-sky-700">
+          Test Arabic Voice
+        </button>
+      </div>
+      <div id="voiceStatusBadge" class="text-slate-600">
+        Tip: Microsoft Edge provides natural Arabic voices (e.g., Salma / Hoda).
+      </div>
+    </div>
+  </header>
+
+  <!-- No Arabic Voice Warning Banner -->
+  <div id="noArabicVoiceAlert" class="hidden max-w-5xl mx-auto w-full px-4 pt-3 no-print">
+    <div class="bg-amber-50 border border-amber-300 text-amber-900 rounded-2xl p-3.5 text-xs sm:text-sm flex items-center justify-between gap-3">
+      <div>
+        <strong>⚠️ No dedicated Arabic voice detected on this browser:</strong> The browser will attempt default speech synthesis, or you can open this file in <strong>Microsoft Edge</strong> for built-in Arabic voices.
+      </div>
+      <button onclick="this.parentElement.parentElement.classList.add('hidden')" class="font-bold text-amber-800 px-2 py-1">✕</button>
+    </div>
+  </div>
+
+  <!-- Main Content Area -->
+  <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6">
+
+    <!-- START SCREEN -->
+    <section id="startScreen" class="bg-white rounded-3xl shadow-md border border-slate-200 p-6 sm:p-10 text-center">
+      <div class="w-20 h-20 mx-auto mb-4 rounded-3xl bg-sky-100 text-sky-600 flex items-center justify-center text-4xl">
+        🎧
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-1">
+        Foundational Numeracy Check: Final Mastery (P4)
+      </h2>
+      <p class="text-sm font-medium text-slate-500 mb-6">
+        20 Questions &bull; English Worksheet with Spoken Arabic Translation
+      </p>
+
+      <!-- Instructions Box -->
+      <div class="max-w-2xl mx-auto bg-sky-50 border border-sky-200 rounded-2xl p-5 mb-6 text-left">
+        <div class="flex flex-col sm:flex-row items-start justify-between gap-4">
+          <div>
+            <h3 class="font-extrabold text-sky-900 text-base uppercase tracking-wide mb-1">Instructions Box</h3>
+            <p class="text-slate-800 text-base leading-relaxed">
+              Read each question carefully. Look at the ten-frames, bars, and number lines to help you. Write your final answer clearly inside the box.
+            </p>
+            <p class="text-xs text-sky-800 font-semibold mt-2">
+              Tap "🔊 Listen in Arabic" on any question to hear it spoken in Arabic.
+            </p>
+          </div>
+          <div class="flex sm:flex-col gap-2 shrink-0">
+            <button onclick="speakText('أهلاً بكِ! اقرئي كل سؤال بعناية، أو اضغطي على زر الاستماع لسماع السؤال باللغة العربية. انظري إلى إطارات العشرة، والأعمدة، وخطوط الأعداد لمساعدتكِ في الحل. اكتبي إجابتكِ النهائية بوضوح داخل المربع.', 'ar-SA', this)" class="listen-btn px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs shadow-sm transition flex items-center gap-1.5">
+              <span>🔊</span>
+              <span>Listen in Arabic</span>
+            </button>
+            <button onclick="speakText('Read each question carefully. Look at the ten-frames, bars, and number lines to help you. Write your final answer clearly inside the box.', 'en-GB', this)" class="listen-btn px-4 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-semibold text-xs transition flex items-center gap-1.5">
+              <span>🔊</span>
+              <span>Listen in English</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pupil Name & Date -->
+      <div class="max-w-lg mx-auto grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8 text-left">
+        <div>
+          <label for="pupilName" class="block text-sm font-bold text-slate-700 mb-1">
+            Name
+          </label>
+          <input id="pupilName" type="text" placeholder="Enter pupil name..." class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-sky-500 focus:outline-none text-base font-bold bg-slate-50" />
+        </div>
+        <div>
+          <label for="testDate" class="block text-sm font-bold text-slate-700 mb-1">
+            Date
+          </label>
+          <input id="testDate" type="text" class="w-full px-4 py-3 rounded-2xl border-2 border-slate-200 focus:border-sky-500 focus:outline-none text-base font-bold bg-slate-50" />
+        </div>
+      </div>
+
+      <button onclick="beginTest()" class="px-10 py-4 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-lg shadow-lg shadow-sky-200 transition inline-flex items-center gap-3">
+        <span>Start Check-In</span>
+        <span>➔</span>
+      </button>
+    </section>
+
+    <!-- ACTIVE TEST SCREEN -->
+    <section id="testScreen" class="hidden">
+      <!-- Top Progress & Part Indicator (Shown in One-by-One Mode) -->
+      <div id="progressHeader" class="bg-white rounded-2xl shadow-sm border border-slate-200 px-5 py-3.5 mb-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span id="partBadgeEn" class="text-xs font-extrabold text-sky-800 bg-sky-50 border border-sky-200 px-3 py-1 rounded-lg">
+            Part 1: Number Bonds &amp; Fact Families (6 marks)
+          </span>
+        </div>
+
+        <div class="flex items-center gap-3 flex-grow sm:flex-grow-0 justify-end">
+          <span class="text-sm font-extrabold text-slate-700">
+            Question <span id="currentQIndicator">1</span> / 20
+          </span>
+          <div class="w-32 sm:w-44 bg-slate-200 h-3 rounded-full overflow-hidden">
+            <div id="progressBarFill" class="bg-sky-600 h-full transition-all duration-300 rounded-full" style="width: 5%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="questionsContainer" class="space-y-6"></div>
+
+      <!-- On-Screen Touch Number Keypad (For One-by-One Mode) -->
+      <div id="touchKeypadCard" class="mt-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 no-print">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold text-slate-500">Quick Number Pad (Tap to type into the active box)</span>
+          <span class="text-xs text-slate-400">0–9</span>
+        </div>
+        <div class="grid grid-cols-6 sm:grid-cols-12 gap-2">
+          <button type="button" onclick="pressKeypad('0')" class="py-3 rounded-xl bg-slate-100 hover:bg-sky-100 active:bg-sky-200 font-bold text-lg text-slate-800 border border-slate-200">0</button>
+          <button type="button" onclick="pressKeypad('1')" class="py-3 rounded-xl bg-slate-100 hover:bg-sky-100 active:bg-sky-200 font-bold text-lg text-slate-800 border border-slate-200">1</button>
+          <button type="button" onclick="pressKeypad('2')" class="py-3 rounded-xl bg-slate-100 hover:bg-sky-100 active:bg-sky-200 font-bold text-lg text-slate-800 border border-slate-200">2</button>
+          <button type="button" onclick="pressKeypad('3')" class="py-3 rounded-xl bg-slate-100 hover:bg-sky-100 active:bg-sky-200 font-bold text-lg text-slate-800 border border-slate-200">3</button>
+          <button type="button" onclick="pressKeypad('4')" class="py-3 rounded-xl bg-slate-100 hover:bg-sky-100 active:bg-sky-200 font-bold text-lg text-slate-800 border border-slate-200">4</button>
+          <button type="button" onclick="pressKeypad('5')" class="py-3 rounded-xl bg-slate-100 hover:bg-sky-100 active:bg-sky-200 font-bold text-lg text-slate-800 border border-slate-200">5</button>
+          <button type="button" onclick="pressKeypad('6')" class="py-3 rounded-xl bg-slate-100 hover:bg-sky-100 active:bg-sky-200 font-bold text-lg text-slate-800 border border-slate-200">6</button>
+          <button type="button" onclick="pressKeypad('7')" class="py-3 rounded-xl bg-slate-100 hover:bg-sky-100 active:bg-sky-200 font-bold text-lg text-slate-800 border border-slate-200">7</button>
+          <button type="button" onclick="pressKeypad('8')" class="py-3 rounded-xl bg-slate-100 hover:bg-sky-100 active:bg-sky-200 font-bold text-lg text-slate-800 border border-slate-200">8</button>
+          <button type="button" onclick="pressKeypad('9')" class="py-3 rounded-xl bg-slate-100 hover:bg-sky-100 active:bg-sky-200 font-bold text-lg text-slate-800 border border-slate-200">9</button>
+          <button type="button" onclick="backspaceKeypad()" class="col-span-2 py-3 rounded-xl bg-rose-50 hover:bg-rose-100 active:bg-rose-200 font-bold text-sm text-rose-700 border border-rose-200">⌫ Clear</button>
+        </div>
+      </div>
+
+      <!-- Navigation Footer -->
+      <div id="navFooter" class="mt-6 flex items-center justify-between gap-4">
+        <button id="prevQBtn" onclick="navigateQuestion(-1)" class="px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-bold text-base shadow-sm transition disabled:opacity-40">
+          ⬅ Previous
+        </button>
+
+        <button id="nextQBtn" onclick="navigateQuestion(1)" class="px-8 py-4 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-lg shadow-md transition flex items-center gap-2">
+          <span id="nextQBtnLabel">Next Question</span>
+          <span>➔</span>
+        </button>
+
+        <button id="finishAllBtn" onclick="goToSelfCheck()" class="hidden px-8 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-lg shadow-md transition flex items-center gap-2">
+          <span>Finish Check-In</span>
+          <span>✓</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- PUPIL SELF-CHECK SCREEN -->
+    <section id="selfCheckScreen" class="hidden bg-white rounded-3xl shadow-md border border-slate-200 p-6 sm:p-10 text-center">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl">
+        🌟
+      </div>
+      <h2 class="text-2xl font-extrabold text-slate-900 mb-2">Well done! You finished all 20 questions.</h2>
+      <div class="flex flex-wrap items-center justify-center gap-3 mb-6">
+        <p class="text-lg font-bold text-slate-700">Self-Check: How did the check-in feel today?</p>
+        <button onclick="speakText('أحسنتِ! كيف كان شعوركِ تجاه الاختبار اليوم؟ سهل جداً، أم جعل عقلي يفكر، أم صعب قليلاً؟', 'ar-SA', this)" class="listen-btn px-3.5 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold hover:bg-sky-700 flex items-center gap-1.5">
+          <span>🔊</span>
+          <span>Listen in Arabic</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto mb-8">
+        <button type="button" onclick="selectSelfCheck('Easy-peasy!', event)" class="self-check-btn p-5 rounded-2xl border-2 border-slate-200 hover:border-emerald-400 bg-slate-50 transition flex flex-col items-center gap-2">
+          <span class="text-4xl">😊</span>
+          <span class="font-extrabold text-lg text-slate-800">Easy-peasy!</span>
+        </button>
+
+        <button type="button" onclick="selectSelfCheck('Made my brain work!', event)" class="self-check-btn p-5 rounded-2xl border-2 border-slate-200 hover:border-sky-400 bg-slate-50 transition flex flex-col items-center gap-2">
+          <span class="text-4xl">🤔</span>
+          <span class="font-extrabold text-lg text-slate-800">Made my brain work!</span>
+        </button>
+
+        <button type="button" onclick="selectSelfCheck('A bit tricky!', event)" class="self-check-btn p-5 rounded-2xl border-2 border-slate-200 hover:border-amber-400 bg-slate-50 transition flex flex-col items-center gap-2">
+          <span class="text-4xl">😅</span>
+          <span class="font-extrabold text-lg text-slate-800">A bit tricky!</span>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <button onclick="returnToQuestions()" class="px-6 py-3 rounded-2xl border border-slate-300 text-slate-600 font-bold hover:bg-slate-100">
+          Review Answers
+        </button>
+        <button onclick="showDiagnosticReport()" class="px-8 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-lg shadow-lg">
+          Finish &amp; See Report
+        </button>
+      </div>
+    </section>
+
+    <!-- TEACHER DIAGNOSTIC REPORT SCREEN -->
+    <section id="reportScreen" class="hidden bg-white rounded-3xl shadow-md border border-slate-200 p-6 sm:p-8 print-card">
+      <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-5 mb-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-700 bg-sky-50 px-2.5 py-1 rounded-lg border border-sky-200">
+            Teacher Answer Key &amp; Diagnostic Guide
+          </span>
+          <h2 class="text-2xl font-extrabold text-slate-900 mt-2">
+            Foundational Numeracy Check: Final Mastery (P4)
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            <strong>Name:</strong> <span id="repName">—</span> &nbsp;|&nbsp;
+            <strong>Date:</strong> <span id="repDate">—</span> &nbsp;|&nbsp;
+            <strong>Self-Check:</strong> <span id="repSelfCheck">Not selected</span>
+          </p>
+        </div>
+
+        <div class="text-right bg-slate-900 text-white px-6 py-4 rounded-2xl">
+          <div class="text-xs uppercase tracking-wider text-slate-400">Score</div>
+          <div class="text-3xl font-extrabold"><span id="repScore">0</span> / 20</div>
+        </div>
+      </div>
+
+      <!-- Part Breakdown Cards -->
+      <div id="partBreakdownGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6"></div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center gap-3 mb-6 no-print">
+        <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold flex items-center gap-2">
+          <span>🖨️</span>
+          <span>Print / Save as PDF</span>
+        </button>
+        <button id="copyReportBtn" onclick="copyReportSummary()" class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold flex items-center gap-2">
+          <span>📋</span>
+          <span>Copy Summary to Clipboard</span>
+        </button>
+        <button onclick="resetAssessment()" class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 text-xs font-bold">
+          ↻ Start New Attempt
+        </button>
+      </div>
+
+      <!-- Detailed Question-by-Question Diagnostic Table -->
+      <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-slate-100 border-b border-slate-200 text-slate-700">
+              <th class="py-3 px-3 font-bold">Q#</th>
+              <th class="py-3 px-3 font-bold">Question &amp; Target Skill / Misconception Checked</th>
+              <th class="py-3 px-3 font-bold">Pupil Answer</th>
+              <th class="py-3 px-3 font-bold">Correct Answer</th>
+              <th class="py-3 px-3 font-bold text-center">Status</th>
+            </tr>
+          </thead>
+          <tbody id="diagnosticTableBody" class="divide-y divide-slate-200"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. DATA MODEL: ALL 20 EXACT QUESTIONS (ENGLISH UI + ARABIC SPEECH)
+    // =========================================================================
+    const QUESTIONS = [
+      {
+        id: 1,
+        part: 1,
+        partEn: "Part 1: Number Bonds & Fact Families (6 marks)",
+        titleEn: "1. Ten-Frame Bond to 10",
+        promptEn: "Look at the 10-frame below. What number goes with 7 to make 10?",
+        speechAr: "السؤال الأول: مكونات العدد عشرة باستخدام إطار العشرة. انظري إلى إطار العشرة أدناه. ما هو العدد الذي نضيفه إلى سبعة لنحصل على عشرة؟ سبعة زائد كم يساوي عشرة؟",
+        speechEn: "Question 1: Ten-Frame Bond to 10. Look at the 10-frame below. What number goes with 7 to make 10?",
+        type: "single-input",
+        correctDisplay: "3",
+        skill: "Ten-frame bond to 10 (7 + 3 = 10)."
+      },
+      {
+        id: 2,
+        part: 1,
+        partEn: "Part 1: Number Bonds & Fact Families (6 marks)",
+        titleEn: "2. Missing Addend to 10",
+        promptEn: "Find the missing number:",
+        speechAr: "السؤال الثاني: أوجدي العدد المفقود. كم زائد ستة يساوي عشرة؟",
+        speechEn: "Question 2: Missing Addend to 10. Find the missing number: something plus 6 equals 10.",
+        type: "single-input",
+        correctDisplay: "4",
+        skill: "Missing addend bond to 10 ([4] + 6 = 10)."
+      },
+      {
+        id: 3,
+        part: 1,
+        partEn: "Part 1: Number Bonds & Fact Families (6 marks)",
+        titleEn: "3. Ten-Frame Subtraction",
+        promptEn: "Look at the full 10-frame with 7 crossed out. Work out:",
+        speechAr: "السؤال الثالث: الطرح باستخدام إطار العشرة. انظري إلى إطار العشرة الكامل الذي شطب منه سبع دوائر. أوجدي الناتج: عشرة ناقص سبعة يساوي كم؟",
+        speechEn: "Question 3: Ten-Frame Subtraction. Look at the full 10-frame with 7 crossed out. Work out: 10 minus 7.",
+        type: "single-input",
+        correctDisplay: "3",
+        skill: "Ten-frame take-away subtraction (10 − 7 = 3, avoiding 10 + 7 = 17 trap)."
+      },
+      {
+        id: 4,
+        part: 1,
+        partEn: "Part 1: Number Bonds & Fact Families (6 marks)",
+        titleEn: "4. Fact Family Triangle",
+        promptEn: "Look at the numbers 10 (top), 6 (bottom left), and 4 (bottom right). Write ONE subtraction fact that belongs in the same fact family as 6 + 4 = 10 (start with 10!):",
+        speechAr: "السؤال الرابع: مثلث عائلة الحقائق. انظري إلى الأعداد: عشرة في الأعلى، وستة في الأسفل على اليسار، وأربعة في الأسفل على اليمين. اكتبي جملة طرح واحدة تنتمي إلى نفس عائلة الحقائق للجملة ستة زائد أربعة يساوي عشرة. ابدئي بالعدد عشرة!",
+        speechEn: "Question 4: Fact Family Triangle. Look at the numbers 10, 6, and 4. Write one subtraction fact that belongs in the same fact family as 6 plus 4 equals 10. Start with 10!",
+        type: "fact-family",
+        correctDisplay: "10 − 6 = 4 or 10 − 4 = 6",
+        skill: "Fact family subtraction starting with the whole 10 (avoiding 4 + 6 = 10 swap)."
+      },
+      {
+        id: 5,
+        part: 1,
+        partEn: "Part 1: Number Bonds & Fact Families (6 marks)",
+        titleEn: "5. Double Ten-Frame Bond to 20",
+        promptEn: "Find the missing number to make 20:",
+        speechAr: "السؤال الخامس: مكونات العدد عشرين باستخدام إطار العشرة المزدوج. أوجدي العدد المفقود لتكوين العدد عشرين. ثلاثة عشر زائد كم يساوي عشرين؟",
+        speechEn: "Question 5: Double Ten-Frame Bond to 20. Find the missing number to make 20: 13 plus what equals 20?",
+        type: "single-input",
+        correctDisplay: "7",
+        skill: "Double ten-frame bond to 20 (13 + 7 = 20)."
+      },
+      {
+        id: 6,
+        part: 1,
+        partEn: "Part 1: Number Bonds & Fact Families (6 marks)",
+        titleEn: "6. Double Machine",
+        promptEn: "What is DOUBLE 8?",
+        speechAr: "السؤال السادس: آلة المضاعفة. ما هو ضعف العدد ثمانية؟ ثمانية ضرب اثنين يساوي كم؟",
+        speechEn: "Question 6: Double Machine. What is double 8?",
+        type: "single-input",
+        correctDisplay: "16",
+        skill: "Doubling within 20 (Double 8 = 16)."
+      },
+      {
+        id: 7,
+        part: 2,
+        partEn: "Part 2: Place Value & Number Sense (9 marks)",
+        titleEn: "7. Base-10 Tens & Ones",
+        promptEn: "How many tens and ones are in the number 46?",
+        speechAr: "السؤال السابع: العشرات والآحاد. كم عدد العشرات وكم عدد الآحاد في العدد ستة وأربعين؟",
+        speechEn: "Question 7: Base-10 Tens and Ones. How many tens and ones are in the number 46?",
+        type: "tens-ones",
+        correctDisplay: "4 tens and 6 ones",
+        skill: "Unitising tens and ones in 46 (4 tens, not 40 tens)."
+      },
+      {
+        id: 8,
+        part: 2,
+        partEn: "Part 2: Place Value & Number Sense (9 marks)",
+        titleEn: "8. Place Value Grid",
+        promptEn: "What number is made of 6 tens and 3 ones?",
+        speechAr: "السؤال الثامن: جدول القيمة المكانية. ما هو العدد الذي يتكون من ست عشرات وثلاث آحاد؟",
+        speechEn: "Question 8: Place Value Grid. What number is made of 6 tens and 3 ones?",
+        type: "single-input",
+        correctDisplay: "63",
+        skill: "Composing 2-digit number from 6 tens and 3 ones."
+      },
+      {
+        id: 9,
+        part: 2,
+        partEn: "Part 2: Place Value & Number Sense (9 marks)",
+        titleEn: "9. Jump +1 Track",
+        promptEn: "What is 1 MORE than 39?",
+        speechAr: "السؤال التاسع: مسار القفز زائد واحد. ما هو العدد الذي يزيد بواحد عن العدد تسعة وثلاثين؟",
+        speechEn: "Question 9: Jump plus 1 track. What is 1 more than 39?",
+        type: "single-input",
+        correctDisplay: "40",
+        skill: "1 more crossing decade boundary (39 → 40)."
+      },
+      {
+        id: 10,
+        part: 2,
+        partEn: "Part 2: Place Value & Number Sense (9 marks)",
+        titleEn: "10. Jump −1 Track",
+        promptEn: "What is 1 LESS than 50?",
+        speechAr: "السؤال العاشر: مسار القفز ناقص واحد. ما هو العدد الذي يقل بواحد عن العدد خمسين؟",
+        speechEn: "Question 10: Jump minus 1 track. What is 1 less than 50?",
+        type: "single-input",
+        correctDisplay: "49",
+        skill: "1 less crossing decade boundary backwards (50 → 49)."
+      },
+      {
+        id: 11,
+        part: 2,
+        partEn: "Part 2: Place Value & Number Sense (9 marks)",
+        titleEn: "11. Jump +10 Track",
+        promptEn: "What is 10 MORE than 52?",
+        speechAr: "السؤال الحادي عشر: مسار القفز زائد عشرة. ما هو العدد الذي يزيد بعشرة عن العدد اثنين وخمسين؟",
+        speechEn: "Question 11: Jump plus 10 track. What is 10 more than 52?",
+        type: "single-input",
+        correctDisplay: "62",
+        skill: "Adding 10 mentally (52 + 10 = 62)."
+      },
+      {
+        id: 12,
+        part: 2,
+        partEn: "Part 2: Place Value & Number Sense (9 marks)",
+        titleEn: "12. Number Cards",
+        promptEn: "Write a number that is GREATER than 74:",
+        speechAr: "السؤال الثاني عشر: بطاقات الأعداد. اختاري أو اكتبي عدداً أكبر من أربعة وسبعين من البطاقات التالية: أربعة وسبعون، ثمانية وستون، واحد وثمانون، تسعة وخمسون.",
+        speechEn: "Question 12: Number Cards. Write or select a number that is greater than 74: 74, 68, 81, or 59.",
+        type: "card-choice",
+        choices: [74, 68, 81, 59],
+        correctDisplay: "81",
+        skill: "Comparing 2-digit numbers (identifying 81 > 74)."
+      },
+      {
+        id: 13,
+        part: 2,
+        partEn: "Part 2: Place Value & Number Sense (9 marks)",
+        titleEn: "13. Full Ten-Frame + Ones",
+        promptEn: "A ten-frame is full with 10 red counters, and there are 6 yellow counters next to it. How many counters are there in total?",
+        speechAr: "السؤال الثالث عشر: إطار عشرة كامل وآحاد. يوجد إطار عشرة ممتلئ بعشرة أقراص حمراء، وبجانبه ستة أقراص صفراء. كم عدد الأقراص في المجموع؟",
+        speechEn: "Question 13: Full Ten-Frame plus Ones. A ten-frame is full with 10 red counters, and there are 6 yellow counters next to it. How many counters are there in total?",
+        type: "single-input",
+        correctDisplay: "16",
+        skill: "Full ten-frame plus extra ones (10 + 6 = 16, avoiding writing just 6)."
+      },
+      {
+        id: 14,
+        part: 2,
+        partEn: "Part 2: Place Value & Number Sense (9 marks)",
+        titleEn: "14. Part-Whole Cherry Diagram",
+        promptEn: "If 8 is split into two parts and one part is 5, what is the other part?",
+        speechAr: "السؤال الرابع عشر: مخطط الكل والجزء. إذا قسم العدد ثمانية إلى جزأين، وكان أحد الجزأين هو خمسة، فما هو الجزء الآخر؟",
+        speechEn: "Question 14: Part-Whole Cherry Diagram. If 8 is split into two parts and one part is 5, what is the other part?",
+        type: "single-input",
+        correctDisplay: "3",
+        skill: "Part-whole missing part split of 8 (8 − 5 = 3, avoiding 8 + 5 = 13 trap)."
+      },
+      {
+        id: 15,
+        part: 2,
+        partEn: "Part 2: Place Value & Number Sense (9 marks)",
+        titleEn: "15. Odd & Even Cards",
+        promptEn: "Circle (select) the EVEN number (a number that can be shared fairly into 2 equal groups):",
+        speechAr: "السؤال الخامس عشر: بطاقات الأعداد الفردية والزوجية. اختاري العدد الزوجي، وهو العدد الذي يمكن تقسيمه بالتساوي إلى مجموعتين متساويتين. الأعداد هي: تسعة، سبعة عشر، أربعة عشر، أحد عشر.",
+        speechEn: "Question 15: Odd and Even Cards. Select the even number, a number that can be shared fairly into 2 equal groups: 9, 17, 14, or 11.",
+        type: "card-choice",
+        choices: [9, 17, 14, 11],
+        correctDisplay: "14",
+        skill: "Identifying even number parity (14 is even; 9, 17, 11 are odd)."
+      },
+      {
+        id: 16,
+        part: 3,
+        partEn: "Part 3: Bridging Through 10 (2 marks)",
+        titleEn: "16. Bridge Through 10 Jump Line",
+        promptEn: "Use bridging through 10 to solve 7 + 5:",
+        speechAr: "السؤال السادس عشر: خط القفز عبر العشرة. استخدمي طريقة الجسر عبر العشرة لحل المسألة: سبعة زائد خمسة. نبدأ من السبعة، نضيف ثلاثة لنصل إلى العشرة، ثم نضيف الاثنين المتبقية. سبعة زائد خمسة يساوي كم؟",
+        speechEn: "Question 16: Bridge Through 10 Jump Line. Use bridging through 10 to solve 7 plus 5.",
+        type: "single-input",
+        correctDisplay: "12",
+        skill: "Bridging through 10 (7 + 3 = 10, + 2 = 12)."
+      },
+      {
+        id: 17,
+        part: 3,
+        partEn: "Part 3: Bridging Through 10 (2 marks)",
+        titleEn: "17. Bridge Through 10 Jump Line",
+        promptEn: "Use bridging through 10 to solve 8 + 6:",
+        speechAr: "السؤال السابع عشر: خط القفز عبر العشرة. استخدمي طريقة الجسر عبر العشرة لحل المسألة: ثمانية زائد ستة. نبدأ من الثمانية، نضيف اثنين لنصل إلى العشرة، ثم نضيف الأربعة المتبقية. ثمانية زائد ستة يساوي كم؟",
+        speechEn: "Question 17: Bridge Through 10 Jump Line. Use bridging through 10 to solve 8 plus 6.",
+        type: "single-input",
+        correctDisplay: "14",
+        skill: "Bridging through 10 (8 + 2 = 10, + 4 = 14)."
+      },
+      {
+        id: 18,
+        part: 4,
+        partEn: "Part 4: Maths Words & Story Problems (3 marks)",
+        titleEn: "18. Story Problem (\"Altogether\")",
+        promptEn: "Katy has 9 stickers and Eva has 4 stickers. How many stickers do they have ALTOGETHER?",
+        speechAr: "السؤال الثامن عشر: مسألة كلامية. لدى كاتي تسعة ملصقات، ولدى إيفا أربعة ملصقات. كم ملصقاً لديهما معاً؟",
+        speechEn: "Question 18: Story Problem. Katy has 9 stickers and Eva has 4 stickers. How many stickers do they have altogether?",
+        type: "single-input",
+        unitEn: "stickers",
+        correctDisplay: "13 stickers",
+        skill: "\"Altogether\" addition word problem (9 + 4 = 13)."
+      },
+      {
+        id: 19,
+        part: 4,
+        partEn: "Part 4: Maths Words & Story Problems (3 marks)",
+        titleEn: "19. Comparison Towers (\"Difference\")",
+        promptEn: "What is the DIFFERENCE between 13 and 9? (Hint: Find the gap!)",
+        speechAr: "السؤال التاسع عشر: أبراج المقارنة. ما هو الفرق بين ثلاثة عشر وتسعة؟ تلميح: أوجدي الفجوة بين البرجين!",
+        speechEn: "Question 19: Comparison Towers. What is the difference between 13 and 9? Hint: Find the gap!",
+        type: "single-input",
+        correctDisplay: "4",
+        skill: "\"Difference\" vocabulary via comparison towers (13 − 9 = 4, avoiding 13 + 9 = 22 trap)."
+      },
+      {
+        id: 20,
+        part: 4,
+        partEn: "Part 4: Maths Words & Story Problems (3 marks)",
+        titleEn: "20. Story Problem (\"Remaining\")",
+        promptEn: "Aleen has 14 grapes. She eats 6 of them. How many grapes are REMAINING?",
+        speechAr: "السؤال العشرون: مسألة كلامية. لدى ألين أربعة عشر حبة عنب. أكلت منها ست حبات. كم حبة عنب بقيت لديها؟ يمكنكِ الضغط على حبات العنب لشطب ست حبات.",
+        speechEn: "Question 20: Story Problem. Aleen has 14 grapes. She eats 6 of them. How many grapes are remaining?",
+        type: "single-input",
+        unitEn: "grapes",
+        correctDisplay: "8 grapes",
+        skill: "\"Remaining\" subtraction word problem (14 − 6 = 8)."
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      currentIndex: 0,
+      viewMode: 'single', // 'single' | 'all'
+      autoSpeak: true,
+      speechRate: 0.95,
+      selectedVoiceURI: '',
+      activeInputId: null,
+      selfCheck: '',
+      answers: {
+        1: '',
+        2: '',
+        3: '',
+        4: { a: '', b: '', c: '' },
+        5: '',
+        6: '',
+        7: { tens: '', ones: '' },
+        8: '',
+        9: '',
+        10: '',
+        11: '',
+        12: '',
+        13: '',
+        14: '',
+        15: '',
+        16: '',
+        17: '',
+        18: '',
+        19: '',
+        20: ''
+      },
+      q20Crossed: Array(14).fill(false)
+    };
+
+    // =========================================================================
+    // 3. TEXT-TO-SPEECH (ARABIC PRIMARY + OPTIONAL ENGLISH)
+    // =========================================================================
+    let availableVoices = [];
+
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      availableVoices = window.speechSynthesis.getVoices();
+      const select = document.getElementById('voiceSelect');
+      if (!select) return;
+
+      const arabicVoices = availableVoices.filter(v =>
+        v.lang.toLowerCase().startsWith('ar')
+      );
+
+      select.innerHTML = '';
+
+      if (arabicVoices.length > 0) {
+        document.getElementById('noArabicVoiceAlert').classList.add('hidden');
+        arabicVoices.forEach(v => {
+          const opt = document.createElement('option');
+          opt.value = v.voiceURI;
+          opt.textContent = `${v.name} (${v.lang})`;
+          select.appendChild(opt);
+        });
+
+        const preferred =
+          arabicVoices.find(v => /salma|hoda|layla|mariam|ar-sa/i.test(v.name + v.lang)) ||
+          arabicVoices[0];
+
+        if (!state.selectedVoiceURI && preferred) {
+          state.selectedVoiceURI = preferred.voiceURI;
+        }
+        select.value = state.selectedVoiceURI;
+        document.getElementById('voiceStatusBadge').textContent =
+          `✅ ${arabicVoices.length} Arabic voice(s) ready.`;
+      } else {
+        const opt = document.createElement('option');
+        opt.value = '';
+        opt.textContent = 'Default Browser Voice (No dedicated ar voice)';
+        select.appendChild(opt);
+        if (availableVoices.length > 0) {
+          document.getElementById('noArabicVoiceAlert').classList.remove('hidden');
+        }
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function onVoiceChange() {
+      state.selectedVoiceURI = document.getElementById('voiceSelect').value;
+    }
+
+    function speakText(text, lang = 'ar-SA', btnElement = null) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+
+      document.querySelectorAll('.listen-btn').forEach(b => b.classList.remove('speaking-active'));
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = lang;
+      utterance.rate = state.speechRate;
+      utterance.pitch = 1.02;
+
+      if (lang.startsWith('ar') && state.selectedVoiceURI) {
+        const match = availableVoices.find(v => v.voiceURI === state.selectedVoiceURI);
+        if (match) {
+          utterance.voice = match;
+          utterance.lang = match.lang;
+        }
+      } else if (lang.startsWith('en')) {
+        const enVoice = availableVoices.find(v => /en-gb|en-us/i.test(v.lang));
+        if (enVoice) utterance.voice = enVoice;
+      }
+
+      if (btnElement) {
+        btnElement.classList.add('speaking-active');
+        utterance.onend = () => btnElement.classList.remove('speaking-active');
+        utterance.onerror = () => btnElement.classList.remove('speaking-active');
+      }
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function toggleSpeechRate() {
+      state.speechRate = state.speechRate === 0.95 ? 0.75 : 0.95;
+      document.getElementById('speedLabel').textContent =
+        state.speechRate === 0.95 ? 'Speed: Normal (0.95x)' : 'Speed: Slow (0.75x)';
+    }
+
+    function toggleAutoSpeak() {
+      state.autoSpeak = !state.autoSpeak;
+      document.getElementById('autoSpeakIcon').textContent = state.autoSpeak ? '🔊' : '🔇';
+      document.getElementById('autoSpeakLabel').textContent =
+        state.autoSpeak ? 'Auto-Arabic: ON' : 'Auto-Arabic: OFF';
+    }
+
+    function toggleTeacherSettings() {
+      document.getElementById('teacherSettingsPanel').classList.toggle('hidden');
+    }
+
+    // =========================================================================
+    // 4. NUMBER NORMALIZATION (SUPPORTS WESTERN 0-9 AND EASTERN ARABIC ٠-٩)
+    // =========================================================================
+    function normalizeDigits(str) {
+      if (str === null || str === undefined) return '';
+      const eastern = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+      let out = String(str).trim();
+      eastern.forEach((ch, idx) => {
+        out = out.split(ch).join(String(idx));
+      });
+      return out.replace(/[^\d-]/g, '');
+    }
+
+    function parseNum(str) {
+      const clean = normalizeDigits(str);
+      if (clean === '' || clean === '-') return NaN;
+      return parseInt(clean, 10);
+    }
+
+    // =========================================================================
+    // 5. EXACT VISUAL DIAGRAM RENDERERS FOR ALL 20 QUESTIONS (ENGLISH LABELS)
+    // =========================================================================
+    function renderTenFrameHTML(cells) {
+      const items = cells.map(c => {
+        if (c.state === 'crossed') {
+          return `
+            <div class="w-11 h-11 sm:w-12 sm:h-12 border-2 border-slate-700 bg-white flex items-center justify-center relative">
+              <div class="w-8 h-8 rounded-full bg-slate-200 border border-slate-400"></div>
+              <span class="absolute text-rose-600 font-extrabold text-2xl leading-none">✕</span>
+            </div>
+          `;
+        }
+        if (c.state === 'filled') {
+          const fillClass = c.color === 'red' ? 'bg-rose-500 border-rose-700' : 'bg-sky-600 border-sky-800';
+          return `
+            <div class="w-11 h-11 sm:w-12 sm:h-12 border-2 border-slate-700 bg-white flex items-center justify-center">
+              <div class="w-8 h-8 rounded-full ${fillClass} border-2 shadow-inner"></div>
+            </div>
+          `;
+        }
+        return `
+          <div class="w-11 h-11 sm:w-12 sm:h-12 border-2 border-slate-700 bg-white flex items-center justify-center">
+            <div class="w-8 h-8 rounded-full border-2 border-slate-400 bg-slate-50"></div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="inline-grid grid-cols-5 border-2 border-slate-800 bg-slate-800 rounded-lg overflow-hidden shadow-sm">
+          ${items}
+        </div>
+      `;
+    }
+
+    function renderInputBox(inputId, value, widthClass = "w-20", ariaLabel = "Answer") {
+      return `
+        <input
+          id="${inputId}"
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          aria-label="${ariaLabel}"
+          value="${value}"
+          onfocus="setActiveInput('${inputId}')"
+          oninput="handleInputChange('${inputId}', this.value)"
+          class="${widthClass} h-14 text-center text-2xl font-extrabold text-sky-900 bg-white border-2 border-sky-500 rounded-xl shadow-inner focus:outline-none focus:ring-4 focus:ring-sky-200 transition"
+          placeholder="?"
+        />
+      `;
+    }
+
+    function renderDiagramAndAnswerHTML(q) {
+      const ans = state.answers[q.id];
+
+      switch (q.id) {
+        case 1: {
+          const cells = Array.from({ length: 10 }, (_, i) => ({
+            state: i < 7 ? 'filled' : 'empty',
+            color: 'blue'
+          }));
+          return `
+            <div class="flex flex-col items-center gap-5">
+              ${renderTenFrameHTML(cells)}
+              <div class="flex items-center gap-3 text-2xl sm:text-3xl font-extrabold text-slate-800 bg-white px-6 py-4 rounded-2xl border border-slate-200 shadow-sm">
+                <span>7</span>
+                <span>+</span>
+                ${renderInputBox('inp-1', ans)}
+                <span>=</span>
+                <span>10</span>
+              </div>
+            </div>
+          `;
+        }
+
+        case 2: {
+          return `
+            <div class="flex flex-col items-center gap-4">
+              <div class="flex items-center gap-3 text-2xl sm:text-3xl font-extrabold text-slate-800 bg-white px-6 py-4 rounded-2xl border border-slate-200 shadow-sm">
+                ${renderInputBox('inp-2', ans)}
+                <span>+</span>
+                <span>6</span>
+                <span>=</span>
+                <span>10</span>
+              </div>
+            </div>
+          `;
+        }
+
+        case 3: {
+          const cells = Array.from({ length: 10 }, (_, i) => ({
+            state: i < 7 ? 'crossed' : 'filled',
+            color: 'blue'
+          }));
+          return `
+            <div class="flex flex-col items-center gap-5">
+              ${renderTenFrameHTML(cells)}
+              <div class="flex items-center gap-3 text-2xl sm:text-3xl font-extrabold text-slate-800 bg-white px-6 py-4 rounded-2xl border border-slate-200 shadow-sm">
+                <span>10</span>
+                <span>−</span>
+                <span>7</span>
+                <span>=</span>
+                ${renderInputBox('inp-3', ans)}
+              </div>
+            </div>
+          `;
+        }
+
+        case 4: {
+          return `
+            <div class="flex flex-col items-center gap-5">
+              <div class="relative w-64 h-48 flex items-center justify-center">
+                <svg viewBox="0 0 240 180" class="w-full h-full">
+                  <polygon points="120,22 35,155 205,155" fill="#f0f9ff" stroke="#0284c7" stroke-width="3" stroke-linejoin="round" />
+                  <!-- Top: Whole 10 -->
+                  <circle cx="120" cy="30" r="24" fill="#ffffff" stroke="#0369a1" stroke-width="3" />
+                  <text x="120" y="37" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="20" fill="#0f172a">10</text>
+                  <!-- Bottom Left: Part 1 (6) -->
+                  <circle cx="42" cy="150" r="24" fill="#ffffff" stroke="#0369a1" stroke-width="3" />
+                  <text x="42" y="157" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="20" fill="#0f172a">6</text>
+                  <!-- Bottom Right: Part 2 (4) -->
+                  <circle cx="198" cy="150" r="24" fill="#ffffff" stroke="#0369a1" stroke-width="3" />
+                  <text x="198" y="157" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="20" fill="#0f172a">4</text>
+                </svg>
+                <span class="absolute top-0 right-6 text-xs font-bold text-sky-800 bg-sky-100 px-2 py-0.5 rounded">Whole</span>
+                <span class="absolute bottom-0 left-2 text-xs font-bold text-slate-600">Part 1</span>
+                <span class="absolute bottom-0 right-2 text-xs font-bold text-slate-600">Part 2</span>
+              </div>
+
+              <div class="flex items-center gap-2 sm:gap-3 text-2xl sm:text-3xl font-extrabold text-slate-800 bg-white px-5 py-4 rounded-2xl border border-slate-200 shadow-sm">
+                ${renderInputBox('inp-4-a', ans.a, 'w-16 sm:w-20', 'Start number')}
+                <span>−</span>
+                ${renderInputBox('inp-4-b', ans.b, 'w-16 sm:w-20', 'Subtracted number')}
+                <span>=</span>
+                ${renderInputBox('inp-4-c', ans.c, 'w-16 sm:w-20', 'Result')}
+              </div>
+            </div>
+          `;
+        }
+
+        case 5: {
+          const full10 = Array.from({ length: 10 }, () => ({ state: 'filled', color: 'blue' }));
+          const part3 = Array.from({ length: 10 }, (_, i) => ({
+            state: i < 3 ? 'filled' : 'empty',
+            color: 'blue'
+          }));
+          return `
+            <div class="flex flex-col items-center gap-5">
+              <div class="flex flex-wrap items-center justify-center gap-6">
+                <div class="flex flex-col items-center gap-1.5">
+                  <span class="text-xs font-bold text-slate-600">Full 10-Frame (10)</span>
+                  ${renderTenFrameHTML(full10)}
+                </div>
+                <div class="flex flex-col items-center gap-1.5">
+                  <span class="text-xs font-bold text-slate-600">Part 10-Frame (3)</span>
+                  ${renderTenFrameHTML(part3)}
+                </div>
+              </div>
+              <div class="flex items-center gap-3 text-2xl sm:text-3xl font-extrabold text-slate-800 bg-white px-6 py-4 rounded-2xl border border-slate-200 shadow-sm">
+                <span>13</span>
+                <span>+</span>
+                ${renderInputBox('inp-5', ans)}
+                <span>=</span>
+                <span>20</span>
+              </div>
+            </div>
+          `;
+        }
+
+        case 6: {
+          return `
+            <div class="flex flex-col items-center gap-4">
+              <div class="flex flex-wrap items-center justify-center gap-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="w-20 h-16 rounded-2xl bg-indigo-50 border-2 border-indigo-400 flex items-center justify-center text-3xl font-extrabold text-indigo-900">
+                  8
+                </div>
+                <div class="flex items-center gap-1 text-indigo-600 font-extrabold">
+                  <span class="text-xl">═══</span>
+                  <span class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-lg shadow">× 2</span>
+                  <span class="text-xl">══▶</span>
+                </div>
+                <div class="w-20 h-16 rounded-2xl bg-slate-100 border-2 border-dashed border-slate-400 flex items-center justify-center text-2xl font-extrabold text-slate-500">
+                  ?
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 text-xl font-extrabold text-slate-800">
+                <span>Answer:</span>
+                ${renderInputBox('inp-6', ans, 'w-24')}
+              </div>
+            </div>
+          `;
+        }
+
+        case 7: {
+          const tensRods = Array.from({ length: 4 }, () => `
+            <div class="flex flex-col border border-sky-800 bg-sky-500 rounded-sm overflow-hidden shadow-sm">
+              ${Array.from({ length: 10 }, () => `<div class="w-3.5 h-2.5 border-b border-sky-700 last:border-b-0"></div>`).join('')}
+            </div>
+          `).join('');
+
+          const onesDots = Array.from({ length: 6 }, () => `
+            <div class="w-4 h-4 rounded-sm bg-amber-400 border border-amber-700 shadow-sm"></div>
+          `).join('');
+
+          return `
+            <div class="flex flex-col items-center gap-5">
+              <div class="grid grid-cols-2 gap-6 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex flex-col items-center gap-2 border-r border-slate-200 pr-6">
+                  <span class="text-xs font-bold text-slate-600">Tens (Sticks of 10)</span>
+                  <div class="flex items-end gap-2.5 h-28 justify-center">
+                    ${tensRods}
+                  </div>
+                </div>
+                <div class="flex flex-col items-center gap-2 pl-2">
+                  <span class="text-xs font-bold text-slate-600">Ones (Dots)</span>
+                  <div class="grid grid-cols-3 gap-2.5 h-28 content-center">
+                    ${onesDots}
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center gap-3 text-xl font-extrabold text-slate-800 bg-white px-6 py-4 rounded-2xl border border-slate-200 shadow-sm">
+                ${renderInputBox('inp-7-tens', ans.tens, 'w-20', 'Tens')}
+                <span>tens and</span>
+                ${renderInputBox('inp-7-ones', ans.ones, 'w-20', 'Ones')}
+                <span>ones</span>
+              </div>
+            </div>
+          `;
+        }
+
+        case 8: {
+          return `
+            <div class="flex flex-col items-center gap-5">
+              <table class="border-collapse border-2 border-slate-800 bg-white text-center shadow-sm">
+                <thead>
+                  <tr class="bg-slate-100 border-b-2 border-slate-800">
+                    <th class="px-6 py-2.5 border-r-2 border-slate-800 font-extrabold text-slate-700">T (Tens)</th>
+                    <th class="px-6 py-2.5 font-extrabold text-slate-700">O (Ones)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="px-6 py-4 border-r-2 border-slate-800 text-3xl font-extrabold text-sky-700">6</td>
+                    <td class="px-6 py-4 text-3xl font-extrabold text-amber-600">3</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="flex items-center gap-3 text-xl font-extrabold text-slate-800">
+                <span>Answer:</span>
+                ${renderInputBox('inp-8', ans, 'w-24')}
+              </div>
+            </div>
+          `;
+        }
+
+        case 9: {
+          return `
+            <div class="flex flex-col items-center gap-4">
+              <div class="flex flex-wrap items-center justify-center gap-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="w-20 h-16 rounded-2xl bg-emerald-50 border-2 border-emerald-500 flex items-center justify-center text-3xl font-extrabold text-emerald-900">
+                  39
+                </div>
+                <div class="flex items-center gap-1 text-emerald-600 font-extrabold">
+                  <span>───</span>
+                  <span class="px-3 py-1 rounded-full bg-emerald-600 text-white text-base">+1</span>
+                  <span>──▶</span>
+                </div>
+                <div class="w-20 h-16 rounded-2xl bg-slate-100 border-2 border-dashed border-slate-400 flex items-center justify-center text-2xl font-extrabold text-slate-500">
+                  ?
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 text-xl font-extrabold text-slate-800">
+                <span>Answer:</span>
+                ${renderInputBox('inp-9', ans, 'w-24')}
+              </div>
+            </div>
+          `;
+        }
+
+        case 10: {
+          return `
+            <div class="flex flex-col items-center gap-4">
+              <div class="flex flex-wrap items-center justify-center gap-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="w-20 h-16 rounded-2xl bg-slate-100 border-2 border-dashed border-slate-400 flex items-center justify-center text-2xl font-extrabold text-slate-500">
+                  ?
+                </div>
+                <div class="flex items-center gap-1 text-rose-600 font-extrabold">
+                  <span>◀──</span>
+                  <span class="px-3 py-1 rounded-full bg-rose-600 text-white text-base">−1</span>
+                  <span>───</span>
+                </div>
+                <div class="w-20 h-16 rounded-2xl bg-rose-50 border-2 border-rose-400 flex items-center justify-center text-3xl font-extrabold text-rose-900">
+                  50
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 text-xl font-extrabold text-slate-800">
+                <span>Answer:</span>
+                ${renderInputBox('inp-10', ans, 'w-24')}
+              </div>
+            </div>
+          `;
+        }
+
+        case 11: {
+          return `
+            <div class="flex flex-col items-center gap-4">
+              <div class="flex flex-wrap items-center justify-center gap-3 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="w-20 h-16 rounded-2xl bg-sky-50 border-2 border-sky-500 flex items-center justify-center text-3xl font-extrabold text-sky-900">
+                  52
+                </div>
+                <div class="flex items-center gap-1 text-sky-600 font-extrabold">
+                  <span>───</span>
+                  <span class="px-3 py-1 rounded-full bg-sky-600 text-white text-base">+10</span>
+                  <span>──▶</span>
+                </div>
+                <div class="w-20 h-16 rounded-2xl bg-slate-100 border-2 border-dashed border-slate-400 flex items-center justify-center text-2xl font-extrabold text-slate-500">
+                  ?
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 text-xl font-extrabold text-slate-800">
+                <span>Answer:</span>
+                ${renderInputBox('inp-11', ans, 'w-24')}
+              </div>
+            </div>
+          `;
+        }
+
+        case 12: {
+          const cards = q.choices.map(num => {
+            const isSelected = String(ans) === String(num);
+            const cardStyle = isSelected
+              ? 'border-sky-600 bg-sky-600 text-white ring-4 ring-sky-200 scale-105'
+              : 'border-slate-300 bg-white hover:border-sky-400 text-slate-800';
+            return `
+              <button
+                type="button"
+                onclick="selectCardChoice(12, ${num})"
+                class="w-20 h-24 sm:w-24 sm:h-28 rounded-2xl border-2 ${cardStyle} text-3xl font-extrabold shadow-sm transition flex items-center justify-center"
+              >
+                ${num}
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <div class="flex flex-col items-center gap-5">
+              <div class="flex flex-wrap items-center justify-center gap-4">
+                ${cards}
+              </div>
+              <div class="flex items-center gap-3 text-xl font-extrabold text-slate-800">
+                <span>Answer:</span>
+                ${renderInputBox('inp-12', ans, 'w-24')}
+              </div>
+            </div>
+          `;
+        }
+
+        case 13: {
+          const fullRed = Array.from({ length: 10 }, () => ({ state: 'filled', color: 'red' }));
+          const yellow6 = Array.from({ length: 6 }, () => `
+            <div class="w-8 h-8 rounded-full bg-amber-300 border-2 border-amber-600 shadow-inner"></div>
+          `).join('');
+
+          return `
+            <div class="flex flex-col items-center gap-5">
+              <div class="flex flex-wrap items-center justify-center gap-6 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex flex-col items-center gap-1.5">
+                  <span class="text-xs font-bold text-rose-700">Full 10-Frame (10 red)</span>
+                  ${renderTenFrameHTML(fullRed)}
+                </div>
+                <div class="flex flex-col items-center gap-1.5">
+                  <span class="text-xs font-bold text-amber-700">Extra Counters (6 yellow)</span>
+                  <div class="grid grid-cols-3 gap-2.5 p-3 rounded-xl bg-amber-50 border border-amber-200">
+                    ${yellow6}
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 text-xl font-extrabold text-slate-800">
+                <span>Answer:</span>
+                ${renderInputBox('inp-13', ans, 'w-24')}
+              </div>
+            </div>
+          `;
+        }
+
+        case 14: {
+          return `
+            <div class="flex flex-col items-center gap-5">
+              <div class="relative w-64 h-48 flex items-center justify-center">
+                <svg viewBox="0 0 240 180" class="w-full h-full">
+                  <line x1="120" y1="42" x2="55" y2="140" stroke="#475569" stroke-width="3" />
+                  <line x1="120" y1="42" x2="185" y2="140" stroke="#475569" stroke-width="3" />
+                  <!-- Whole: 8 -->
+                  <circle cx="120" cy="36" r="26" fill="#f0f9ff" stroke="#0284c7" stroke-width="3" />
+                  <text x="120" y="44" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="22" fill="#0f172a">8</text>
+                  <!-- Part 1: 5 -->
+                  <circle cx="55" cy="142" r="24" fill="#ffffff" stroke="#475569" stroke-width="3" />
+                  <text x="55" y="150" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="22" fill="#0f172a">5</text>
+                  <!-- Other Part: ? -->
+                  <circle cx="185" cy="142" r="24" fill="#fef3c7" stroke="#d97706" stroke-width="3" stroke-dasharray="4 3" />
+                  <text x="185" y="150" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="22" fill="#b45309">?</text>
+                </svg>
+                <span class="absolute top-1 right-6 text-xs font-bold text-sky-800">Whole</span>
+                <span class="absolute bottom-0 left-3 text-xs font-bold text-slate-600">Part 1</span>
+                <span class="absolute bottom-0 right-1 text-xs font-bold text-amber-700">Other Part</span>
+              </div>
+
+              <div class="flex items-center gap-3 text-xl font-extrabold text-slate-800">
+                <span>Answer:</span>
+                ${renderInputBox('inp-14', ans, 'w-24')}
+              </div>
+            </div>
+          `;
+        }
+
+        case 15: {
+          const cards = q.choices.map(num => {
+            const isSelected = String(ans) === String(num);
+            const cardStyle = isSelected
+              ? 'border-sky-600 bg-sky-600 text-white ring-4 ring-sky-200 scale-105'
+              : 'border-slate-300 bg-white hover:border-sky-400 text-slate-800';
+            return `
+              <button
+                type="button"
+                onclick="selectCardChoice(15, ${num})"
+                class="w-20 h-24 sm:w-24 sm:h-28 rounded-2xl border-2 ${cardStyle} text-3xl font-extrabold shadow-sm transition flex items-center justify-center"
+              >
+                ${num}
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <div class="flex flex-col items-center gap-4">
+              <div class="flex flex-wrap items-center justify-center gap-4">
+                ${cards}
+              </div>
+              <div class="text-sm font-bold text-slate-500">
+                Selected card: <span class="text-lg font-extrabold text-sky-700">${ans || 'None'}</span>
+              </div>
+            </div>
+          `;
+        }
+
+        case 16:
+        case 17: {
+          const isQ16 = q.id === 16;
+          const start = isQ16 ? 7 : 8;
+          const jump1 = isQ16 ? '+3 to 10' : '+2 to 10';
+          const jump2 = isQ16 ? '+2 left' : '+4 left';
+          const addend = isQ16 ? 5 : 6;
+
+          return `
+            <div class="flex flex-col items-center gap-5">
+              <div class="w-full max-w-md bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                <svg viewBox="0 0 360 130" class="w-full h-auto">
+                  <line x1="30" y1="88" x2="330" y2="88" stroke="#94a3b8" stroke-width="3" />
+                  <!-- Arc 1: Start to 10 -->
+                  <path d="M 60 72 Q 120 14 180 72" fill="none" stroke="#0284c7" stroke-width="3" />
+                  <polygon points="175,65 182,73 172,74" fill="#0284c7" />
+                  <rect x="86" y="10" width="68" height="24" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" />
+                  <text x="120" y="26" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="12" fill="#0369a1">${jump1}</text>
+
+                  <!-- Arc 2: 10 to ? -->
+                  <path d="M 180 72 Q 240 14 300 72" fill="none" stroke="#059669" stroke-width="3" />
+                  <polygon points="295,65 302,73 292,74" fill="#059669" />
+                  <rect x="208" y="10" width="64" height="24" rx="8" fill="#d1fae5" stroke="#059669" stroke-width="1.5" />
+                  <text x="240" y="26" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="12" fill="#047857">${jump2}</text>
+
+                  <!-- Nodes -->
+                  <circle cx="60" cy="88" r="18" fill="#ffffff" stroke="#334155" stroke-width="2.5" />
+                  <text x="60" y="94" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="16" fill="#0f172a">${start}</text>
+                  <text x="60" y="122" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="11" fill="#64748b">Start</text>
+
+                  <circle cx="180" cy="88" r="20" fill="#fef3c7" stroke="#d97706" stroke-width="2.5" />
+                  <text x="180" y="94" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="16" fill="#92400e">10</text>
+                  <text x="180" y="122" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="11" fill="#b45309">Friendly 10</text>
+
+                  <circle cx="300" cy="88" r="18" fill="#f1f5f9" stroke="#64748b" stroke-width="2.5" stroke-dasharray="3 2" />
+                  <text x="300" y="94" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="16" fill="#475569">?</text>
+                  <text x="300" y="122" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="11" fill="#64748b">Answer</text>
+                </svg>
+              </div>
+
+              <div class="flex items-center gap-3 text-2xl sm:text-3xl font-extrabold text-slate-800 bg-white px-6 py-4 rounded-2xl border border-slate-200 shadow-sm">
+                <span>${start}</span>
+                <span>+</span>
+                <span>${addend}</span>
+                <span>=</span>
+                ${renderInputBox(`inp-${q.id}`, ans)}
+              </div>
+            </div>
+          `;
+        }
+
+        case 18: {
+          const katyStickers = Array.from({ length: 9 }, () => `<span class="text-xl">⭐</span>`).join('');
+          const evaStickers = Array.from({ length: 4 }, () => `<span class="text-xl">⭐</span>`).join('');
+          return `
+            <div class="flex flex-col items-center gap-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-lg">
+                <div class="bg-white p-4 rounded-2xl border-2 border-purple-200 text-center shadow-sm">
+                  <div class="font-extrabold text-purple-900 mb-2">Katy: [ 9 stickers ]</div>
+                  <div class="flex flex-wrap justify-center gap-1.5">${katyStickers}</div>
+                </div>
+                <div class="bg-white p-4 rounded-2xl border-2 border-pink-200 text-center shadow-sm">
+                  <div class="font-extrabold text-pink-900 mb-2">Eva: [ 4 stickers ]</div>
+                  <div class="flex flex-wrap justify-center gap-1.5">${evaStickers}</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 text-xl font-extrabold text-slate-800">
+                <span>Answer:</span>
+                ${renderInputBox('inp-18', ans, 'w-24')}
+                <span>stickers</span>
+              </div>
+            </div>
+          `;
+        }
+
+        case 19: {
+          const t1 = Array.from({ length: 13 }, () => `
+            <div class="w-5 h-6 sm:w-6 sm:h-7 bg-sky-500 border border-sky-800 rounded-xs"></div>
+          `).join('');
+          const t2 = Array.from({ length: 9 }, () => `
+            <div class="w-5 h-6 sm:w-6 sm:h-7 bg-amber-400 border border-amber-700 rounded-xs"></div>
+          `).join('');
+
+          return `
+            <div class="flex flex-col items-center gap-5 w-full">
+              <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm w-full max-w-xl overflow-x-auto">
+                <div class="flex items-center gap-3 mb-3">
+                  <span class="w-20 text-xs font-bold text-slate-700 shrink-0">Tower 1</span>
+                  <div class="flex items-center gap-0.5">${t1}</div>
+                  <span class="text-sm font-extrabold text-sky-800 ml-1">13</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="w-20 text-xs font-bold text-slate-700 shrink-0">Tower 2</span>
+                  <div class="flex items-center gap-0.5">${t2}</div>
+                  <span class="text-xs font-bold text-amber-700 border-b-2 border-dashed border-rose-500 px-3 py-0.5 ml-0.5">← Gap? →</span>
+                  <span class="text-sm font-extrabold text-amber-800 ml-1">9</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 text-xl font-extrabold text-slate-800">
+                <span>Answer:</span>
+                ${renderInputBox('inp-19', ans, 'w-24')}
+              </div>
+            </div>
+          `;
+        }
+
+        case 20: {
+          const renderGrapeBtn = (idx) => {
+            const crossed = state.q20Crossed[idx];
+            return `
+              <button
+                type="button"
+                onclick="toggleGrapeCross(${idx})"
+                title="Tap to cross out or uncross grape"
+                class="w-9 h-9 rounded-full flex items-center justify-center relative border transition ${
+                  crossed
+                    ? 'bg-slate-200 border-slate-400 opacity-60'
+                    : 'bg-purple-50 border-purple-300 hover:bg-purple-100'
+                }"
+              >
+                <span class="text-lg">🍇</span>
+                ${crossed ? '<span class="absolute text-rose-600 font-extrabold text-xl">✕</span>' : ''}
+              </button>
+            `;
+          };
+
+          const tenGrapes = Array.from({ length: 10 }, (_, i) => renderGrapeBtn(i)).join('');
+          const fourGrapes = Array.from({ length: 4 }, (_, i) => renderGrapeBtn(10 + i)).join('');
+
+          return `
+            <div class="flex flex-col items-center gap-4">
+              <p class="text-xs font-bold text-purple-800 bg-purple-50 px-3 py-1 rounded-full border border-purple-200">
+                [ 10 grapes ] + [ 4 grapes ] &mdash; Tap grapes to cross out 6!
+              </p>
+              <div class="flex flex-wrap items-center justify-center gap-4">
+                <div class="bg-white p-3.5 rounded-2xl border-2 border-purple-200 flex flex-col items-center gap-2 shadow-sm">
+                  <span class="text-xs font-bold text-slate-600">10 grapes</span>
+                  <div class="grid grid-cols-5 gap-1.5">${tenGrapes}</div>
+                </div>
+                <span class="text-2xl font-extrabold text-slate-500">+</span>
+                <div class="bg-white p-3.5 rounded-2xl border-2 border-purple-200 flex flex-col items-center gap-2 shadow-sm">
+                  <span class="text-xs font-bold text-slate-600">4 grapes</span>
+                  <div class="grid grid-cols-2 gap-1.5">${fourGrapes}</div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 text-xl font-extrabold text-slate-800 mt-1">
+                <span>Answer:</span>
+                ${renderInputBox('inp-20', ans, 'w-24')}
+                <span>grapes</span>
+              </div>
+            </div>
+          `;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 6. RENDERING & INTERACTION HANDLERS
+    // =========================================================================
+    function renderSingleQuestionCard(q) {
+      return `
+        <article class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+          <!-- Question Header & Speaker Buttons -->
+          <div class="bg-sky-50 border-b border-sky-100 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="text-left flex-grow">
+              <span class="inline-block px-2.5 py-0.5 rounded-lg bg-sky-600 text-white font-extrabold text-xs sm:text-sm mb-1.5">
+                ${q.titleEn}
+              </span>
+              <p class="text-lg sm:text-xl font-extrabold text-slate-900 leading-relaxed">
+                ${q.promptEn}
+              </p>
+            </div>
+
+            <div class="flex sm:flex-col gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="speakText(QUESTIONS[${q.id - 1}].speechAr, 'ar-SA', this)"
+                class="listen-btn px-4 py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 active:scale-95 text-white font-extrabold text-sm shadow-md flex items-center gap-2 transition"
+              >
+                <span class="text-lg">🔊</span>
+                <span>Listen in Arabic</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="speakText(QUESTIONS[${q.id - 1}].speechEn, 'en-GB', this)"
+                class="listen-btn px-4 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-semibold text-xs flex items-center justify-center gap-1.5 transition"
+              >
+                <span>🔊</span>
+                <span>Listen in English</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Visual Diagram + Input Box -->
+          <div class="p-6 bg-slate-50/70">
+            ${renderDiagramAndAnswerHTML(q)}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questionsContainer');
+      const progressHeader = document.getElementById('progressHeader');
+      const keypad = document.getElementById('touchKeypadCard');
+      const prevBtn = document.getElementById('prevQBtn');
+      const nextBtn = document.getElementById('nextQBtn');
+      const finishBtn = document.getElementById('finishAllBtn');
+
+      if (state.viewMode === 'single') {
+        const q = QUESTIONS[state.currentIndex];
+        progressHeader.classList.remove('hidden');
+        document.getElementById('partBadgeEn').textContent = q.partEn;
+        document.getElementById('currentQIndicator').textContent = q.id;
+        document.getElementById('progressBarFill').style.width = `${(q.id / 20) * 100}%`;
+
+        container.innerHTML = renderSingleQuestionCard(q);
+
+        if (q.type === 'card-choice' && q.id === 15) {
+          keypad.classList.add('hidden');
+          state.activeInputId = null;
+        } else {
+          keypad.classList.remove('hidden');
+          if (q.id === 4) state.activeInputId = 'inp-4-a';
+          else if (q.id === 7) state.activeInputId = 'inp-7-tens';
+          else state.activeInputId = `inp-${q.id}`;
+        }
+
+        prevBtn.classList.remove('hidden');
+        prevBtn.disabled = state.currentIndex === 0;
+
+        if (state.currentIndex === QUESTIONS.length - 1) {
+          nextBtn.classList.add('hidden');
+          finishBtn.classList.remove('hidden');
+        } else {
+          nextBtn.classList.remove('hidden');
+          finishBtn.classList.add('hidden');
+        }
+      } else {
+        progressHeader.classList.add('hidden');
+        keypad.classList.add('hidden');
+        prevBtn.classList.add('hidden');
+        nextBtn.classList.add('hidden');
+        finishBtn.classList.remove('hidden');
+
+        let html = '';
+        let lastPart = 0;
+        QUESTIONS.forEach(q => {
+          if (q.part !== lastPart) {
+            lastPart = q.part;
+            html += `
+              <div class="bg-slate-800 text-white px-5 py-3 rounded-2xl">
+                <span class="font-extrabold text-sm sm:text-base">${q.partEn}</span>
+              </div>
+            `;
+          }
+          html += renderSingleQuestionCard(q);
+        });
+        container.innerHTML = html;
+      }
+    }
+
+    function setActiveInput(inputId) {
+      state.activeInputId = inputId;
+    }
+
+    function handleInputChange(inputId, rawValue) {
+      if (inputId.startsWith('inp-4-')) {
+        const key = inputId.split('-')[2];
+        state.answers[4][key] = rawValue;
+      } else if (inputId.startsWith('inp-7-')) {
+        const key = inputId.split('-')[2];
+        state.answers[7][key] = rawValue;
+      } else {
+        const qId = parseInt(inputId.replace('inp-', ''), 10);
+        state.answers[qId] = rawValue;
+      }
+    }
+
+    function pressKeypad(digit) {
+      if (!state.activeInputId) return;
+      const el = document.getElementById(state.activeInputId);
+      if (!el) return;
+      if (el.value.length < 3) {
+        el.value += digit;
+        handleInputChange(state.activeInputId, el.value);
+      }
+      el.focus();
+    }
+
+    function backspaceKeypad() {
+      if (!state.activeInputId) return;
+      const el = document.getElementById(state.activeInputId);
+      if (!el) return;
+      el.value = el.value.slice(0, -1);
+      handleInputChange(state.activeInputId, el.value);
+      el.focus();
+    }
+
+    function selectCardChoice(qId, value) {
+      state.answers[qId] = String(value);
+      renderQuestions();
+    }
+
+    function toggleGrapeCross(idx) {
+      state.q20Crossed[idx] = !state.q20Crossed[idx];
+      renderQuestions();
+    }
+
+    function toggleViewMode() {
+      state.viewMode = state.viewMode === 'single' ? 'all' : 'single';
+      document.getElementById('viewModeLabel').textContent =
+        state.viewMode === 'single' ? 'View: One by One' : 'View: All 20 Questions';
+      if (!document.getElementById('testScreen').classList.contains('hidden')) {
+        renderQuestions();
+      }
+    }
+
+    function beginTest() {
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('testScreen').classList.remove('hidden');
+      state.currentIndex = 0;
+      renderQuestions();
+      if (state.autoSpeak) {
+        const firstArabicBtn = document.querySelector('.listen-btn');
+        speakText(QUESTIONS[0].speechAr, 'ar-SA', firstArabicBtn);
+      }
+    }
+
+    function navigateQuestion(delta) {
+      const nextIdx = state.currentIndex + delta;
+      if (nextIdx < 0 || nextIdx >= QUESTIONS.length) return;
+      state.currentIndex = nextIdx;
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (state.autoSpeak) {
+        const firstArabicBtn = document.querySelector('.listen-btn');
+        speakText(QUESTIONS[state.currentIndex].speechAr, 'ar-SA', firstArabicBtn);
+      }
+    }
+
+    function goToSelfCheck() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('testScreen').classList.add('hidden');
+      document.getElementById('selfCheckScreen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (state.autoSpeak) {
+        speakText('أحسنتِ! كيف كان شعوركِ تجاه الاختبار اليوم؟ سهل جداً، أم جعل عقلي يفكر، أم صعب قليلاً؟', 'ar-SA');
+      }
+    }
+
+    function returnToQuestions() {
+      document.getElementById('selfCheckScreen').classList.add('hidden');
+      document.getElementById('testScreen').classList.remove('hidden');
+      renderQuestions();
+    }
+
+    function selectSelfCheck(label, evt) {
+      state.selfCheck = label;
+      document.querySelectorAll('.self-check-btn').forEach(btn => {
+        btn.classList.remove('border-sky-600', 'bg-sky-50', 'ring-4', 'ring-sky-200');
+      });
+      if (evt && evt.currentTarget) {
+        evt.currentTarget.classList.add('border-sky-600', 'bg-sky-50', 'ring-4', 'ring-sky-200');
+      }
+    }
+
+    // =========================================================================
+    // 7. GRADING & TEACHER DIAGNOSTIC REPORT
+    // =========================================================================
+    function evaluateQuestion(q) {
+      const ans = state.answers[q.id];
+      switch (q.id) {
+        case 1: return { isCorrect: parseNum(ans) === 3, pupilText: ans || 'Blank' };
+        case 2: return { isCorrect: parseNum(ans) === 4, pupilText: ans || 'Blank' };
+        case 3: return { isCorrect: parseNum(ans) === 3, pupilText: ans || 'Blank' };
+        case 4: {
+          const a = parseNum(ans.a);
+          const b = parseNum(ans.b);
+          const c = parseNum(ans.c);
+          const valid =
+            (a === 10 && b === 6 && c === 4) ||
+            (a === 10 && b === 4 && c === 6);
+          const hasAny = ans.a || ans.b || ans.c;
+          return {
+            isCorrect: valid,
+            pupilText: hasAny ? `${ans.a || '?'} − ${ans.b || '?'} = ${ans.c || '?'}` : 'Blank'
+          };
+        }
+        case 5: return { isCorrect: parseNum(ans) === 7, pupilText: ans || 'Blank' };
+        case 6: return { isCorrect: parseNum(ans) === 16, pupilText: ans || 'Blank' };
+        case 7: {
+          const t = parseNum(ans.tens);
+          const o = parseNum(ans.ones);
+          const hasAny = ans.tens || ans.ones;
+          return {
+            isCorrect: t === 4 && o === 6,
+            pupilText: hasAny ? `${ans.tens || '?'} tens, ${ans.ones || '?'} ones` : 'Blank'
+          };
+        }
+        case 8: return { isCorrect: parseNum(ans) === 63, pupilText: ans || 'Blank' };
+        case 9: return { isCorrect: parseNum(ans) === 40, pupilText: ans || 'Blank' };
+        case 10: return { isCorrect: parseNum(ans) === 49, pupilText: ans || 'Blank' };
+        case 11: return { isCorrect: parseNum(ans) === 62, pupilText: ans || 'Blank' };
+        case 12: return { isCorrect: parseNum(ans) === 81, pupilText: ans || 'Blank' };
+        case 13: return { isCorrect: parseNum(ans) === 16, pupilText: ans || 'Blank' };
+        case 14: return { isCorrect: parseNum(ans) === 3, pupilText: ans || 'Blank' };
+        case 15: return { isCorrect: parseNum(ans) === 14, pupilText: ans || 'Blank' };
+        case 16: return { isCorrect: parseNum(ans) === 12, pupilText: ans || 'Blank' };
+        case 17: return { isCorrect: parseNum(ans) === 14, pupilText: ans || 'Blank' };
+        case 18: return { isCorrect: parseNum(ans) === 13, pupilText: ans ? `${ans} stickers` : 'Blank' };
+        case 19: return { isCorrect: parseNum(ans) === 4, pupilText: ans || 'Blank' };
+        case 20: return { isCorrect: parseNum(ans) === 8, pupilText: ans ? `${ans} grapes` : 'Blank' };
+      }
+    }
+
+    function showDiagnosticReport() {
+      document.getElementById('selfCheckScreen').classList.add('hidden');
+      document.getElementById('reportScreen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const pupilName = document.getElementById('pupilName').value.trim() || 'Pupil';
+      const testDate = document.getElementById('testDate').value.trim() || new Date().toLocaleDateString('en-GB');
+
+      document.getElementById('repName').textContent = pupilName;
+      document.getElementById('repDate').textContent = testDate;
+      document.getElementById('repSelfCheck').textContent = state.selfCheck || 'Not selected';
+
+      let totalScore = 0;
+      const partScores = { 1: 0, 2: 0, 3: 0, 4: 0 };
+      const partTotals = { 1: 6, 2: 9, 3: 2, 4: 3 };
+      const partNames = {
+        1: 'Part 1: Bonds & Fact Families',
+        2: 'Part 2: Place Value & Sense',
+        3: 'Part 3: Bridging Through 10',
+        4: 'Part 4: Words & Story Problems'
+      };
+
+      const tbody = document.getElementById('diagnosticTableBody');
+      tbody.innerHTML = '';
+
+      QUESTIONS.forEach(q => {
+        const res = evaluateQuestion(q);
+        if (res.isCorrect) {
+          totalScore++;
+          partScores[q.part]++;
+        }
+
+        const tr = document.createElement('tr');
+        tr.className = res.isCorrect ? 'bg-white' : 'bg-rose-50/60';
+        tr.innerHTML = `
+          <td class="py-3 px-3 font-extrabold text-slate-800">Q${q.id}</td>
+          <td class="py-3 px-3">
+            <div class="font-bold text-slate-900">${q.titleEn}</div>
+            <div class="text-xs text-slate-600 mt-0.5">${q.skill}</div>
+          </td>
+          <td class="py-3 px-3 font-bold ${res.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">
+            ${res.pupilText}
+          </td>
+          <td class="py-3 px-3 font-bold text-slate-800">
+            ${q.correctDisplay}
+          </td>
+          <td class="py-3 px-3 text-center">
+            ${
+              res.isCorrect
+                ? '<span class="inline-block px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">✓ 1/1</span>'
+                : '<span class="inline-block px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 font-bold text-xs">✗ 0/1</span>'
+            }
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('repScore').textContent = totalScore;
+
+      const breakdownGrid = document.getElementById('partBreakdownGrid');
+      breakdownGrid.innerHTML = [1, 2, 3, 4].map(p => `
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="text-xs font-semibold text-slate-500">${partNames[p]}</div>
+          <div class="text-xl font-extrabold text-slate-900 mt-1">${partScores[p]} / ${partTotals[p]}</div>
+        </div>
+      `).join('');
+    }
+
+    function copyReportSummary() {
+      const pupilName = document.getElementById('pupilName').value.trim() || 'Pupil';
+      const testDate = document.getElementById('testDate').value.trim();
+      const score = document.getElementById('repScore').textContent;
+      let lines = [
+        `Foundational Numeracy Check: Final Mastery (P4)`,
+        `Pupil: ${pupilName} | Date: ${testDate} | Score: ${score} / 20`,
+        `Self-Check: ${state.selfCheck || 'N/A'}`,
+        `----------------------------------------`
+      ];
+      QUESTIONS.forEach(q => {
+        const res = evaluateQuestion(q);
+        lines.push(`Q${q.id} (${q.titleEn}): ${res.isCorrect ? 'PASS' : 'MISSED'} [Pupil: ${res.pupilText} | Key: ${q.correctDisplay}]`);
+      });
+
+      const ta = document.createElement('textarea');
+      ta.value = lines.join('\n');
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+
+      const btn = document.getElementById('copyReportBtn');
+      const orig = btn.innerHTML;
+      btn.innerHTML = `<span>✅</span><span>Copied!</span>`;
+      setTimeout(() => { btn.innerHTML = orig; }, 2000);
+    }
+
+    function resetAssessment() {
+      state.currentIndex = 0;
+      state.selfCheck = '';
+      state.q20Crossed = Array(14).fill(false);
+      state.answers = {
+        1: '', 2: '', 3: '',
+        4: { a: '', b: '', c: '' },
+        5: '', 6: '',
+        7: { tens: '', ones: '' },
+        8: '', 9: '', 10: '', 11: '', 12: '', 13: '', 14: '', 15: '',
+        16: '', 17: '', 18: '', 19: '', 20: ''
+      };
+      document.getElementById('reportScreen').classList.add('hidden');
+      document.getElementById('startScreen').classList.remove('hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const dateInput = document.getElementById('testDate');
+      if (dateInput) {
+        dateInput.value = new Date().toLocaleDateString('en-GB');
+      }
+    });
+  </script>
+</body>
+</html>
